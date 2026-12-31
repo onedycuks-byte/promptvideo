@@ -1,3 +1,4 @@
+import math
 import unittest
 
 from cartoon_effects import cartoon_effect_state, squash_stretch_at, camera_shake_at
@@ -49,11 +50,18 @@ class CartoonEffectsTests(unittest.TestCase):
         self.assertLessEqual(abs(first[0]), 2.0)
         self.assertEqual((0.0, 0.0), camera_shake_at(0.1, "neutral", 0.9))
 
+    def test_camera_shake_decays_once_instead_of_restarting(self):
+        early = camera_shake_at(0.05, "surprised", 1.0)
+        late = camera_shake_at(0.35, "surprised", 1.0)
+        self.assertLess(math.hypot(*late), math.hypot(*early))
+
     def test_negative_time_is_rejected(self):
         with self.assertRaises(ValueError):
             cartoon_effect_state("idle", "neutral", -0.1)
         with self.assertRaises(ValueError):
             squash_stretch_at(-0.1, "idle")
+        with self.assertRaises(ValueError):
+            camera_shake_at(-0.1, "surprised", 1.0)
 
 
 if __name__ == "__main__":
