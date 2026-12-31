@@ -7,8 +7,8 @@ from character_frame_renderer import render_svg_frame_sequence
 from mp4_validation import validate_mp4
 
 FPS = 12
-WIDTH = 720
-HEIGHT = 1280
+WIDTH = 1080
+HEIGHT = 1920
 DURATION = 25.0
 TIMELINE = (
     (0.0, 5.0, "BIMO", "Dompetku kosong, Jak. Kalau dibuka, isinya cuma angin!"),
