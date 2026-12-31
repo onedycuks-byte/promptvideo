@@ -9,8 +9,8 @@ from mp4_validation import inspect_mp4, validate_mp4
 
 GOOD_METADATA = {
     "streams": [
-        {"codec_type": "video", "codec_name": "h264", "width": 1080, "height": 1920},
-        {"codec_type": "audio", "codec_name": "aac"},
+        {"codec_type": "video", "codec_name": "h264", "width": 1080, "height": 1920, "duration": "30.25"},
+        {"codec_type": "audio", "codec_name": "aac", "duration": "30.20"},
     ],
     "format": {"duration": "30.25"},
 }
@@ -32,6 +32,7 @@ class Mp4ValidationTests(unittest.TestCase):
         self.assertEqual(result["video_codec"], "h264")
         self.assertEqual(result["audio_codec"], "aac")
         self.assertEqual(result["duration"], 30.25)
+        self.assertAlmostEqual(result["av_drift"], 0.05)
 
     @patch("mp4_validation.subprocess.run")
     def test_rejects_missing_audio_stream(self, run):
@@ -53,6 +54,23 @@ class Mp4ValidationTests(unittest.TestCase):
         run.return_value.stdout = json.dumps(metadata)
         with self.assertRaisesRegex(ValueError, "expected H.264"):
             inspect_mp4(self.path)
+
+    @patch("mp4_validation.subprocess.run")
+    def test_rejects_audio_video_duration_mismatch(self, run):
+        metadata = json.loads(json.dumps(GOOD_METADATA))
+        metadata["streams"][1]["duration"] = "27.0"
+        run.return_value.stdout = json.dumps(metadata)
+        with self.assertRaisesRegex(ValueError, "audio/video duration mismatch"):
+            validate_mp4(self.path, max_av_drift=1.0)
+
+    @patch("mp4_validation.subprocess.run")
+    def test_allows_missing_per_stream_durations(self, run):
+        metadata = json.loads(json.dumps(GOOD_METADATA))
+        metadata["streams"][0].pop("duration")
+        metadata["streams"][1].pop("duration")
+        run.return_value.stdout = json.dumps(metadata)
+        result = validate_mp4(self.path)
+        self.assertIsNone(result["av_drift"])
 
     def test_rejects_empty_file_before_calling_ffprobe(self):
         self.path.write_bytes(b"")
