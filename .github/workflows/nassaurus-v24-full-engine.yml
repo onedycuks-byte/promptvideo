@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "nassaurus/renderer/nassaurus-v24-full-engine-port.zip"
+      - "nassaurus/qa/contact_sheet.py"
       - ".github/workflows/nassaurus-v24-full-engine.yml"
 
 permissions:
@@ -54,12 +55,19 @@ jobs:
 
       - name: Render original Nassaurus v24 fixture
         run: |
+          mkdir -p artifacts
           python nassaurus/renderer/v24/render_v24_silent.py assets/rian_full_engine.json artifacts/nassaurus-v24-full-engine.mp4
 
-      - name: Upload full-engine MP4 artifact
+      - name: Create visual review contact sheet
+        run: |
+          python nassaurus/qa/contact_sheet.py artifacts/nassaurus-v24-full-engine.mp4 artifacts/nassaurus-v24-contact-sheet.jpg --fps 1 --columns 3 --rows 3
+
+      - name: Upload render and visual review artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: nassaurus-v24-full-engine-mp4
-          path: artifacts/nassaurus-v24-full-engine.mp4
+          name: nassaurus-v24-full-engine-review
+          path: |
+            artifacts/nassaurus-v24-full-engine.mp4
+            artifacts/nassaurus-v24-contact-sheet.jpg
           if-no-files-found: error
           retention-days: 14
