@@ -25,6 +25,7 @@ POSE_ALIASES = {
     "explaining": "explaining",
     "listening": "listening",
     "encouraging": "encouraging",
+    "walking": "walking",
 }
 
 
@@ -129,6 +130,7 @@ def frame_at(
                 expression_name=expression,
                 motion_intensity=acting.intensity,
                 facial_state=facial,
+                gesture=acting.gesture,
             ),
         }
     return TimelineFrame(float(time_seconds), frame_number, composed)
