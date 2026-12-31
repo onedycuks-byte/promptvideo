@@ -50,19 +50,19 @@ def inspect_glb_payload(data: bytes | bytearray | memoryview) -> dict[str, Any]:
         errors.append("GLB must begin with JSON chunk")
     if sum(kind == b"JSON" for kind, _ in chunks) != 1:
         errors.append("GLB must contain exactly one JSON chunk")
-    if any(kind not in (b"JSON", b"BIN\\x00") for kind, _ in chunks):
+    if any(kind not in (b"JSON", b"BIN\x00") for kind, _ in chunks):
         errors.append("GLB contains an unsupported chunk type")
-    if len(chunks) > 2 or (len(chunks) == 2 and chunks[1][0] != b"BIN\\x00"):
+    if len(chunks) > 2 or (len(chunks) == 2 and chunks[1][0] != b"BIN\x00"):
         errors.append("GLB BIN chunk, when present, must follow JSON and be unique")
 
     document = None
     if chunks and chunks[0][0] == b"JSON":
         try:
-            document = json.loads(chunks[0][1].decode("utf-8").rstrip(" \\t\\r\\n\\x00"))
+            document = json.loads(chunks[0][1].decode("utf-8").rstrip(" \t\r\n\x00"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             errors.append(f"GLB JSON chunk is invalid: {exc}")
 
-    bin_payload = chunks[1][1] if len(chunks) > 1 and chunks[1][0] == b"BIN\\x00" else None
+    bin_payload = chunks[1][1] if len(chunks) > 1 and chunks[1][0] == b"BIN\x00" else None
     bin_length = len(bin_payload) if bin_payload is not None else None
     if document is not None:
         if not isinstance(document, dict):
