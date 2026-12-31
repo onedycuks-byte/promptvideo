@@ -21,6 +21,8 @@ ET.register_namespace("", SVG_NS)
 LAYER_PARTS = {
     "left_leg_back": "left_thigh",
     "right_leg_back": "right_thigh",
+    "left_shin": "left_shin",
+    "right_shin": "right_shin",
     "left_arm_back": "left_upper_arm",
     "right_arm_back": "right_upper_arm",
     "torso": "torso",
