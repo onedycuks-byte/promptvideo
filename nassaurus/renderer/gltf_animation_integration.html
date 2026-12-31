@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<script src="./animation_runtime_adapter.js"></script>
+<script type="module">
+import * as THREE from "./node_modules/three/build/three.module.js";
+import { GLTFLoader } from "./node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+const fixture={"asset":{"version":"2.0","generator":"Nassaurus Stage 6N integration fixture"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"name":"AnimatedRoot","translation":[0,0,0]}],"buffers":[{"byteLength":32,"uri":"data:application/octet-stream;base64,AAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAAA="}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":8},{"buffer":0,"byteOffset":8,"byteLength":24}],"accessors":[{"bufferView":0,"componentType":5126,"count":2,"type":"SCALAR","min":[0],"max":[1]},{"bufferView":1,"componentType":5126,"count":2,"type":"VEC3","min":[0,0,0],"max":[1,0,0]}],"animations":[{"name":"MoveRootX","samplers":[{"input":0,"output":1,"interpolation":"LINEAR"}],"channels":[{"sampler":0,"target":{"node":0,"path":"translation"}}]}]};
+try {
+  const loader = new GLTFLoader();
+  const gltf = await new Promise((resolve,reject)=>loader.parse(fixture,"",resolve,reject));
+  const root = gltf.scene;
+  const runtime = window.NassaurusAnimationRuntime.createAnimationRuntime(THREE,{root,animations:gltf.animations});
+  const result = runtime.applyFrame({valid:true,commands:[{animation_index:0,time_seconds:0.5,weight:1,duration_seconds:1}]});
+  const animatedNode = root.getObjectByName("AnimatedRoot");
+  const x = animatedNode.position.x;
+  if (Math.abs(x-0.5)>0.0001) throw new Error("Expected animated node x=0.5, got "+x);
+  runtime.dispose();
+  window.__NASSAURUS_GLTF_TEST__ = {status:"PASS",animation_count:gltf.animations.length,clip_name:gltf.animations[0].name,animated_node_x:x,result};
+} catch (error) {
+  window.__NASSAURUS_GLTF_TEST__ = {status:"FAIL",error:String(error && error.stack || error)};
+}
+</script>
