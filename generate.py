@@ -330,16 +330,14 @@ async def main():
                 print(f"Rendered {frame_no + 1}/{frame_count} frames ({t:.1f}s)", flush=True)
 
     visual_path = WORK / "visual.mp4"
-    subtitle_filter = (
-        f"subtitles={subtitle_path}:force_style='FontName=DejaVu Sans,FontSize=20,"
-        "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H80000000,"
-        "BorderStyle=3,Outline=2,Shadow=0,Alignment=8,MarginV=470'"
-    )
+    # Dialogue subtitles are kept as an SRT sidecar in work/ for editing.
+    # The SVG compositor already draws the designed on-screen caption panel;
+    # burning the full SRT here duplicates it and can cover the characters.
     video_filter = (
         f"scale={W}:{H},"
         f"zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':"
         f"y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-        f"{subtitle_filter},format=yuv420p"
+        "format=yuv420p"
     )
     subprocess.run([
         "ffmpeg", "-y", "-framerate", str(animation_fps), "-i", str(FRAMES / "frame_%06d.jpg"),
