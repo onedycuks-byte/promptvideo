@@ -145,7 +145,7 @@ jobs:
           upload_url = data.get("upload_url")
           if not video_id or not upload_url:
               raise SystemExit("Meta tidak mengembalikan video_id/upload_url: " + json.dumps(data))
-          Path("reel-upload-details.txt").write_text(video_id + "\\n" + upload_url)
+          Path("reel-upload-details.txt").write_text(video_id + "\n" + upload_url)
           print("Facebook Reels START diterima.")
           PY
           REEL_ID="$(sed -n '1p' reel-upload-details.txt)"
