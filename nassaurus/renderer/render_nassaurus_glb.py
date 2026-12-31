@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import pathlib
 import shutil
 import subprocess
@@ -157,13 +159,17 @@ try{
     frames.mkdir()
     errors: list[str] = []
     started = time.monotonic()
+    handler = lambda *args, **kwargs: SimpleHTTPRequestHandler(*args, directory=str(ROOT), **kwargs)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    server_thread.start()
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader",
                                                "--enable-unsafe-swiftshader", "--allow-file-access-from-files"])
             page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
             page.on("pageerror", lambda error: errors.append(str(error)))
-            page.goto(pagefile.as_uri(), wait_until="load")
+            page.goto(f"http://127.0.0.1:{server.server_port}/nassaurus/renderer/nassaurus-render-temp.html", wait_until="load")
             page.wait_for_function("window.NASSAURUS_READY !== undefined", timeout=90000)
             ready = page.evaluate("window.NASSAURUS_READY")
             if ready.get("status") != "PASS":
@@ -209,6 +215,8 @@ try{
                           "voice": VOICE, "background_music": "none", "character": "nassaurus_rigged_v1",
                           "animations": [s["clip"] for s in SCENES]}, indent=2))
     finally:
+        server.shutdown()
+        server_thread.join(timeout=2)
         pagefile.unlink(missing_ok=True)
         shutil.rmtree(work, ignore_errors=True)
 
