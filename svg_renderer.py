@@ -1,0 +1,99 @@
+"""Assemble layered character SVG assets using the pose composer.
+
+This creates an SVG document only. It does not rasterize images or render video.
+Run build_character_assets.py first to create the editable per-part SVG files.
+"""
+from pathlib import Path
+from typing import Optional
+from xml.etree import ElementTree as ET
+
+from character_assets import asset_manifest
+from character_composer import compose_character
+
+
+SVG_NS = "http://www.w3.org/2000/svg"
+ET.register_namespace("", SVG_NS)
+
+# Asset layers are mapped to the closest articulated rig joint.
+LAYER_PARTS = {
+    "left_leg_back": "left_thigh",
+    "right_leg_back": "right_thigh",
+    "left_arm_back": "left_upper_arm",
+    "right_arm_back": "right_upper_arm",
+    "torso": "torso",
+    "left_arm_front": "left_forearm",
+    "right_arm_front": "right_forearm",
+    "head_base": "head",
+    "ears": "head",
+    "eyes": "head",
+    "eyebrows": "head",
+    "mouth": "head",
+    "hair": "head",
+    "shirt_patch": "torso",
+    "left_sandal": "left_shin",
+    "right_sandal": "right_shin",
+}
+
+
+def _tag(name: str) -> str:
+    return f"{{{SVG_NS}}}{name}"
+
+
+def _asset_file(asset_root: Path, character: str, layer: dict) -> Path:
+    return asset_root / character.lower() / (layer["key"] + ".svg")
+
+
+def render_svg(
+    character_name: str,
+    pose_name: str = "idle",
+    time_seconds: float = 0.0,
+    expression_name: str = "neutral",
+    asset_root: Optional[Path] = None,
+) -> str:
+    """Return a complete SVG character composition from generated layer files.
+
+    asset_root points to the parent directory containing bimo/ and jaka/.
+    Missing required layers raise FileNotFoundError; optional layers are skipped.
+    """
+    name = character_name.upper()
+    composition = compose_character(name, pose_name, time_seconds, expression_name)
+    manifest = asset_manifest(name)
+    root_dir = Path(asset_root) if asset_root is not None else Path("assets/characters")
+
+    width = composition["canvas"]["width"]
+    height = composition["canvas"]["height"]
+    root = ET.Element(_tag("svg"), {
+        "width": str(width),
+        "height": str(height),
+        "viewBox": f"0 0 {width} {height}",
+        "role": "img",
+        "aria-label": f"{manifest['display_name']} character, {pose_name} pose, {expression_name} expression",
+    })
+    title = ET.SubElement(root, _tag("title"))
+    title.text = f"{manifest['display_name']} - {pose_name} - {expression_name}"
+
+    for layer in manifest["layers"]:
+        path = _asset_file(root_dir, name, layer)
+        if not path.is_file():
+            if layer.get("required", True):
+                raise FileNotFoundError(f"required character layer not found: {path}")
+            continue
+
+        source_root = ET.parse(path).getroot()
+        if source_root.tag != _tag("svg"):
+            raise ValueError(f"asset is not an SVG document: {path}")
+
+        part_name = LAYER_PARTS.get(layer["key"])
+        if part_name is None or part_name not in composition["parts"]:
+            raise ValueError(f"no rig mapping for asset layer: {layer['key']}")
+        transform = composition["parts"][part_name]["transform"]
+        group = ET.SubElement(root, _tag("g"), {
+            "id": layer["key"],
+            "data-z-index": str(layer["z_index"]),
+            "data-rig-part": part_name,
+            "transform": transform,
+        })
+        for child in list(source_root):
+            group.append(child)
+
+    return ET.tostring(root, encoding="unicode")
