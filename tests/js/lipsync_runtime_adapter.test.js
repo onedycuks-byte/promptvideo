@@ -18,7 +18,7 @@ test("maps an absolute-time vowel viseme to live morph influences", () => {
   const m = mesh(), runtime = createLipSyncRuntime(m, { timeline, mapping, speaker: "BIMO" });
   assert.equal(runtime.applyAt(0.1).symbol, "A");
   assert.equal(m.morphTargetInfluences[0], 0.9);
-  assert.equal(m.morphTargetInfluences[1], 0.72);
+  assert.ok(Math.abs(m.morphTargetInfluences[1] - 0.72) < 1e-9);
 });
 
 test("applies closed-mouth consonant and clears previous targets", () => {
@@ -57,5 +57,5 @@ test("allows independent speaker streams to share absolute timeline", () => {
   const m = mesh(), runtime = createLipSyncRuntime(m, { timeline, mapping, speaker: "JAKA" });
   assert.equal(runtime.applyAt(0.1).active, false);
   assert.equal(runtime.applyAt(0.6).symbol, "O");
-  assert.equal(m.morphTargetInfluences[0], 0.49);
+  assert.ok(Math.abs(m.morphTargetInfluences[0] - 0.49) < 1e-9);
 });
