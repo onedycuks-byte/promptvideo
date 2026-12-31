@@ -4,6 +4,7 @@ This module emits a data contract only. It does not import Three.js, load GLTF,
 mutate scene objects, or execute animation clips.
 """
 from __future__ import annotations
+import math
 from typing import Any
 
 class AnimationRuntimeBindingError(ValueError):
@@ -52,8 +53,9 @@ def compile_runtime_bindings(compatibility_report: Any, state_snapshot: Any, *,
             if strict: errors.append(message)
             continue
         weight, elapsed = layer.get("weight", 1.0), layer.get("time_seconds", 0.0)
-        if (isinstance(weight, bool) or not isinstance(weight, (int, float)) or not 0 <= weight <= 1
-            or isinstance(elapsed, bool) or not isinstance(elapsed, (int, float)) or elapsed < 0):
+        if (isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight) or not 0 <= weight <= 1
+            or isinstance(elapsed, bool) or not isinstance(elapsed, (int, float))
+            or not math.isfinite(elapsed) or elapsed < 0):
             errors.append(f"state layer {position}: weight/time_seconds is invalid")
             continue
         commands.append({"state": layer.get("state"), "role": layer.get("role", "current"),
@@ -79,16 +81,29 @@ def compile_runtime_bindings(compatibility_report: Any, state_snapshot: Any, *,
                     raise AnimationRuntimeBindingError(f"layers[{index}]: clip {cid!r} has no compatible glTF animation")
                 continue
             weight = layer.get("weight", 1.0)
-            if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not 0 <= weight <= 1:
+            if isinstance(weight, bool) or not isinstance(weight, (int, float)) or not math.isfinite(weight) or not 0 <= weight <= 1:
                 raise AnimationRuntimeBindingError(f"layers[{index}].weight must be between 0 and 1")
+            mode = layer.get("mode", "override")
+            if mode not in {"override", "additive"}:
+                raise AnimationRuntimeBindingError(f"layers[{index}].mode must be override or additive")
+            priority = layer.get("priority", 0)
+            if isinstance(priority, bool) or not isinstance(priority, int):
+                raise AnimationRuntimeBindingError(f"layers[{index}].priority must be an integer")
+            mask = layer.get("mask", [])
+            if not isinstance(mask, list) or any(not isinstance(item, str) or not item.strip() for item in mask):
+                raise AnimationRuntimeBindingError(f"layers[{index}].mask must contain non-empty strings")
             resolved_layers.append({"id": lid, "clip_id": cid,
                 "animation_index": by_id[cid]["animation_index"], "weight": float(weight),
-                "mode": layer.get("mode", "override"), "priority": layer.get("priority", 0),
-                "mask": list(layer.get("mask", []))})
+                "mode": mode, "priority": priority,
+                "mask": list(mask)})
+    transition_progress = state_snapshot.get("transition_progress", 1.0)
+    if (isinstance(transition_progress, bool) or not isinstance(transition_progress, (int, float))
+            or not math.isfinite(transition_progress) or not 0 <= transition_progress <= 1):
+        raise AnimationRuntimeBindingError("state_snapshot.transition_progress must be between 0 and 1")
     return {"valid": True, "adapter": "threejs-gltf-animation-contract",
         "commands": commands, "layers": resolved_layers,
         "bone_mapping": dict(sorted((bone_mapping or {}).items())),
         "morph_mapping": dict(sorted((morph_mapping or {}).items())),
         "state": state_snapshot.get("current_state"),
-        "transition_progress": state_snapshot.get("transition_progress", 1.0),
+        "transition_progress": float(transition_progress),
         "metadata_only": True, "requires_threejs_runtime": True}
