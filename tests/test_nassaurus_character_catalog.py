@@ -46,8 +46,12 @@ class CharacterCatalogTests(unittest.TestCase):
         )
         self.assertEqual(resolve_scene_character(None, catalog)["character_id"], "legacy_a")
 
-    def test_pending_upload_and_validation_states_are_not_selectable(self):
-        for status in ("pending_binary_upload", "pending_binary_validation"):
+    def test_pending_asset_states_are_not_selectable(self):
+        for status in (
+            "pending_binary_upload",
+            "pending_binary_validation",
+            "pending_visual_review",
+        ):
             with self.subTest(status=status):
                 catalog = merge_character_catalog(
                     [character("legacy_a")],
