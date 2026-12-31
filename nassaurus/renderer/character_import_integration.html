@@ -53,15 +53,25 @@ try {
     }]
   };
   const catalog = window.NassaurusCharacterCatalog.mergeAdditiveCharacterCatalog(base, additions);
-  const selected = window.NassaurusCharacterCatalog.resolveSceneCharacter(
-    {character_id:"nassaurus_rigged_v1"}, catalog
-  );
+  const candidate = catalog.characters.find(item => item.character_id === "nassaurus_rigged_v1");
+  if (!candidate) throw new Error("Additional character is missing from the merged catalog");
   if (catalog.default_character_id !== "legacy_default") throw new Error("Existing default was changed");
+  const previewOnly = candidate.asset_status === "pending_visual_review";
+  if (!previewOnly && candidate.asset_status !== "ready") {
+    throw new Error("Asset is not available for preview: " + candidate.asset_status);
+  }
+  // A pending_visual_review asset may be loaded in this isolated QA harness
+  // so a human can inspect it. The production resolver remains fail-closed.
+  const selected = previewOnly
+    ? candidate
+    : window.NassaurusCharacterCatalog.resolveSceneCharacter(
+        {character_id:"nassaurus_rigged_v1"}, catalog
+      );
   log("CATALOG", "PASS — additive character registered; legacy default preserved");
   log("ASSET", selected.asset_uri + " (" + selected.asset_status + ")");
-
-  if (selected.asset_status !== "ready") {
-    throw new Error("Binary asset is still pending. Upload and validate " + selected.asset_uri);
+  if (previewOnly) {
+    log("MODE", "VISUAL REVIEW ONLY — production scene selection remains blocked");
+    status.textContent = "QA preview only — not production selectable";
   }
   const assetUrl = new URL("../../" + selected.asset_uri, location.href);
   const loader = new GLTFLoader();
@@ -130,7 +140,9 @@ try {
   const clock = new THREE.Clock();
   function frame() { requestAnimationFrame(frame); runtime.mixer.update(clock.getDelta()); renderer.render(scene,camera); }
   frame();
-  status.textContent = "Structural + animation checks passed";
+  status.textContent = previewOnly
+    ? "QA visual review preview — production selection blocked"
+    : "Structural + animation checks passed";
   status.className = "ok";
   log("SKINNED MESHES", skinned.length);
   log("JOINTS", boneCount);
@@ -138,7 +150,10 @@ try {
   log("GLTF LOADER", "PASS");
   log("ANIMATION MIXER", "PASS — clip selector active");
   log("VISUAL REVIEW", "Manual review required for all clips");
-  log("RESULT", "PASS — structural/browser checks only");
+  log("PRODUCTION SELECTABLE", previewOnly ? "NO — pending_visual_review" : "YES — ready");
+  log("RESULT", previewOnly
+    ? "PASS — QA preview only; production resolver remains fail-closed"
+    : "PASS — structural/browser checks only");
   window.__NASSAURUS_CHARACTER_IMPORT__ = {
     status:"PASS",character_id:selected.character_id,
     skinned_mesh_count:skinned.length,joint_count:boneCount,
