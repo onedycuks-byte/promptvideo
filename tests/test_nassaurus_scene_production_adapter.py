@@ -26,7 +26,10 @@ class SceneProductionAdapterTests(unittest.TestCase):
             "valid": True,
             "clips": [
                 {
-                    "animation_clip_id": name,
+                    "animation_clip_id": {
+                        "idle": "Idle", "wave": "Wave", "walk": "Walk",
+                        "jump": "Jump", "victory": "Victory",
+                    }[name],
                     "animation_index": index,
                     "duration_seconds": durations[name],
                     "valid": True,
@@ -63,6 +66,8 @@ class SceneProductionAdapterTests(unittest.TestCase):
         self.assertAlmostEqual(first[0]["end_seconds"], 4.4)
         self.assertEqual(first[1]["start_seconds"], 4.4)
         self.assertAlmostEqual(first[1]["end_seconds"], 6.0)
+        self.assertEqual(first[1]["gltf_animation_clip_id"], "Wave")
+        self.assertEqual(first[1]["runtime_binding"]["commands"][0]["clip_id"], "Wave")
         self.assertEqual(first[1]["runtime_binding"]["commands"][0]["animation_index"], 1)
 
         third = scenes["scene_03"]["animation_segments"]
@@ -81,7 +86,7 @@ class SceneProductionAdapterTests(unittest.TestCase):
         compatibility = dict(self.compatibility)
         compatibility["clips"] = [
             item for item in self.compatibility["clips"]
-            if item["animation_clip_id"] != "wave"
+            if item["animation_clip_id"] != "Wave"
         ]
         with self.assertRaisesRegex(SceneProductionAdapterError, "wave"):
             self.compile(compatibility=compatibility)
