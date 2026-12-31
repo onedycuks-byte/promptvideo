@@ -29,6 +29,9 @@ jobs:
         run: |
           python -m pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
+      - name: Test real GLTF animation through Three.js AnimationMixer
+        working-directory: nassaurus/renderer
+        run: python test_gltf_animation_integration.py
       - name: Check Three.js
         working-directory: nassaurus/renderer
         run: node -e "const T=require('three'); if(!T.WebGLRenderer) process.exit(1); console.log('Three.js revision',T.REVISION)"
