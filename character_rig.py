@@ -242,6 +242,61 @@ SECONDARY_MOTION = {
 }
 
 
+GESTURE_OFFSETS = {
+    # Joint angles are local to the shoulder/elbow; positive and negative
+    # directions are mirrored so both characters can use the same gestures.
+    "open_palm": {"left_upper_arm": 34, "left_forearm": -22,
+                  "right_upper_arm": -34, "right_forearm": 22},
+    "hand_sweep": {"left_upper_arm": 46, "left_forearm": -34,
+                   "right_upper_arm": -24, "right_forearm": 28},
+    "question_palm": {"right_upper_arm": -38, "right_forearm": -68,
+                      "left_upper_arm": 8, "left_forearm": -4},
+    "chin_touch": {"right_upper_arm": -46, "right_forearm": -78,
+                   "left_upper_arm": 6, "left_forearm": 8},
+    "hands_close": {"left_upper_arm": 22, "left_forearm": -18,
+                    "right_upper_arm": -22, "right_forearm": 18},
+    "lean_back": {"head": -8, "left_upper_arm": 12,
+                  "right_upper_arm": -12},
+    "shoulder_bounce": {"left_upper_arm": 20, "right_upper_arm": -20},
+    "subtle_nod": {"head": 5},
+}
+
+
+def apply_gesture(
+    pose: Mapping[str, float],
+    gesture: str,
+    time_seconds: float,
+    intensity: float = 1.0,
+) -> Dict[str, float]:
+    """Apply a named, smoothly pulsing gesture to articulated body joints."""
+    if not math.isfinite(time_seconds) or time_seconds < 0:
+        raise ValueError("time_seconds must be a finite non-negative number")
+    if not math.isfinite(intensity):
+        raise ValueError("intensity must be finite")
+    if gesture not in GESTURE_OFFSETS:
+        if gesture in ("idle", "none"):
+            return dict(pose)
+        raise KeyError(f"unknown gesture: {gesture}")
+    strength = max(0.0, min(1.0, intensity))
+    if strength == 0.0:
+        return dict(pose)
+    # A soft two-beat pulse gives hands a small follow-through rather than a
+    # static held pose. The head nod has a slower rhythm than arm gestures.
+    frequency = 2.0 if gesture == "subtle_nod" else 1.35
+    pulse = 0.78 + 0.22 * math.sin(2.0 * math.pi * frequency * time_seconds)
+    result = dict(pose)
+    for joint, offset in GESTURE_OFFSETS[gesture].items():
+        result[joint] = result.get(joint, 0.0) + offset * pulse * strength
+    # A small alternating weight shift keeps the lower body alive during speech.
+    if gesture != "lean_back":
+        step = math.sin(2.0 * math.pi * 1.1 * time_seconds) * 2.2 * strength
+        result["left_thigh"] = result.get("left_thigh", 0.0) + step
+        result["right_thigh"] = result.get("right_thigh", 0.0) - step
+        result["left_shin"] = result.get("left_shin", 0.0) - abs(step) * 0.35
+        result["right_shin"] = result.get("right_shin", 0.0) - abs(step) * 0.35
+    return result
+
+
 def refine_pose(
     pose: Mapping[str, float],
     time_seconds: float,
