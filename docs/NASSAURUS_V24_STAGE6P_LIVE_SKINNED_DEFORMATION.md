@@ -22,7 +22,7 @@ Run from `nassaurus/renderer` after installing the declared npm and Playwright d
 python test_skinned_rig_integration.py
 ```
 
-The browser test expects the first skinned vertex to move +0.5 on X when the animation is sampled at 0.5 seconds. It also asserts that GLTFLoader creates a live SkinnedMesh and that the Stage 6O validator resolves the required root bone against the loaded skeleton.
+The browser test animates the child bone at 0.5 seconds. It asserts that a vertex weighted to the root remains stationary while a vertex weighted to the child moves +0.5 on X. It also asserts that GLTFLoader creates a live SkinnedMesh and that the Stage 6O validator resolves both required bones against the loaded skeleton.
 
 The experimental renderer-preview workflow runs this test before its existing preview render.
 
