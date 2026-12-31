@@ -27,6 +27,47 @@ def _add(parent, name, attrs=None, text=None):
     return node
 
 
+def _wrap_words(text, max_chars):
+    """Wrap text deterministically for SVG without dropping words."""
+    words = str(text).split()
+    lines = []
+    current = ""
+    for word in words:
+        # Split unusually long tokens so they cannot overflow the canvas.
+        chunks = [word[i:i + max_chars] for i in range(0, len(word), max_chars)]
+        for chunk in chunks:
+            candidate = f"{current} {chunk}".strip()
+            if current and len(candidate) > max_chars:
+                lines.append(current)
+                current = chunk
+            else:
+                current = candidate
+    if current:
+        lines.append(current)
+    return lines or [""]
+
+
+def _add_wrapped_text(parent, text, *, x, y, max_chars, max_lines,
+                      font_size, line_height, fill, anchor="start"):
+    """Add readable SVG text lines, preserving the complete source wording."""
+    lines = _wrap_words(text, max_chars)
+    # Keep every word: shrink only when an unusually long title needs extra lines.
+    if len(lines) > max_lines:
+        font_size = max(28, int(font_size * max_lines / len(lines)))
+        line_height = int(font_size * 1.18)
+    node = _add(parent, "text", {
+        "x": str(x), "y": str(y), "text-anchor": anchor,
+        "fill": fill, "font-size": str(font_size),
+        "font-family": "DejaVu Sans", "font-weight": "bold",
+    })
+    for index, line in enumerate(lines):
+        span = ET.SubElement(node, _tag("tspan"), {
+            "x": str(x), "dy": "0" if index == 0 else str(line_height),
+        })
+        span.text = line
+    return node
+
+
 def build_frame_svg(
     timeline,
     time_seconds,
@@ -78,10 +119,10 @@ def build_frame_svg(
         "x": "72", "y": "90", "fill": "#FFFFFF", "font-size": "30",
         "font-family": "DejaVu Sans", "font-weight": "bold",
     }, "DUA SAHABAT • CERITA MOTIVASI")
-    _add(root, "text", {
-        "x": "72", "y": "205", "fill": "#FFFFFF", "font-size": "64",
-        "font-family": "DejaVu Sans", "font-weight": "bold",
-    }, title[:34])
+    _add_wrapped_text(
+        root, title, x=72, y=205, max_chars=max(12, int((width - 144) / 39)),
+        max_lines=2, font_size=64, line_height=76, fill="#FFFFFF",
+    )
 
     _add(root, "ellipse", {
         "cx": str(width / 2), "cy": "1050", "rx": str(width * 0.43),
@@ -120,11 +161,12 @@ def build_frame_svg(
         "x": "58", "y": "1510", "width": str(width - 116), "height": "300",
         "rx": "38", "fill": "#FFFFFF", "stroke": "#246F5D", "stroke-width": "8",
     })
-    _add(root, "text", {
-        "x": str(width / 2), "y": "1670", "text-anchor": "middle",
-        "fill": "#19352E", "font-size": "48", "font-family": "DejaVu Sans",
-        "font-weight": "bold",
-    }, caption[:48])
+    _add_wrapped_text(
+        root, caption, x=width / 2, y=1600,
+        max_chars=max(12, int((width - 180) / 28)),
+        max_lines=3, font_size=44, line_height=54,
+        fill="#19352E", anchor="middle",
+    )
     _add(root, "text", {
         "x": "70", "y": "1860", "fill": "#4B5A55", "font-size": "26",
         "font-family": "DejaVu Sans",
