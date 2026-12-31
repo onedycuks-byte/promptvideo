@@ -56,15 +56,15 @@ def build_shot_plan(timeline: Sequence[DialogueTurn]) -> Tuple[Shot, ...]:
         elif index % 2 == 1:
             kind, focus, scale, x, reason = (
                 "speaker_closeup", speaker, 1.22,
-                -0.10 if speaker == "BIMO" else 0.10,
-                "Emphasize the active speaker"
+                0.18 if speaker == "BIMO" else -0.18,
+                "Center the active speaker for a clean close-up"
             )
         else:
             listener = "JAKA" if speaker == "BIMO" else "BIMO"
             kind, focus, scale, x, reason = (
                 "reaction", listener, 1.12,
-                0.10 if listener == "BIMO" else -0.10,
-                "Show the listener reacting"
+                0.18 if listener == "BIMO" else -0.18,
+                "Center the listener for a reaction shot"
             )
         shots.append(Shot(float(start), float(end), kind, focus, scale, x, 0.0, reason))
     return tuple(shots)
