@@ -147,3 +147,51 @@ def render_frame_png(svg_text, output_path, scale=1.0):
         scale=scale,
     )
     return Path(output_path)
+
+
+
+def render_svg_frame_sequence(
+    timeline,
+    title,
+    captions,
+    duration,
+    output_dir,
+    fps=12,
+    width=1080,
+    height=1920,
+    word_timeline=None,
+):
+    """Render a complete numbered JPEG sequence for FFmpeg's MP4 encoder."""
+    from PIL import Image
+
+    if duration <= 0 or fps <= 0:
+        raise ValueError("duration and fps must be positive")
+    if not captions:
+        raise ValueError("at least one caption is required")
+
+    output = Path(output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    frame_count = int(__import__("math").ceil(duration * fps))
+    scene_duration = duration / len(captions)
+
+    for frame_number in range(frame_count):
+        timestamp = frame_number / fps
+        scene_index = min(len(captions) - 1, int(timestamp / scene_duration))
+        svg_text = build_frame_svg(
+            timeline=timeline,
+            time_seconds=timestamp,
+            title=title,
+            caption=captions[scene_index],
+            frame_number=frame_number,
+            width=width,
+            height=height,
+            word_timeline=word_timeline,
+        )
+        png_path = output / f"frame_{frame_number:06d}.png"
+        jpg_path = output / f"frame_{frame_number:06d}.jpg"
+        render_frame_png(svg_text, png_path)
+        with Image.open(png_path) as rendered:
+            rendered.convert("RGB").save(jpg_path, quality=92, optimize=True)
+        png_path.unlink(missing_ok=True)
+
+    return frame_count
