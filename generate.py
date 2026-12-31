@@ -38,6 +38,7 @@ TOPICS = [
     ("Rajin Menabung", "Menabung mengajarkan kita mengatur uang. Sisihkan sedikit dari uang yang dimiliki sebelum membeli sesuatu. Jumlah kecil yang dikumpulkan rutin dapat menjadi bekal di kemudian hari.", ["Belajar mengatur uang", "Sisihkan sedikit", "Lakukan dengan rutin", "Siapkan masa depan"]),
     ("Berani Bertanya", "Tidak memahami sesuatu bukanlah hal memalukan. Bertanyalah dengan sopan ketika bingung. Pertanyaan yang baik membantu kita belajar dan mencegah kesalahpahaman.", ["Tidak tahu itu wajar", "Jangan malu bertanya", "Bertanya dengan sopan", "Terus belajar"]),
     ("Tolong-Menolong", "Membantu tidak harus dengan sesuatu yang besar. Menawarkan bantuan, berbagi ilmu, atau mendengarkan teman juga berarti. Kebaikan kecil dapat membuat hari seseorang lebih baik.", ["Bantu sesama", "Tak harus besar", "Berbagi dan mendengarkan", "Mulai dari hal kecil"]),
+    ("Kenapa Langit Biru?", "Cahaya matahari terdiri dari berbagai warna. Ketika memasuki atmosfer, molekul udara menyebarkan cahaya biru lebih kuat daripada cahaya merah. Cahaya biru yang tersebar ke berbagai arah itulah yang membuat langit tampak biru bagi mata kita.", ["Cahaya matahari punya banyak warna", "Udara menyebarkan cahaya biru", "Biru tersebar ke berbagai arah", "Itulah sebabnya langit tampak biru"]),
 ]
 
 PALETTES = [(31, 112, 94), (42, 103, 145), (133, 91, 157), (190, 119, 48)]
