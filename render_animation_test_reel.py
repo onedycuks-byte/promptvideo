@@ -43,14 +43,16 @@ def main():
         pattern = str(frames / "frame_%06d.jpg")
         command = [
             "ffmpeg", "-y", "-framerate", str(FPS), "-i", pattern,
-            "-t", str(DURATION), "-an", "-c:v", "libx264",
+            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+            "-t", str(DURATION), "-map", "0:v:0", "-map", "1:a:0",
+            "-c:v", "libx264", "-c:a", "aac",
             "-pix_fmt", "yuv420p", "-movflags", "+faststart",
             str(output_path),
         ]
         subprocess.run(command, check=True)
     result = validate_mp4(
-        output_path, width=WIDTH, height=HEIGHT,
-        min_duration=10, require_audio=False,
+        output_path, expected_width=WIDTH, expected_height=HEIGHT,
+        min_duration=10,
     )
     print(f"Rendered {count} frames at {FPS} FPS: {output_path}")
     print(result)
