@@ -129,28 +129,27 @@ jobs:
             -F "access_token=${FB_PAGE_ACCESS_TOKEN}")
           echo "Facebook Reels START HTTP: ${START_HTTP}"
 
-          readarray -t REEL_UPLOAD < <(python - <<'PY'
+          START_HTTP="${START_HTTP}" python - <<'PY'
           import json
+          import os
           from pathlib import Path
           data = json.loads(Path("facebook-reel-start.json").read_text())
-          if not (200 <= int("${START_HTTP}") < 300):
+          if not (200 <= int(os.environ["START_HTTP"]) < 300):
               error = data.get("error", {})
-              print("Facebook API error type: " + str(error.get("type", "unknown")))
-              print("Facebook API error code: " + str(error.get("code", "unknown")))
-              print("Facebook API error subcode: " + str(error.get("error_subcode", "unknown")))
-              print("Facebook API message: " + str(error.get("message", "No message returned")))
+              print("Facebook API error type: " + str(error.get("type", "unknown")), flush=True)
+              print("Facebook API error code: " + str(error.get("code", "unknown")), flush=True)
+              print("Facebook API error subcode: " + str(error.get("error_subcode", "unknown")), flush=True)
+              print("Facebook API message: " + str(error.get("message", "No message returned")), flush=True)
               raise SystemExit("Facebook Reels START ditolak oleh Meta.")
           video_id = data.get("video_id")
           upload_url = data.get("upload_url")
           if not video_id or not upload_url:
-              error = data.get("error", {})
-              raise SystemExit("Meta tidak mengembalikan video_id/upload_url. API message: " + str(error.get("message", "unknown response")))
-          print(video_id)
-          print(upload_url)
+              raise SystemExit("Meta tidak mengembalikan video_id/upload_url: " + json.dumps(data))
+          Path("reel-upload-details.txt").write_text(video_id + "\\n" + upload_url)
+          print("Facebook Reels START diterima.")
           PY
-          )
-          REEL_ID="${REEL_UPLOAD[0]}"
-          REEL_UPLOAD_URL="${REEL_UPLOAD[1]}"
+          REEL_ID="$(sed -n '1p' reel-upload-details.txt)"
+          REEL_UPLOAD_URL="$(sed -n '2p' reel-upload-details.txt)"
 
           echo "Mengunggah file Reel (ID: $REEL_ID)..."
           curl --fail-with-body --silent --show-error \
