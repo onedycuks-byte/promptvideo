@@ -6,41 +6,36 @@ PromptVideo Auto / Nassaurus Studio v24 project. It must not replace, rename,
 or delete any existing character, scene assignment, or default character.
 The catalog display name remains **Nassaurus Rigged — Additional Character**.
 
-## Source asset inspection
-The uploaded GLB is glTF 2.0 and declares:
-- 1 mesh, 1 skin, 24 joints, and 26 nodes.
-- 12 animation clips: Idle, Walk, Run, Jump, Wave, Dance, Punch, Kick,
-  Crouch idle, Victory, Zombie walk, and Fall down.
-- 1 material, 3 textures, and 3 images.
+## Source asset
+- Stable ID: `nassaurus_rigged_v1`.
+- Original filename: `e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb`.
+- Repository path: `characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb`.
+- Size: 23,366,180 bytes; SHA-256 verified by GitHub Actions.
+- glTF 2.0; 1 skinned mesh, 24 joints, 26 nodes, 12 animation clips.
 - No morph targets and no dedicated tail or jaw joint.
 
-Animation durations recorded from the clip input accessors:
-Idle 3.0s; Walk 1.0s; Run 0.66s; Jump 1.2s; Wave 1.6s; Dance 2.0s;
-Punch 0.9s; Kick 1.1s; Crouch idle 2.0s; Victory 1.4s;
-Zombie walk 1.8s; Fall down 1.6s.
+## Technical acceptance
+GitHub Actions passed:
+- Exact binary size and SHA-256 comparison.
+- Browser load of the repository GLB using Three.js GLTFLoader.
+- 1 SkinnedMesh and 24 skeleton joints detected.
+- All 12 declared animation clips loaded and exercised through AnimationMixer.
+- Existing code validation suite passed.
 
-## Repository asset
-- Stable ID: `nassaurus_rigged_v1`.
-- Original filename retained: `e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb`.
-- Repository path: `characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb`.
-- Repository tree confirms the file exists and is 23,366,180 bytes.
-- Expected SHA-256: `5a6d7c5b84e8432b3e99c0944b95fb9153383f5fc77349a5ea7ee983ad637e03`.
+The structural report is stored at
+`nassaurus/qa/reports/nassaurus_rigged_v1_structural_report.json`.
 
 ## Integration contract
 - The catalog is additive; the existing project default remains authoritative.
-- A scene may override its character with the new stable ID.
+- A scene may override its character with the new stable ID only after acceptance.
 - A scene without an override continues using the existing project default.
 - A missing/unready selected asset fails closed; it must not silently switch
   the scene to another character.
-- Existing render, scheduling, TTS, and Facebook publication paths are out
-  of scope and remain unchanged.
+- Existing production rendering, scheduling, TTS, and Facebook publication
+  paths remain unchanged.
 
-## Validation status
-The catalog entry is `pending_binary_validation`. GitHub Actions is checking
-the repository binary's exact size and SHA-256, then loading this same GLB in
-Chromium through Three.js GLTFLoader and exercising all 12 clips with
-AnimationMixer. The structural GLB inspection passed earlier, but the browser
-acceptance result is not yet confirmed. Human visual review of all 12 clips
-remains a separate acceptance step.
-
-MP4 rendering and Facebook auto-post are not part of this import task.
+## Remaining gate
+Catalog status is `pending_visual_review`. Human visual review of all 12
+animations is still required before the status becomes `ready` and before the
+character is selectable for production scenes. No MP4 production render or
+Facebook auto-post is part of this import task.
