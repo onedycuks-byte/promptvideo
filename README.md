@@ -130,3 +130,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Composer memilih ekspresi dan pose rig berdasarkan arahan akting; pose baru `thinking` dan `laughing` ditambahkan ke `character_rig.py`.
 - Tes timeline memeriksa bahwa dialog penjelasan menghasilkan gestur sapuan tangan dan pose explaining, serta jeda mengembalikan karakter ke keadaan idle.
 - Integrasi ini masih menghasilkan metadata transformasi; belum menggambar aset SVG dan belum menjalankan render video.
+
+
+## SVG Renderer Engine
+
+- `svg_renderer.py` menggabungkan layer SVG hasil Character Asset Builder menjadi satu dokumen SVG karakter.
+- Setiap layer ditempatkan sesuai urutan z-index dan diberi transformasi dari Character Composer, mengikuti pose serta ekspresi pada timestamp yang diminta.
+- Layer tubuh dipetakan ke sendi rig terdekat; pemetaan ini merupakan tahap awal dan belum memisahkan seluruh segmen anatomi secara sempurna.
+- Jalankan `python build_character_assets.py --character all` terlebih dahulu, lalu gunakan fungsi `render_svg("BIMO", "explaining", 0.5, "happy")` untuk memperoleh teks SVG.
+- Renderer hanya menyusun SVG dan membaca aset lokal. Tidak membuat PNG, audio, atau MP4; pengujian memakai folder sementara.
