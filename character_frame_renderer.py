@@ -12,7 +12,7 @@ from build_character_assets import build_character
 from character_assets import asset_manifest
 from svg_renderer import render_svg
 from timeline_engine import frame_at, validate_timeline
-from cartoon_effects import cartoon_effect_state, squash_stretch_at
+from cartoon_effects import cartoon_effect_state, squash_stretch_at, camera_shake_at
 
 NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", NS)
@@ -153,8 +153,9 @@ def build_frame_svg(
             time_seconds, pose,
             intensity=pose_data["composition"].get("motion_intensity", 1.0),
         )
-        translate_x = centers[name] - 500 * scale + camera.get("x", 0.0) * width
-        translate_y = 650 + camera.get("y", 0.0) * height + 1000 * scale * (1.0 - squash_y)
+        shake_x, shake_y = camera_shake_at(time_seconds, expression, pose_data["composition"].get("motion_intensity", 1.0)) if name == speaker else (0.0, 0.0)
+        translate_x = centers[name] - 500 * scale + camera.get("x", 0.0) * width + shake_x
+        translate_y = 650 + camera.get("y", 0.0) * height + 1000 * scale * (1.0 - squash_y) + shake_y
         wrapper = _add(root, "g", {
             "id": name.lower(),
             "opacity": f"{visibility:.3f}",
@@ -193,6 +194,29 @@ def build_frame_svg(
             dust = _add(root, "g", {"id": f"{name.lower()}-dust-puff", "opacity": f"{visibility * effects['dust_strength']:.3f}", "fill": "#D6C8A8", "stroke": "#A99672", "stroke-width": "5"})
             for dx, dy, rx, ry in ((-70, 0, 34, 20), (-30, -18, 28, 22), (12, -4, 38, 24)):
                 _add(dust, "ellipse", {"cx": f"{cx + dx:.1f}", "cy": f"{foot_y + dy:.1f}", "rx": str(rx), "ry": str(ry)})
+        head_y = 650 + camera.get("y", 0.0) * height + 285 * scale
+        if effects["sparkles"]:
+            sparkles = _add(root, "g", {"id": f"{name.lower()}-sparkles", "opacity": f"{visibility * 0.85:.3f}", "fill": "#FFD45C", "stroke": "#A97728", "stroke-width": "4"})
+            for dx, dy, radius in ((-145, -55, 15), (150, -5, 12), (112, 90, 9)):
+                sx, sy = cx + dx * scale, head_y + dy * scale
+                points = []
+                for index in range(8):
+                    angle = math.pi * 2 * index / 8
+                    r = radius * (1.0 if index % 2 == 0 else 0.34) * scale
+                    points.append(f"{sx + math.cos(angle) * r:.1f},{sy + math.sin(angle) * r:.1f}")
+                _add(sparkles, "polygon", {"points": " ".join(points)})
+        if effects["thought_bubble"]:
+            thought = _add(root, "g", {"id": f"{name.lower()}-thought-bubble", "opacity": f"{visibility * 0.9:.3f}", "fill": "#FFFFFF", "stroke": "#62574E", "stroke-width": "5"})
+            for dx, dy, radius in ((105, -95, 8), (130, -135, 13), (165, -185, 20)):
+                _add(thought, "circle", {"cx": f"{cx + dx * scale:.1f}", "cy": f"{head_y + dy * scale:.1f}", "r": f"{radius * scale:.1f}"})
+        if effects["sweat_drop"]:
+            sx, sy = cx + 155 * scale, head_y - 55 * scale
+            _add(root, "path", {"id": f"{name.lower()}-sweat-drop", "d": f"M{sx:.1f} {sy:.1f} C{sx-24*scale:.1f} {sy+30*scale:.1f} {sx-14*scale:.1f} {sy+48*scale:.1f} {sx:.1f} {sy+48*scale:.1f} C{sx+20*scale:.1f} {sy+48*scale:.1f} {sx+24*scale:.1f} {sy+28*scale:.1f} {sx:.1f} {sy:.1f} Z", "fill": "#7BD2F2", "stroke": "#326D88", "stroke-width": "4"})
+        if effects["emphasis_lines"]:
+            emphasis = _add(root, "g", {"id": f"{name.lower()}-emphasis-lines", "opacity": f"{visibility * 0.75:.3f}", "fill": "none", "stroke": "#F2B84B", "stroke-width": "7", "stroke-linecap": "round"})
+            for index in range(3):
+                y = head_y + (35 + index * 28) * scale
+                _add(emphasis, "path", {"d": f"M{cx - 155*scale:.1f} {y:.1f} q{-34*scale:.1f} {-15*scale:.1f} {-62*scale:.1f} 0"})
         if effects["impact_burst"]:
             burst = _add(root, "g", {"id": f"{name.lower()}-impact-burst", "opacity": f"{visibility * effects['impact_strength']:.3f}", "fill": "#FFD45C", "stroke": "#E58B32", "stroke-width": "8", "stroke-linejoin": "round"})
             points = []
