@@ -6,7 +6,6 @@ from dataclasses import dataclass
 from typing import Sequence, Tuple
 
 from character_animation import DialogueTurn, active_turn_index
-from timeline_engine import validate_timeline
 
 
 @dataclass(frozen=True)
@@ -19,6 +18,26 @@ class Shot:
     camera_x: float
     camera_y: float
     reason: str
+
+
+def _validate_dialogue(timeline: Sequence[DialogueTurn]) -> Tuple[str, ...]:
+    errors = []
+    previous_end = 0.0
+    for index, turn in enumerate(timeline):
+        if len(turn) != 4:
+            errors.append(f"turn {index}: expected (start, end, speaker, text)")
+            continue
+        start, end, speaker, text = turn
+        if start < 0 or end <= start:
+            errors.append(f"turn {index}: invalid time range")
+        if start < previous_end:
+            errors.append(f"turn {index}: overlaps or is out of order")
+        if speaker not in ("BIMO", "JAKA"):
+            errors.append(f"turn {index}: unknown speaker {speaker}")
+        if not isinstance(text, str) or not text.strip():
+            errors.append(f"turn {index}: dialogue text is empty")
+        previous_end = end
+    return tuple(errors)
 
 
 def build_shot_plan(timeline: Sequence[DialogueTurn]) -> Tuple[Shot, ...]:
