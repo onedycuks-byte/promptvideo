@@ -46,14 +46,16 @@ class CharacterCatalogTests(unittest.TestCase):
         )
         self.assertEqual(resolve_scene_character(None, catalog)["character_id"], "legacy_a")
 
-    def test_pending_asset_is_not_selectable(self):
-        catalog = merge_character_catalog(
-            [character("legacy_a")],
-            [character("nassaurus_rigged_v1", "pending_binary_upload")],
-            "legacy_a",
-        )
-        with self.assertRaisesRegex(CharacterCatalogError, "not ready"):
-            resolve_scene_character("nassaurus_rigged_v1", catalog)
+    def test_pending_upload_and_validation_states_are_not_selectable(self):
+        for status in ("pending_binary_upload", "pending_binary_validation"):
+            with self.subTest(status=status):
+                catalog = merge_character_catalog(
+                    [character("legacy_a")],
+                    [character("nassaurus_rigged_v1", status)],
+                    "legacy_a",
+                )
+                with self.assertRaisesRegex(CharacterCatalogError, "not ready"):
+                    resolve_scene_character("nassaurus_rigged_v1", catalog)
 
     def test_duplicate_character_id_is_rejected(self):
         with self.assertRaisesRegex(CharacterCatalogError, "duplicate"):
