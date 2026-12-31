@@ -133,7 +133,9 @@ def compile_scene_production(
     """Compile each scene to a separate Edge TTS manifest and animation timeline."""
     if not isinstance(brief, dict) or not isinstance(brief.get("scenes"), list) or not brief["scenes"]:
         raise SceneProductionAdapterError("brief must contain a non-empty scenes list")
-    if not isinstance(compatibility_report, dict) or compatibility_report.get("valid") is not True:
+    if (not isinstance(compatibility_report, dict)
+            or compatibility_report.get("valid") is not True
+            or not isinstance(compatibility_report.get("clips"), list)):
         raise SceneProductionAdapterError("a valid GLTF animation compatibility report is required")
     if not isinstance(character_catalog, dict) or not isinstance(character_catalog.get("characters"), list):
         raise SceneProductionAdapterError("character_catalog must contain a characters list")
@@ -180,6 +182,8 @@ def compile_scene_production(
         if unique:
             clip_by_id[catalog_id] = next(iter(unique.values()))
 
+    if any(not isinstance(item, dict) for item in brief["scenes"]):
+        raise SceneProductionAdapterError("every scene must be an object")
     scenes = sorted(brief["scenes"], key=lambda item: item.get("start_seconds", -1))
     compiled_scenes = []
     previous_end = 0.0
@@ -211,9 +215,14 @@ def compile_scene_production(
         })
         previous_end = float(end)
 
-    target_duration = brief.get("production", {}).get("target_duration_seconds")
-    if target_duration is not None and abs(previous_end - float(target_duration)) > 1e-6:
-        raise SceneProductionAdapterError("scene timeline does not match target_duration_seconds")
+    production = brief.get("production", {})
+    target_duration = production.get("target_duration_seconds") if isinstance(production, dict) else None
+    if target_duration is not None:
+        if (isinstance(target_duration, bool) or not isinstance(target_duration, (int, float))
+                or not math.isfinite(target_duration) or target_duration <= 0):
+            raise SceneProductionAdapterError("target_duration_seconds must be a positive finite number")
+        if abs(previous_end - float(target_duration)) > 1e-6:
+            raise SceneProductionAdapterError("scene timeline does not match target_duration_seconds")
 
     return {
         "project_id": brief.get("project_id"),
