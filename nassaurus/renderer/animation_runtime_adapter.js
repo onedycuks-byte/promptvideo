@@ -63,6 +63,11 @@ function createAnimationRuntime(THREE, options = {}) {
           (!finiteNumber(command.duration_seconds) || command.duration_seconds <= 0)) {
         throw new AnimationRuntimeAdapterError(`animation ${index} has invalid duration_seconds`);
       }
+      if (command.hold === true &&
+          !(finiteNumber(clip.duration) && clip.duration > 0) &&
+          !(finiteNumber(command.duration_seconds) && command.duration_seconds > 0)) {
+        throw new AnimationRuntimeAdapterError(`animation ${index} cannot hold its final pose without a valid clip duration`);
+      }
     }
 
     for (const [index, action] of actions) {
