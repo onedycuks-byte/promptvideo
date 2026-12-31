@@ -21,6 +21,7 @@ class ActingState:
 
 # Ordered keyword groups: first matching intent wins.
 INTENT_KEYWORDS = (
+    ("walking", ("berjalan", "melangkah", "jalan bersama", "ayo jalan")),
     ("laughing", ("haha", "hahaha", "wkwk", "lucu", "tertawa", "ngakak")),
     ("sad", ("sedih", "kecewa", "kehilangan", "menangis", "gagal")),
     ("surprised", ("wah", "astaga", "serius", "benarkah", "masa")),
@@ -32,6 +33,7 @@ INTENT_KEYWORDS = (
 
 
 INTENT_PERFORMANCE = {
+    "walking": ("encouraging", "walking", "walking", 0.8),
     "laughing": ("happy", "reacting", "shoulder_bounce", 0.9),
     "sad": ("sad", "concerned", "hands_close", 0.65),
     "surprised": ("surprised", "reacting", "lean_back", 0.95),
