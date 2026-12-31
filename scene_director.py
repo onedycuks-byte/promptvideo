@@ -23,7 +23,7 @@ class Shot:
 
 def build_shot_plan(timeline: Sequence[DialogueTurn]) -> Tuple[Shot, ...]:
     """Create a shot for each dialogue turn, with short two-shot bookends."""
-    errors = validate_timeline(timeline)
+    errors = _validate_dialogue(timeline)
     if errors:
         raise ValueError("; ".join(errors))
     if not timeline:
