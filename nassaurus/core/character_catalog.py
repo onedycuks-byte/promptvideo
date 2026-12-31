@@ -13,7 +13,7 @@ class CharacterCatalogError(ValueError):
 def _safe_asset_uri(value: Any) -> bool:
     return (
         isinstance(value, str) and bool(value.strip())
-        and not value.startswith("/") and chr(92) not in value and "\\x00" not in value
+        and not value.startswith("/") and chr(92) not in value and "\x00" not in value
         and ".." not in PurePosixPath(value).parts
     )
 
