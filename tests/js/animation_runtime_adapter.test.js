@@ -107,3 +107,15 @@ test("holds a clip on its final sampled pose without wrapping to the first frame
   runtime.applyFrame(frame([{ animation_index: 0, time_seconds: 0.2, weight: 1 }]));
   assert.equal(actualAction.paused, false);
 });
+
+test("rejects final-pose hold without clip duration before changing existing actions", () => {
+  const { THREE, mixers } = fakeThree();
+  const runtime = createAnimationRuntime(THREE, { root: {}, animations: [{ name: "jump" }, clips[1]] });
+  runtime.applyFrame(frame([{ animation_index: 1, time_seconds: 0.1, weight: 1 }]));
+  const existing = mixers[0].cache.get(clips[1]);
+  assert.throws(() => runtime.applyFrame(frame([
+    { animation_index: 1, time_seconds: 0.3, weight: 1 },
+    { animation_index: 0, time_seconds: 1, weight: 1, hold: true }
+  ])), AnimationRuntimeAdapterError);
+  assert.equal(existing.time, 0.1);
+});
