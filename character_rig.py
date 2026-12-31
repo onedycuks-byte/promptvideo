@@ -185,6 +185,29 @@ def pose_at(clip: PoseClip, time_seconds: float) -> Dict[str, float]:
     return dict(frames[-1].joints)
 
 
+
+def blink_at(time_seconds: float, period: float = 3.8, duration: float = 0.18,
+             phase_offset: float = 0.0) -> float:
+    """Return deterministic eye openness (0 closed, 1 open) for a natural blink.
+
+    A smooth close/open cycle repeats at a fixed interval; phase_offset lets
+    characters blink at different moments without introducing random jitter.
+    """
+    values = (time_seconds, period, duration, phase_offset)
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError("blink timing values must be finite")
+    if time_seconds < 0 or period <= 0 or duration <= 0 or duration >= period:
+        raise ValueError("blink time must be non-negative and 0 < duration < period")
+    elapsed = (time_seconds + phase_offset) % period
+    if elapsed >= duration:
+        return 1.0
+    half = duration / 2.0
+    progress = elapsed / half if elapsed <= half else (duration - elapsed) / half
+    progress = max(0.0, min(1.0, progress))
+    eased = progress * progress * (3.0 - 2.0 * progress)
+    return 1.0 - eased
+
+
 def validate_rig(rig: CharacterRig) -> Tuple[str, ...]:
     """Return structural errors; an empty tuple means the rig is valid."""
     errors = []
