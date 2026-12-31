@@ -111,4 +111,6 @@ function createAnimationRuntime(THREE, options = {}) {
   return { mixer, applyFrame, dispose };
 }
 
-module.exports = { AnimationRuntimeAdapterError, createAnimationRuntime };
+const NassaurusAnimationRuntime = { AnimationRuntimeAdapterError, createAnimationRuntime };
+if (typeof module !== "undefined" && module.exports) module.exports = NassaurusAnimationRuntime;
+if (typeof globalThis !== "undefined") globalThis.NassaurusAnimationRuntime = NassaurusAnimationRuntime;
