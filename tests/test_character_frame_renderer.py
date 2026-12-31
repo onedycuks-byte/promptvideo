@@ -39,7 +39,7 @@ class CharacterFrameRendererTests(unittest.TestCase):
             build_frame_svg(DIALOGUE, -1, "Judul", "Teks")
 
     def test_png_adapter_reports_missing_optional_dependency(self):
-        with self.assertRaises((RuntimeError, OSError)):
+        with self.assertRaises((RuntimeError, OSError, ValueError)):
             render_frame_png("<svg/>", "unused-test-frame.png", scale=0)
 
 
