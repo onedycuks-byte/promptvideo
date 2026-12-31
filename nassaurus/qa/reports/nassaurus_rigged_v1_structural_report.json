@@ -6,18 +6,69 @@
   "source_size_bytes": 23366180,
   "sha256": "5a6d7c5b84e8432b3e99c0944b95fb9153383f5fc77349a5ea7ee983ad637e03",
   "gltf_version": 2,
-  "container": {"json_chunk_bytes": 67028, "bin_chunk_bytes": 23299124, "chunk_count": 2},
+  "container": {
+    "json_chunk_bytes": 67028,
+    "bin_chunk_bytes": 23299124,
+    "chunk_count": 2
+  },
   "structure": {
-    "nodes": 26, "meshes": 1, "skins": 1, "joints": 24,
-    "buffer_views": 262, "accessors": 259, "morph_targets": 0
+    "nodes": 26,
+    "meshes": 1,
+    "skins": 1,
+    "joints": 24,
+    "buffer_views": 262,
+    "accessors": 259,
+    "morph_targets": 0
   },
   "animations": [
-    {"name": "Idle", "channels": 7}, {"name": "Walk", "channels": 13},
-    {"name": "Run", "channels": 13}, {"name": "Jump", "channels": 10},
-    {"name": "Wave", "channels": 7}, {"name": "Dance", "channels": 12},
-    {"name": "Punch", "channels": 10}, {"name": "Kick", "channels": 9},
-    {"name": "Crouch idle", "channels": 13}, {"name": "Victory", "channels": 10},
-    {"name": "Zombie walk", "channels": 14}, {"name": "Fall down", "channels": 8}
+    {
+      "name": "Idle",
+      "channels": 7
+    },
+    {
+      "name": "Walk",
+      "channels": 13
+    },
+    {
+      "name": "Run",
+      "channels": 13
+    },
+    {
+      "name": "Jump",
+      "channels": 10
+    },
+    {
+      "name": "Wave",
+      "channels": 7
+    },
+    {
+      "name": "Dance",
+      "channels": 12
+    },
+    {
+      "name": "Punch",
+      "channels": 10
+    },
+    {
+      "name": "Kick",
+      "channels": 9
+    },
+    {
+      "name": "Crouch idle",
+      "channels": 13
+    },
+    {
+      "name": "Victory",
+      "channels": 10
+    },
+    {
+      "name": "Zombie walk",
+      "channels": 14
+    },
+    {
+      "name": "Fall down",
+      "channels": 8
+    }
   ],
   "reference_validation": {
     "buffer_views_within_bin_chunk": true,
@@ -35,9 +86,14 @@
     "joints": 24,
     "animation_mixer_clips_exercised": 12
   },
-  "result": "PASS_TECHNICAL_ACCEPTANCE_PENDING_VISUAL_REVIEW",
+  "result": "PASS_TECHNICAL_ACCEPTANCE_USER_APPROVED_PROVISIONAL_USE",
   "limitations": [
     "Human visual review of all 12 animation clips remains required",
     "No morph targets or dedicated tail/jaw joints are present in this asset"
-  ]
+  ],
+  "user_approval": {
+    "mode": "provisional_production",
+    "visual_review": "not_performed",
+    "note": "User explicitly approved production use before visual review."
+  }
 }
