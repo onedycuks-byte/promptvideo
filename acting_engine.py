@@ -25,7 +25,7 @@ INTENT_KEYWORDS = (
     ("laughing", ("haha", "hahaha", "wkwk", "lucu", "tertawa", "ngakak")),
     ("sad", ("sedih", "kecewa", "kehilangan", "menangis", "gagal")),
     ("surprised", ("wah", "astaga", "serius", "benarkah", "masa")),
-    ("thinking", ("hmm", "berpikir", "menurutku", "bagaimana", "kenapa", "mengapa")),
+    ("thinking", ("hmm", "berpikir", "menurutku", "merenung", "memikirkan")),
     ("encouraging", ("semangat", "jangan menyerah", "kamu bisa", "terus mencoba", "ayo")),
     ("explaining", ("karena", "caranya", "langkah", "pertama", "kedua", "yaitu", "mulailah")),
     ("questioning", ("?", "apa", "siapa", "kapan", "dimana", "di mana")),
