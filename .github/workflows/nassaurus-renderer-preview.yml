@@ -41,6 +41,9 @@ jobs:
       - name: Test combined character skeletal and facial runtime
         working-directory: nassaurus/renderer
         run: python test_combined_character_runtime.py
+      - name: Test live absolute-time lip-sync morph playback
+        working-directory: nassaurus/renderer
+        run: python test_lipsync_morph_integration.py
       - name: Check Three.js
         working-directory: nassaurus/renderer
         run: node -e "const T=require('three'); if(!T.WebGLRenderer) process.exit(1); console.log('Three.js revision',T.REVISION)"
