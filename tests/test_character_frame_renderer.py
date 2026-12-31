@@ -63,6 +63,14 @@ class CharacterFrameRendererTests(unittest.TestCase):
         self.assertGreater(float(bimo.attrib["opacity"]), 0.0)
         self.assertGreater(float(jaka.attrib["opacity"]), 0.0)
 
+    def test_hybrid_fx_are_rendered_for_character_reactions(self):
+        surprise_timeline = ((0.0, 2.0, "BIMO", "Wah, astaga!"),)
+        root = ET.fromstring(build_frame_svg(
+            surprise_timeline, 0.1, "Reaksi", "Kaget"
+        ))
+        ns = "{http://www.w3.org/2000/svg}"
+        self.assertIsNotNone(root.find(f"{ns}g[@id='bimo-impact-burst']"))
+
     def test_renders_numbered_jpeg_sequence_for_mp4(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             count = render_svg_frame_sequence(
