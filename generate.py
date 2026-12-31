@@ -206,7 +206,7 @@ async def main():
     visual_path = WORK / "visual.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-t", str(duration), "-r", str(FPS), "-vf", f"scale={W}:{H},format=yuv420p",
+        "-t", str(duration), "-r", str(FPS), "-vf", f"scale={W}:{H},zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},format=yuv420p",
         "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-movflags", "+faststart",
         str(visual_path),
     ], check=True)
