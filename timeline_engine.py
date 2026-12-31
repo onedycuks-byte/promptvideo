@@ -9,7 +9,11 @@ from character_animation import DialogueTurn, character_states
 from character_composer import compose_character
 from acting_engine import acting_at, build_acting_plan
 from facial_animation import build_facial_state
-from phoneme_lipsync import viseme_for_text_time
+from phoneme_lipsync import (
+    build_viseme_timeline_from_words,
+    viseme_for_text_time,
+    viseme_from_word_timeline,
+)
 
 
 POSE_ALIASES = {
@@ -64,6 +68,7 @@ def frame_at(
     timeline: Sequence[DialogueTurn],
     time_seconds: float,
     fps: int = 12,
+    word_timeline=None,
 ) -> TimelineFrame:
     """Build composed Bimo/Jaka states for a timestamp without rendering."""
     if fps <= 0:
@@ -74,6 +79,7 @@ def frame_at(
     if errors:
         raise ValueError("; ".join(errors))
 
+    word_visemes = build_viseme_timeline_from_words(word_timeline) if word_timeline is not None else None
     frame_number = round(time_seconds * fps)
     states = character_states(timeline, time_seconds, frame_number, fps)
     acting_plan = build_acting_plan(timeline)
@@ -93,11 +99,14 @@ def frame_at(
         is_active_speaker = bool(active_turn and active_turn[2] == name and acting.speaking)
         viseme = None
         if is_active_speaker:
-            viseme = viseme_for_text_time(
-                active_text,
-                time_seconds - active_turn[0],
-                active_turn[1] - active_turn[0],
-            )
+            if word_visemes is not None:
+                viseme = viseme_from_word_timeline(word_visemes, time_seconds, speaker=name)
+            else:
+                viseme = viseme_for_text_time(
+                    active_text,
+                    time_seconds - active_turn[0],
+                    active_turn[1] - active_turn[0],
+                )
         facial = build_facial_state(
             name,
             time_seconds,
