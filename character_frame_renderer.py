@@ -88,13 +88,16 @@ def build_frame_svg(
         pose = pose_data["composition"]["pose"]
         expression = pose_data["composition"]["expression"]
         character_svg = ET.fromstring(render_svg(
-            name, pose, time_seconds, expression, asset_root
+            name, pose, time_seconds, expression, asset_root,
+            pose_data["composition"]["motion_intensity"], pose_data["facial"]
         ))
         wrapper = _add(root, "g", {
             "id": name.lower(),
-            "transform": f"translate({centers[name] - 500 * scale:.2f} 650) scale({scale:.4f})",
+            "transform": f"translate({centers[name] - 500 * scale + camera.get('x', 0.0) * width:.2f} {650 + camera.get('y', 0.0) * height:.2f}) scale({scale:.4f})",
             "data-speaking": "true" if name == speaker else "false",
             "data-viseme": (pose_data.get("viseme") or {}).get("symbol", "REST"),
+            "data-mouth-shape": pose_data["facial"]["mouth_shape"],
+            "data-mouth-open": f"{pose_data['facial']['mouth_open']:.3f}",
         })
         for child in list(character_svg):
             if child.tag != _tag("title"):
