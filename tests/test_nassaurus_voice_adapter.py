@@ -3,6 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
+from tts_word_timing import TICKS_PER_SECOND, normalize_word_boundaries
+
 from nassaurus.adapters.voice_adapter import (
     VoiceAdapterError,
     build_voice_manifest,
@@ -87,6 +89,20 @@ class VoiceMappingTests(unittest.TestCase):
         self.assertEqual(events[-1]["speaker"], "JAKA")
         self.assertIn("mouth_open", events[0])
         self.assertEqual(events[0]["source"], "edge_tts_word_boundary+grapheme_estimate")
+
+    def test_raw_edge_tts_boundaries_flow_into_runtime_viseme_contract(self):
+        words = normalize_word_boundaries([
+            {"type": "WordBoundary", "text": "Bimo", "offset": 2 * TICKS_PER_SECOND,
+             "duration": TICKS_PER_SECOND // 2},
+            {"type": "WordBoundary", "text": "makan", "offset": 3 * TICKS_PER_SECOND,
+             "duration": TICKS_PER_SECOND // 2},
+        ], segment_duration=4.0, speaker="BIMO")
+        events = word_timing_to_lipsync_timeline(words, known_speakers={"BIMO"})
+        self.assertGreater(len(events), 3)
+        self.assertAlmostEqual(events[0]["start"], 2.0)
+        self.assertAlmostEqual(events[-1]["end"], 3.5)
+        self.assertTrue(all(item["speaker"] == "BIMO" for item in events))
+        self.assertTrue(all({"symbol", "start", "end", "mouth_open"} <= set(item) for item in events))
 
     def test_runtime_timeline_preserves_real_word_gaps(self):
         events = word_timing_to_lipsync_timeline([
