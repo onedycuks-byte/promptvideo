@@ -1,7 +1,7 @@
 import unittest
 
 from character_rig import (
-    BIMO_RIG, JAKA_RIG, EXPRESSIONS, POSE_LIBRARY, pose_at, refine_pose, validate_rig,
+    BIMO_RIG, JAKA_RIG, EXPRESSIONS, POSE_LIBRARY, blink_at, pose_at, refine_pose, validate_rig,
 )
 
 
@@ -62,6 +62,23 @@ class CharacterRigBlueprintTests(unittest.TestCase):
         from character_rig import PoseClip
         with self.assertRaises(ValueError):
             pose_at(PoseClip("broken", 0, ()), 0)
+
+
+    def test_blink_is_deterministic_smooth_and_periodic(self):
+        self.assertEqual(blink_at(0.0), blink_at(3.8))
+        self.assertAlmostEqual(blink_at(0.09), 0.0)
+        self.assertAlmostEqual(blink_at(0.0), 1.0)
+        self.assertAlmostEqual(blink_at(0.18), 1.0)
+        self.assertEqual(blink_at(0.04), blink_at(0.04))
+        self.assertNotEqual(blink_at(0.04), blink_at(0.08))
+
+    def test_blink_phase_can_be_offset_and_invalid_timing_is_rejected(self):
+        self.assertEqual(blink_at(0.0, phase_offset=0.0), 1.0)
+        self.assertLess(blink_at(0.0, phase_offset=0.09), 0.01)
+        with self.assertRaises(ValueError):
+            blink_at(-0.1)
+        with self.assertRaises(ValueError):
+            blink_at(0.1, duration=4.0)
 
 
 if __name__ == "__main__":
