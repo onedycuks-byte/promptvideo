@@ -55,6 +55,14 @@ class CharacterFrameRendererTests(unittest.TestCase):
         self.assertGreater(float(mouth.attrib["data-mouth-open"]), 0.0)
 
 
+    def test_camera_visibility_is_rendered_as_opacity(self):
+        root = ET.fromstring(build_frame_svg(DIALOGUE, 1.9, "Tes Kamera", "Adegan"))
+        ns = "{http://www.w3.org/2000/svg}"
+        bimo = root.find(f"{ns}g[@id='bimo']")
+        jaka = root.find(f"{ns}g[@id='jaka']")
+        self.assertGreater(float(bimo.attrib["opacity"]), 0.0)
+        self.assertGreater(float(jaka.attrib["opacity"]), 0.0)
+
     def test_renders_numbered_jpeg_sequence_for_mp4(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             count = render_svg_frame_sequence(
