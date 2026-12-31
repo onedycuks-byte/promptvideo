@@ -285,7 +285,7 @@ def make_music(path, duration):
 async def main():
     now = dt.datetime.now(dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=7)))
     slot = (int(os.getenv("VIDEO_SLOT", "1")) - 1) % 4
-    topic_index = (now.timetuple().tm_yday + slot) % len(TOPICS)
+    topic_index = int(os.getenv("VIDEO_TOPIC_INDEX", str((now.timetuple().tm_yday + slot) % len(TOPICS)))) % len(TOPICS)
     title, narration, captions = TOPICS[topic_index]
 
     dialogue_path = WORK / "dialogue.mp3"
@@ -297,7 +297,7 @@ async def main():
 
     # Render the actual SVG character compositor frame-by-frame. The legacy
     # Pillow renderer remains available only as an explicit emergency fallback.
-    animation_fps = int(os.getenv("ANIMATION_FPS", "12"))
+    animation_fps = int(os.getenv("ANIMATION_FPS", str(FPS)))
     use_svg_renderer = os.getenv("USE_SVG_CHARACTER_RENDERER", "1").strip().lower() not in ("0", "false", "no")
     with word_timing_path.open("r", encoding="utf-8") as timing_file:
         word_timeline = json.load(timing_file)
