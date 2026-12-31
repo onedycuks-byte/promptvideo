@@ -11,6 +11,7 @@ class StateSpec:
     clip_id: str
     priority: int = 0
     loop: bool = True
+    duration_seconds: float | None = None
     interruptible: bool = True
     allowed_next: tuple[str, ...] = ()
 
@@ -47,6 +48,10 @@ class AnimationStateMachine:
             raise ValueError(f"unknown initial state: {initial}")
         if any(not s.name or not s.clip_id for s in states):
             raise ValueError("state name and clip_id must be non-empty")
+        if any(s.duration_seconds is not None and s.duration_seconds <= 0 for s in states):
+            raise ValueError("duration_seconds must be positive when supplied")
+        if any(not s.loop and s.duration_seconds is None for s in states):
+            raise ValueError("non-looping states require duration_seconds")
         unknown = {n for s in states for n in s.allowed_next if n not in self.states}
         if unknown:
             raise ValueError(f"allowed_next references unknown states: {sorted(unknown)}")
@@ -98,7 +103,9 @@ class AnimationStateMachine:
                 self.previous = None
                 self.transition = None
         clip_finished = False
-        if not self.current.spec.loop and self.current.elapsed >= 0:
+        if (not self.current.spec.loop
+                and self.current.spec.duration_seconds is not None
+                and self.current.elapsed >= self.current.spec.duration_seconds):
             clip_finished = True
         return self.snapshot(clip_finished=clip_finished)
 
