@@ -1,8 +1,6 @@
 name: PromptVideo Auto
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       slot:
@@ -17,13 +15,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: promptvideo-${{ github.workflow }}-${{ github.ref }}
+  group: promptvideo-render-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,7 +45,7 @@ jobs:
         shell: bash
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "value=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+            VALUE="${{ inputs.slot }}"
           else
             HOUR=$(date -u +%H)
             case "$HOUR" in
@@ -57,16 +55,25 @@ jobs:
               12) VALUE=4 ;;
               *) VALUE=1 ;;
             esac
-            echo "value=$VALUE" >> "$GITHUB_OUTPUT"
           fi
+          if ! [[ "$VALUE" =~ ^[1-4]$ ]]; then
+            echo "Slot harus bernilai 1 sampai 4, bukan: $VALUE"
+            exit 1
+          fi
+          echo "value=$VALUE" >> "$GITHUB_OUTPUT"
 
-      - name: Render 20-second video
+      - name: Render vertical video (1080x1920)
         env:
           VIDEO_SLOT: ${{ steps.slot.outputs.value }}
+          VIDEO_WIDTH: "1080"
+          VIDEO_HEIGHT: "1920"
+          VIDEO_FPS: "24"
+          VIDEO_DURATION: "30"
           TTS_VOICE: id-ID-ArdiNeural
         run: python generate.py
 
       - name: Upload video to YouTube (private test)
+        continue-on-error: true
         env:
           YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
         run: python upload_youtube.py
@@ -75,7 +82,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: promptvideo-${{ github.run_number }}
+          name: promptvideo-${{ github.run_number }}-slot${{ steps.slot.outputs.value }}
           path: output/*.mp4
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
