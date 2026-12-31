@@ -174,6 +174,8 @@ def pose_at(clip: PoseClip, time_seconds: float) -> Dict[str, float]:
     for left, right in zip(frames, frames[1:]):
         if left.time <= t <= right.time:
             ratio = (t - left.time) / (right.time - left.time)
+            # Smoothstep removes abrupt velocity changes at keyframe boundaries.
+            ratio = ratio * ratio * (3.0 - 2.0 * ratio)
             joints = set(left.joints) | set(right.joints)
             return {
                 joint: left.joints.get(joint, 0.0)
@@ -198,3 +200,48 @@ def validate_rig(rig: CharacterRig) -> Tuple[str, ...]:
         if part.angle_limits[0] > part.angle_limits[1]:
             errors.append(f"{part.name}: invalid angle limits")
     return tuple(errors)
+
+
+
+SECONDARY_MOTION = {
+    "idle": {"head": 0.9, "left_upper_arm": 0.45, "right_upper_arm": 0.45},
+    "questioning": {"head": 1.4, "right_upper_arm": 1.5, "right_forearm": 1.8},
+    "explaining": {"head": 0.8, "left_upper_arm": 1.8, "left_forearm": 2.6,
+                   "right_upper_arm": 1.4, "right_forearm": 2.2},
+    "listening": {"head": 0.8, "left_forearm": 0.55, "right_forearm": 0.55},
+    "encouraging": {"head": 1.0, "left_upper_arm": 2.0, "right_upper_arm": 2.0,
+                    "left_forearm": 1.5, "right_forearm": 1.5},
+    "thinking": {"head": 1.2, "right_upper_arm": 0.8, "right_forearm": 1.1},
+    "laughing": {"head": 2.2, "left_upper_arm": 1.8, "right_upper_arm": 1.8,
+                 "left_forearm": 1.2, "right_forearm": 1.2},
+    "walking": {"left_thigh": 3.0, "right_thigh": 3.0, "left_shin": 1.8,
+                "right_shin": 1.8, "left_upper_arm": 2.2, "right_upper_arm": 2.2},
+}
+
+
+def refine_pose(
+    pose: Mapping[str, float],
+    time_seconds: float,
+    pose_name: str = "idle",
+    intensity: float = 1.0,
+) -> Dict[str, float]:
+    """Add small deterministic secondary motion to a primary pose.
+
+    The result remains joint-angle metadata. Intensity is clamped to [0, 1],
+    so dialogue acting can fade naturally into a still pose.
+    """
+    if not math.isfinite(time_seconds) or time_seconds < 0:
+        raise ValueError("time_seconds must be a finite non-negative number")
+    if not math.isfinite(intensity):
+        raise ValueError("intensity must be finite")
+    strength = max(0.0, min(1.0, intensity))
+    amplitudes = SECONDARY_MOTION.get(pose_name)
+    if amplitudes is None:
+        raise KeyError(f"unknown motion profile: {pose_name}")
+    result = dict(pose)
+    cycle = 1.0 if pose_name == "walking" else 2.4
+    for index, (joint, amplitude) in enumerate(amplitudes.items()):
+        phase = index * 0.72
+        offset = math.sin((2.0 * math.pi * time_seconds / cycle) + phase)
+        result[joint] = result.get(joint, 0.0) + offset * amplitude * strength
+    return result
