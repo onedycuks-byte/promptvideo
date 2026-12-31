@@ -59,7 +59,7 @@ def wrap_text(draw, text, selected_font, max_width):
     return lines
 
 
-def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blink=False):
+def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blink=False, motion=0.0):
     """Draw a recurring big-head, small-body cartoon friend."""
     ink = (55, 43, 38)
     skin = (224, 164, 119)
@@ -100,16 +100,17 @@ def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blin
     d.line((cx+50, body_bottom+92, cx+80, body_bottom+98), fill=(120, 75, 48), width=17)
 
     # Arms change pose from scene to scene.
-    arm_y = body_top + 55
+    arm_y = body_top + 55 + int(9 * motion)
+    hand_bob = int(24 * motion)
     if pose % 4 == 0:  # explaining
-        d.line((cx-65, arm_y, cx-135, arm_y-55), fill=skin, width=27)
-        d.line((cx+65, arm_y, cx+120, arm_y+65), fill=skin, width=27)
+        d.line((cx-65, arm_y, cx-135, arm_y-55-hand_bob), fill=skin, width=27)
+        d.line((cx+65, arm_y, cx+120, arm_y+65+hand_bob), fill=skin, width=27)
     elif pose % 4 == 1:  # thinking
-        d.line((cx-65, arm_y, cx-112, arm_y+80), fill=skin, width=27)
-        d.line((cx+65, arm_y, cx+90, head_y+48), fill=skin, width=27)
+        d.line((cx-65, arm_y, cx-112, arm_y+80+hand_bob), fill=skin, width=27)
+        d.line((cx+65, arm_y, cx+90, head_y+48+hand_bob), fill=skin, width=27)
     elif pose % 4 == 2:  # encouraging
-        d.line((cx-65, arm_y, cx-130, arm_y-65), fill=skin, width=27)
-        d.line((cx+65, arm_y, cx+135, arm_y-70), fill=skin, width=27)
+        d.line((cx-65, arm_y, cx-130, arm_y-65-hand_bob), fill=skin, width=27)
+        d.line((cx+65, arm_y, cx+135, arm_y-70+hand_bob), fill=skin, width=27)
     else:  # listening
         d.line((cx-65, arm_y, cx-105, arm_y+80), fill=skin, width=27)
         d.line((cx+65, arm_y, cx+115, arm_y+80), fill=skin, width=27)
@@ -137,10 +138,15 @@ def draw_scene(index, title, caption, speaker=None, mouth_open=False, frame_no=0
     d.ellipse((90, 625, W-90, 1450), fill=(226, 235, 228))
     d.ellipse((145, 1260, W-145, 1455), fill=(211, 224, 214))
     blink = (frame_no % 83) in (0, 1)
-    draw_person(d, W//2-190, 900, (73, 119, 91), (92, 77, 61), index, "BIMO",
-                mouth_open=(speaker == "BIMO" and mouth_open), blink=blink)
-    draw_person(d, W//2+190, 900, (190, 139, 65), (83, 76, 68), index+1, "JAKA",
-                mouth_open=(speaker == "JAKA" and mouth_open), blink=(frame_no % 97) in (0, 1))
+    phase = math.sin(frame_no * 0.34)
+    bimo_motion = phase if speaker == "BIMO" else phase * 0.28
+    jaka_motion = phase if speaker == "JAKA" else phase * 0.28
+    bimo_bob = int((5 if speaker == "BIMO" else 2) * math.sin(frame_no * 0.22))
+    jaka_bob = int((5 if speaker == "JAKA" else 2) * math.sin(frame_no * 0.22 + 1.2))
+    draw_person(d, W//2-190, 900 + bimo_bob, (73, 119, 91), (92, 77, 61), index, "BIMO",
+                mouth_open=(speaker == "BIMO" and mouth_open), blink=blink, motion=bimo_motion)
+    draw_person(d, W//2+190, 900 + jaka_bob, (190, 139, 65), (83, 76, 68), index+1, "JAKA",
+                mouth_open=(speaker == "JAKA" and mouth_open), blink=(frame_no % 97) in (0, 1), motion=jaka_motion)
 
     # Caption panel.
     panel = (58, 1510, W - 58, 1810)
