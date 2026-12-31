@@ -4,6 +4,7 @@ Builds a deterministic 1080x1920-ready SVG frame from the character timeline,
 shot plan, and caption data. Rasterization is an optional CairoSVG adapter.
 """
 from pathlib import Path
+import math
 from xml.etree import ElementTree as ET
 
 from scene_director import build_shot_plan, camera_at
@@ -171,7 +172,7 @@ def render_svg_frame_sequence(
 
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
-    frame_count = int(__import__("math").ceil(duration * fps))
+    frame_count = int(math.ceil(duration * fps))
     scene_duration = duration / len(captions)
 
     for frame_number in range(frame_count):
