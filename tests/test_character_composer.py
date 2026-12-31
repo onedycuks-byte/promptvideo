@@ -1,0 +1,46 @@
+import unittest
+
+from character_composer import compose_character
+
+
+class CharacterComposerTests(unittest.TestCase):
+    def test_composes_all_parts_and_manifest_layers(self):
+        result = compose_character("BIMO", "idle")
+        self.assertEqual(result["character"], "BIMO")
+        self.assertGreaterEqual(len(result["parts"]), 10)
+        self.assertGreaterEqual(len(result["layers"]), 10)
+        self.assertIn("matrix(", result["parts"]["head"]["transform"])
+
+    def test_pose_changes_arm_transform(self):
+        idle = compose_character("BIMO", "idle")
+        explain = compose_character("BIMO", "explaining")
+        self.assertNotEqual(
+            idle["parts"]["left_upper_arm"]["transform"],
+            explain["parts"]["left_upper_arm"]["transform"],
+        )
+
+    def test_parent_motion_is_inherited_by_child(self):
+        idle = compose_character("JAKA", "idle")
+        listening = compose_character("JAKA", "listening")
+        self.assertNotEqual(
+            idle["parts"]["head"]["transform"],
+            listening["parts"]["head"]["transform"],
+        )
+
+    def test_expression_is_separate_from_pose(self):
+        neutral = compose_character("BIMO", "idle", expression_name="neutral")
+        happy = compose_character("BIMO", "idle", expression_name="happy")
+        self.assertNotEqual(neutral["face"], happy["face"])
+        self.assertEqual(neutral["parts"]["torso"], happy["parts"]["torso"])
+
+    def test_invalid_character_pose_and_expression_rejected(self):
+        with self.assertRaises(KeyError):
+            compose_character("OTHER")
+        with self.assertRaises(KeyError):
+            compose_character("BIMO", "flying")
+        with self.assertRaises(KeyError):
+            compose_character("BIMO", expression_name="confused")
+
+
+if __name__ == "__main__":
+    unittest.main()
