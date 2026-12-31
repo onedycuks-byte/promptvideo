@@ -176,3 +176,13 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Waktu kata memakai timestamp dari layanan TTS, bukan pembagian rata berdasarkan panjang kalimat. Jika provider tidak mengirim event batas kata, daftar metadata bisa kosong dan perlu fallback.
 - Pengujian memeriksa konversi tick, normalisasi waktu absolut antar-giliran, batas durasi segmen, deduplikasi, dan pencarian kata aktif.
 - Workflow hanya memeriksa sintaks dan unit test. Tidak ada TTS yang dipanggil dan tidak ada audio/gambar/MP4 yang dibuat selama validasi.
+
+
+## Phase 21 — Word-aligned Viseme Integration
+
+- `phoneme_lipsync.py` kini menyediakan `build_viseme_timeline_from_words()` untuk membagi setiap kata menjadi urutan viseme di dalam rentang waktu kata yang diterima dari Edge TTS.
+- Timestamp tetap absolut terhadap gabungan dialog, sehingga jeda antar-kata tidak dipaksa terisi gerakan mulut.
+- `viseme_from_word_timeline()` memilih bentuk mulut berdasarkan waktu dan pembicara; saat berada di jeda atau pembicara tidak cocok, hasilnya adalah mulut tertutup.
+- `timeline_engine.frame_at()` menerima parameter opsional `word_timeline`. Jika tersedia, timeline menggunakan waktu kata TTS; jika tidak diberikan, mekanisme teks-per-giliran sebelumnya tetap menjadi fallback.
+- Pengujian mencakup pembagian viseme di dalam batas kata, jeda, identitas pembicara, dan integrasi ke frame Bimo/Jaka.
+- Integrasi ini masih berupa metadata animasi. Pipeline render utama belum diubah untuk memakai data word-timing per frame, dan tidak ada MP4 yang dibuat.
