@@ -25,21 +25,8 @@ FRAMES = WORK / "scenes"
 OUT.mkdir(exist_ok=True)
 FRAMES.mkdir(parents=True, exist_ok=True)
 
-TOPICS = [
-    ("Jangan Menunda", "Kebiasaan menunda membuat pekerjaan terasa semakin berat. Mulailah dari langkah kecil hari ini. Lima menit tindakan lebih baik daripada rencana besar yang tidak pernah dimulai.", ["Jangan menunda", "Mulai dari hal kecil", "Lakukan sekarang", "Sedikit demi sedikit"]),
-    ("Berani Mengakui Salah", "Setiap orang pernah melakukan kesalahan. Orang yang hebat bukan yang selalu benar, tetapi yang berani mengakui kesalahan, meminta maaf, dan memperbaiki tindakannya.", ["Semua bisa salah", "Akui dengan jujur", "Berani meminta maaf", "Perbaiki tindakan"]),
-    ("Manfaat Membaca", "Membaca menambah pengetahuan dan melatih cara berpikir. Tidak harus langsung satu buku. Luangkan sepuluh menit setiap hari untuk membaca sesuatu yang bermanfaat.", ["Membaca itu penting", "Pengetahuan bertambah", "Mulai sepuluh menit", "Biasakan setiap hari"]),
-    ("Jaga Kebersihan", "Lingkungan bersih membuat kita lebih nyaman dan sehat. Biasakan membuang sampah pada tempatnya, merapikan barang, dan menjaga kebersihan mulai dari rumah sendiri.", ["Lingkungan bersih", "Hidup lebih nyaman", "Buang sampah di tempatnya", "Mulai dari rumah"]),
-    ("Dengarkan Sebelum Menjawab", "Saat orang lain berbicara, dengarkan sampai selesai. Jangan terburu-buru memotong. Mendengarkan dengan baik membantu kita memahami masalah dan menghargai sesama.", ["Dengarkan dahulu", "Jangan memotong", "Pahami maksudnya", "Hargai sesama"]),
-    ("Hemat Air", "Air bersih sangat berharga. Matikan keran ketika tidak digunakan, gunakan air secukupnya, dan perbaiki kebocoran. Kebiasaan sederhana membantu menjaga persediaan air.", ["Air sangat berharga", "Gunakan secukupnya", "Matikan keran", "Jaga persediaannya"]),
-    ("Berterima Kasih", "Ucapan terima kasih terlihat sederhana, tetapi membuat orang merasa dihargai. Biasakan mengucapkannya ketika menerima bantuan, perhatian, atau kebaikan dari siapa pun.", ["Jangan lupa berterima kasih", "Hargai kebaikan orang", "Ucapkan dengan tulus", "Sebarkan kebiasaan baik"]),
-    ("Disiplin Waktu", "Waktu yang sudah berlalu tidak bisa diulang. Buat jadwal sederhana, dahulukan hal penting, dan usahakan datang tepat waktu. Disiplin dimulai dari kebiasaan kecil.", ["Waktu sangat berharga", "Buat jadwal sederhana", "Dahulukan yang penting", "Biasakan tepat waktu"]),
-    ("Jangan Mengejek", "Setiap orang memiliki kelebihan dan kekurangan. Jangan menjadikan kekurangan orang lain sebagai bahan ejekan. Kata-kata yang baik bisa menguatkan, sedangkan ejekan bisa melukai.", ["Setiap orang berbeda", "Jangan mengejek", "Pilih kata yang baik", "Jaga perasaan sesama"]),
-    ("Rajin Menabung", "Menabung mengajarkan kita mengatur uang. Sisihkan sedikit dari uang yang dimiliki sebelum membeli sesuatu. Jumlah kecil yang dikumpulkan rutin dapat menjadi bekal di kemudian hari.", ["Belajar mengatur uang", "Sisihkan sedikit", "Lakukan dengan rutin", "Siapkan masa depan"]),
-    ("Berani Bertanya", "Tidak memahami sesuatu bukanlah hal memalukan. Bertanyalah dengan sopan ketika bingung. Pertanyaan yang baik membantu kita belajar dan mencegah kesalahpahaman.", ["Tidak tahu itu wajar", "Jangan malu bertanya", "Bertanya dengan sopan", "Terus belajar"]),
-    ("Tolong-Menolong", "Membantu tidak harus dengan sesuatu yang besar. Menawarkan bantuan, berbagi ilmu, atau mendengarkan teman juga berarti. Kebaikan kecil dapat membuat hari seseorang lebih baik.", ["Bantu sesama", "Tak harus besar", "Berbagi dan mendengarkan", "Mulai dari hal kecil"]),
-    ("Kenapa Langit Biru?", "Cahaya matahari terdiri dari berbagai warna. Ketika memasuki atmosfer, molekul udara menyebarkan cahaya biru lebih kuat daripada cahaya merah. Cahaya biru yang tersebar ke berbagai arah itulah yang membuat langit tampak biru bagi mata kita.", ["Cahaya matahari punya banyak warna", "Udara menyebarkan cahaya biru", "Biru tersebar ke berbagai arah", "Itulah sebabnya langit tampak biru"]),
-]
+with open(Path(__file__).parent / "data" / "knowledge_scripts.json", encoding="utf-8") as script_file:
+    SCRIPT_BANK = json.load(script_file)["scripts"]
 
 PALETTES = [(31, 112, 94), (42, 103, 145), (133, 91, 157), (190, 119, 48)]
 
@@ -286,8 +273,12 @@ def make_music(path, duration):
 async def main():
     now = dt.datetime.now(dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=7)))
     slot = (int(os.getenv("VIDEO_SLOT", "1")) - 1) % 4
-    topic_index = int(os.getenv("VIDEO_TOPIC_INDEX", str((now.timetuple().tm_yday + slot) % len(TOPICS)))) % len(TOPICS)
-    title, narration, captions = TOPICS[topic_index]
+    # Four distinct scripts per WIB day; 240 scripts cover 60 days.
+    day_index = (now.date() - dt.date(2027, 1, 1)).days
+    default_index = (day_index * 4 + slot) % len(SCRIPT_BANK)
+    script_index = int(os.getenv("VIDEO_TOPIC_INDEX", str(default_index))) % len(SCRIPT_BANK)
+    script = SCRIPT_BANK[script_index]
+    title, narration, captions = script["title"], script["narration"], script["captions"]
 
     dialogue_path = WORK / "dialogue.mp3"
     dialogue_duration, subtitle_path, bimo_voice, jaka_voice, timeline, word_timing_path = await make_dialogue(
@@ -367,6 +358,7 @@ async def main():
         f"{mp4_info['duration']:.2f}s | H.264/AAC"
     )
     print(f"Created: {output_path}")
+    print(f"Knowledge script: {script['id']} | Category: {script['category']} | Topic: {title}")
     print(f"Topic: {title} | Bimo: {bimo_voice} | Jaka: {jaka_voice}")
     print(f"Resolution: {W}x{H} | FPS: {FPS} | Duration: {duration}s")
     print(f"Dialogue duration: {dialogue_duration:.2f}s | Subtitles: {subtitle_path}")
