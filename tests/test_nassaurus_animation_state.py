@@ -8,7 +8,7 @@ def machine():
         StateSpec("idle", "idle_clip", priority=0, allowed_next=("walk", "talk", "wave")),
         StateSpec("walk", "walk_clip", priority=1, allowed_next=("idle", "talk")),
         StateSpec("talk", "talk_clip", priority=2, allowed_next=("idle", "walk")),
-        StateSpec("wave", "wave_clip", priority=3, loop=False, interruptible=False),
+        StateSpec("wave", "wave_clip", priority=3, loop=False, duration_seconds=0.8, interruptible=False),
     ], "idle")
 
 
