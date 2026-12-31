@@ -6,7 +6,6 @@ from dataclasses import dataclass
 import re
 from typing import Sequence, Tuple
 
-from timeline_engine import validate_timeline
 
 
 @dataclass(frozen=True)
@@ -62,6 +61,8 @@ def _smoothstep(value: float) -> float:
 
 def build_acting_plan(timeline: Sequence[Tuple[float, float, str, str]]) -> Tuple[dict, ...]:
     """Build one speaker/listener performance cue per dialogue turn."""
+    from timeline_engine import validate_timeline
+
     errors = validate_timeline(timeline)
     if errors:
         raise ValueError("; ".join(errors))
