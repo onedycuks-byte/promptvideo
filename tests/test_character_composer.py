@@ -33,6 +33,16 @@ class CharacterComposerTests(unittest.TestCase):
         self.assertNotEqual(neutral["face"], happy["face"])
         self.assertEqual(neutral["parts"]["torso"], happy["parts"]["torso"])
 
+    def test_motion_intensity_controls_secondary_motion(self):
+        still = compose_character("BIMO", "idle", 0.5, motion_intensity=0.0)
+        moving = compose_character("BIMO", "idle", 0.5, motion_intensity=1.0)
+        self.assertNotEqual(
+            still["parts"]["head"]["transform"],
+            moving["parts"]["head"]["transform"],
+        )
+        self.assertEqual(still["motion_intensity"], 0.0)
+        self.assertEqual(moving["motion_intensity"], 1.0)
+
     def test_invalid_character_pose_and_expression_rejected(self):
         with self.assertRaises(KeyError):
             compose_character("OTHER")
