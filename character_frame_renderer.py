@@ -7,6 +7,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from scene_director import build_shot_plan, camera_at
+from build_character_assets import build_character
+from character_assets import asset_manifest
 from svg_renderer import render_svg
 from timeline_engine import frame_at, validate_timeline
 
@@ -43,6 +45,16 @@ def build_frame_svg(
         raise ValueError("frame dimensions must be positive")
     if time_seconds < 0:
         raise ValueError("time_seconds must be non-negative")
+
+    root_dir = Path(asset_root) if asset_root is not None else Path("assets/characters")
+    for character in ("BIMO", "JAKA"):
+        manifest = asset_manifest(character)
+        missing = any(
+            not (root_dir / character.lower() / (layer["key"] + ".svg")).is_file()
+            for layer in manifest["layers"] if layer.get("required", True)
+        )
+        if missing:
+            build_character(character, root_dir)
 
     state = frame_at(timeline, time_seconds, fps=12, word_timeline=word_timeline)
     camera = camera_at(build_shot_plan(timeline), time_seconds)
@@ -88,7 +100,7 @@ def build_frame_svg(
         pose = pose_data["composition"]["pose"]
         expression = pose_data["composition"]["expression"]
         character_svg = ET.fromstring(render_svg(
-            name, pose, time_seconds, expression, asset_root,
+            name, pose, time_seconds, expression, root_dir,
             pose_data["composition"]["motion_intensity"], pose_data["facial"]
         ))
         wrapper = _add(root, "g", {
