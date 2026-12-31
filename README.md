@@ -157,3 +157,13 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Intensitas akting mengatur kekuatan arah pandang dan ekspresi. Data wajah terintegrasi ke `timeline_engine.py` dan `character_composer.py`.
 - Lipsync masih ritmis berbasis waktu dialog, bukan sinkronisasi fonem dari audio.
 - Seluruh perubahan berupa metadata dan tes unit. Workflow validasi tidak membuat gambar, audio, atau MP4.
+
+
+## Phase 19 — Text-timed Phoneme / Viseme Lip-Sync
+
+- `phoneme_lipsync.py` memetakan huruf dan kelompok bunyi tulisan Indonesia menjadi pose mulut praktis: vokal A/E/I/O/U, penutupan M/B/P, FV, W, Y, serta beberapa kelompok konsonan.
+- Setiap pose diberi bobot durasi lalu disebarkan sepanjang durasi giliran dialog yang sudah diketahui.
+- `timeline_engine.py` memilih viseme aktif untuk pembicara dan meneruskannya ke Facial Animation Engine; pendengar tidak menerima gerakan mulut pembicara.
+- Ini pendekatan grapheme-to-viseme berbasis teks, bukan deteksi fonem akustik atau alignment kata dari audio. Akurasi waktu per suku kata masih perkiraan karena timestamp kata dari TTS belum diekstrak.
+- Tes memeriksa urutan pose mulut, pembagian durasi, lookup timestamp, dan integrasi timeline.
+- Hanya metadata dan tes kode yang dijalankan; tidak ada gambar, audio, atau MP4 yang dibuat.
