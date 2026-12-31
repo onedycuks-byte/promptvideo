@@ -44,6 +44,18 @@ def _matrix_string(matrix: Tuple[float, ...]) -> str:
     return "matrix(" + " ".join(f"{value:.5f}" for value in matrix) + ")"
 
 
+def _blend_pose(base: Dict[str, float], target: Dict[str, float], amount: float) -> Dict[str, float]:
+    """Blend joint angles using the shortest rotation path."""
+    strength = max(0.0, min(1.0, float(amount)))
+    result = {}
+    for joint in set(base) | set(target):
+        start = float(base.get(joint, 0.0))
+        end = float(target.get(joint, 0.0))
+        delta = (end - start + 180.0) % 360.0 - 180.0
+        result[joint] = start + delta * strength
+    return result
+
+
 def compose_character(character_name: str, pose_name: str = "idle",
                       time_seconds: float = 0.0,
                       expression_name: str = "neutral",
@@ -64,9 +76,15 @@ def compose_character(character_name: str, pose_name: str = "idle",
     if errors:
         raise ValueError("; ".join(errors))
 
-    pose = pose_at(POSE_LIBRARY[pose_name], time_seconds)
-    pose = refine_pose(pose, time_seconds, pose_name, motion_intensity)
-    pose = apply_gesture(pose, gesture, time_seconds, motion_intensity)
+    strength = max(0.0, min(1.0, float(motion_intensity)))
+    # Blend the main pose from a neutral idle stance. Previously only
+    # secondary motion and gestures respected intensity, so a new dialogue
+    # turn could snap the arms/head into a full pose on its first frame.
+    neutral_pose = pose_at(POSE_LIBRARY["idle"], time_seconds)
+    target_pose = pose_at(POSE_LIBRARY[pose_name], time_seconds)
+    pose = _blend_pose(neutral_pose, target_pose, strength)
+    pose = refine_pose(pose, time_seconds, pose_name, strength)
+    pose = apply_gesture(pose, gesture, time_seconds, strength)
     expression = EXPRESSIONS[expression_name]
     parts = {part.name: part for part in rig.parts}
     world: Dict[str, Tuple[float, ...]] = {}
@@ -97,7 +115,7 @@ def compose_character(character_name: str, pose_name: str = "idle",
         "gesture": gesture,
         "expression": expression_name,
         "time_seconds": float(time_seconds),
-        "motion_intensity": max(0.0, min(1.0, float(motion_intensity))),
+        "motion_intensity": strength,
         "canvas": manifest["canvas"],
         "palette": manifest["palette"],
         "layers": manifest["layers"],
