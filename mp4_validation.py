@@ -44,10 +44,28 @@ def inspect_mp4(path):
     if duration <= 0:
         raise ValueError("MP4 duration must be positive")
 
+    def stream_duration(stream):
+        try:
+            value = float(stream["duration"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        return value if value > 0 else None
+
+    video_duration = stream_duration(video)
+    audio_duration = stream_duration(audio)
+    av_drift = (
+        abs(video_duration - audio_duration)
+        if video_duration is not None and audio_duration is not None
+        else None
+    )
+
     return {
         "path": str(media_path),
         "size_bytes": media_path.stat().st_size,
         "duration": duration,
+        "video_duration": video_duration,
+        "audio_duration": audio_duration,
+        "av_drift": av_drift,
         "width": int(video["width"]),
         "height": int(video["height"]),
         "video_codec": video["codec_name"],
@@ -55,8 +73,11 @@ def inspect_mp4(path):
     }
 
 
-def validate_mp4(path, expected_width=None, expected_height=None, min_duration=1.0):
-    """Validate codecs, streams, dimensions, and minimum duration."""
+def validate_mp4(
+    path, expected_width=None, expected_height=None, min_duration=1.0,
+    max_av_drift=1.0,
+):
+    """Validate codecs, streams, dimensions, duration, and A/V synchronization."""
     details = inspect_mp4(path)
     if expected_width is not None and details["width"] != expected_width:
         raise ValueError(
@@ -70,6 +91,13 @@ def validate_mp4(path, expected_width=None, expected_height=None, min_duration=1
         raise ValueError(
             f"video is too short: {details['duration']:.2f}s < {min_duration:.2f}s"
         )
+    if max_av_drift < 0:
+        raise ValueError("max_av_drift must be non-negative")
+    drift = details["av_drift"]
+    if drift is not None and drift > max_av_drift:
+        raise ValueError(
+            f"audio/video duration mismatch: {drift:.2f}s > {max_av_drift:.2f}s"
+        )
     return details
 
 
@@ -79,6 +107,7 @@ def main():
     parser.add_argument("--width", type=int)
     parser.add_argument("--height", type=int)
     parser.add_argument("--min-duration", type=float, default=1.0)
+    parser.add_argument("--max-av-drift", type=float, default=1.0)
     args = parser.parse_args()
 
     failed = False
@@ -89,10 +118,13 @@ def main():
                 expected_width=args.width,
                 expected_height=args.height,
                 min_duration=args.min_duration,
+                max_av_drift=args.max_av_drift,
             )
             print(
                 f"OK: {info['path']} | {info['width']}x{info['height']} | "
-                f"{info['duration']:.2f}s | H.264/AAC | {info['size_bytes']} bytes"
+                f"{info['duration']:.2f}s | H.264/AAC | A/V drift: "
+                f"{info['av_drift'] if info['av_drift'] is not None else 'not reported'} | "
+                f"{info['size_bytes']} bytes"
             )
         except (ValueError, subprocess.CalledProcessError, OSError) as exc:
             failed = True
