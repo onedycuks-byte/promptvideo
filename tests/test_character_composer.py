@@ -43,6 +43,22 @@ class CharacterComposerTests(unittest.TestCase):
         self.assertEqual(still["motion_intensity"], 0.0)
         self.assertEqual(moving["motion_intensity"], 1.0)
 
+    def test_named_gesture_changes_articulated_arm_and_leg_transforms(self):
+        idle = compose_character("BIMO", "listening", 0.4, motion_intensity=1.0)
+        gesture = compose_character(
+            "BIMO", "listening", 0.4, motion_intensity=1.0,
+            gesture="open_palm",
+        )
+        self.assertNotEqual(
+            idle["parts"]["left_upper_arm"]["transform"],
+            gesture["parts"]["left_upper_arm"]["transform"],
+        )
+        self.assertNotEqual(
+            idle["parts"]["left_thigh"]["transform"],
+            gesture["parts"]["left_thigh"]["transform"],
+        )
+        self.assertEqual(gesture["gesture"], "open_palm")
+
     def test_invalid_character_pose_and_expression_rejected(self):
         with self.assertRaises(KeyError):
             compose_character("OTHER")
