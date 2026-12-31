@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "character_id": "nassaurus_rigged_v1",
+  "file_name": "character.glb",
+  "source_size_bytes": 23366180,
+  "sha256": "5a6d7c5b84e8432b3e99c0944b95fb9153383f5fc77349a5ea7ee983ad637e03",
+  "gltf_version": 2,
+  "container": {
+    "json_chunk_bytes": 67028,
+    "bin_chunk_bytes": 23299124,
+    "chunk_count": 2
+  },
+  "structure": {
+    "nodes": 26,
+    "meshes": 1,
+    "skins": 1,
+    "joints": 24,
+    "buffer_views": 262,
+    "accessors": 259,
+    "morph_targets": 0
+  },
+  "animations": [
+    {
+      "name": "Idle",
+      "channels": 7
+    },
+    {
+      "name": "Walk",
+      "channels": 13
+    },
+    {
+      "name": "Run",
+      "channels": 13
+    },
+    {
+      "name": "Jump",
+      "channels": 10
+    },
+    {
+      "name": "Wave",
+      "channels": 7
+    },
+    {
+      "name": "Dance",
+      "channels": 12
+    },
+    {
+      "name": "Punch",
+      "channels": 10
+    },
+    {
+      "name": "Kick",
+      "channels": 9
+    },
+    {
+      "name": "Crouch idle",
+      "channels": 13
+    },
+    {
+      "name": "Victory",
+      "channels": 10
+    },
+    {
+      "name": "Zombie walk",
+      "channels": 14
+    },
+    {
+      "name": "Fall down",
+      "channels": 8
+    }
+  ],
+  "reference_validation": {
+    "buffer_views_within_bin_chunk": true,
+    "accessor_buffer_views_valid": true,
+    "skin_joint_indices_valid": true,
+    "animation_sampler_and_node_indices_valid": true,
+    "errors": []
+  },
+  "result": "PASS_STRUCTURAL_ONLY",
+  "limitations": [
+    "GLTFLoader browser load not yet tested against the repository copy",
+    "skinned deformation not yet tested against this asset",
+    "all 12 animations still require visual review",
+    "binary asset not yet committed to repository"
+  ]
+}
