@@ -156,6 +156,45 @@ def probe_duration(path):
     return float(result.stdout.strip())
 
 
+
+def srt_timestamp(seconds):
+    milliseconds = int(round(seconds * 1000))
+    hours, milliseconds = divmod(milliseconds, 3600000)
+    minutes, milliseconds = divmod(milliseconds, 60000)
+    seconds, milliseconds = divmod(milliseconds, 1000)
+    return f"{hours:02}:{minutes:02}:{seconds:02},{milliseconds:03}"
+
+
+async def make_dialogue(title, narration, captions, output_path):
+    bimo_voice = os.getenv("TTS_VOICE_BIMO", os.getenv("TTS_VOICE", "id-ID-ArdiNeural"))
+    jaka_voice = os.getenv("TTS_VOICE_JAKA", "id-ID-GadisNeural")
+    turns = [
+        ("BIMO", f"Jaka, aku ingin belajar tentang {title.lower()}. Tapi kadang aku bingung harus mulai dari mana.", bimo_voice),
+        ("JAKA", narration, jaka_voice),
+        ("BIMO", "Oh, jadi aku tidak harus menunggu semuanya sempurna untuk mulai bertindak?", bimo_voice),
+        ("JAKA", f"Betul, Bimo. {captions[-1]}. Ayo kita mulai dari sekarang!", jaka_voice),
+    ]
+    concat_path = WORK / "dialogue.txt"
+    subtitle_path = WORK / "subtitles.srt"
+    timeline = []
+    cursor = 0.0
+    with concat_path.open("w", encoding="utf-8") as concat:
+        for index, (speaker, text, voice) in enumerate(turns, start=1):
+            segment = WORK / f"dialogue_{index}.mp3"
+            await edge_tts.Communicate(text, voice=voice, rate="+0%", volume="+0%").save(str(segment))
+            segment_duration = probe_duration(segment)
+            concat.write(f"file '{segment.resolve()}'\n")
+            timeline.append((cursor, cursor + segment_duration, speaker, text))
+            cursor += segment_duration
+    with subtitle_path.open("w", encoding="utf-8") as srt:
+        for index, (start, end, speaker, text) in enumerate(timeline, start=1):
+            srt.write(f"{index}\n{srt_timestamp(start)} --> {srt_timestamp(end)}\n{speaker}: {text}\n\n")
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_path),
+        "-c:a", "libmp3lame", "-q:a", "3", str(output_path),
+    ], check=True)
+    return cursor, subtitle_path, bimo_voice, jaka_voice
+
 def make_music(path, duration):
     rate = 44100
     notes = [261.63, 329.63, 392.00, 329.63]
