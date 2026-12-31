@@ -99,3 +99,7 @@ Tes tidak memanggil layanan TTS dan tidak membuat MP4 final.
 5. Menambah pemeriksaan otomatis kualitas MP4 sebelum artifact disimpan.
 
 Integrasi YouTube dipertahankan sebagai kode terpisah untuk kemungkinan penggunaan nanti, tetapi tidak dipanggil oleh workflow produksi saat ini.
+
+### Character eye animation
+
+Bimo and Jaka use deterministic periodic blinking in the SVG renderer. Blink timing is repeatable for identical timestamps (no random jitter), with a short smooth close/open cycle and a per-character phase offset. Pass `facial_state={"eye_open": 1.0}` to keep eyes open or `0.0` to force a closed-eye pose; values between 0 and 1 control eyelid openness.
