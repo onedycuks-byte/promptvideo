@@ -31,6 +31,12 @@ class FacialAnimationTests(unittest.TestCase):
         self.assertNotEqual(neutral["brow_raise"], surprised["brow_raise"])
         self.assertEqual(surprised["mouth_shape"], "wide")
 
+    def test_viseme_override_controls_mouth_pose(self):
+        override = {"mouth_shape": "round", "mouth_open": 0.42}
+        state = build_facial_state("BIMO", 1.0, speaking=True, mouth_override=override)
+        self.assertEqual(state["mouth_shape"], "round")
+        self.assertAlmostEqual(state["mouth_open"], 0.42)
+
     def test_invalid_character_and_time_rejected(self):
         with self.assertRaises(KeyError):
             build_facial_state("OTHER", 0.0)
