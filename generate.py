@@ -223,13 +223,11 @@ async def main():
     topic_index = (now.timetuple().tm_yday + slot) % len(TOPICS)
     title, narration, captions = TOPICS[topic_index]
 
-    voice = os.getenv("TTS_VOICE", "id-ID-ArdiNeural")
-    narration_path = WORK / "narration.mp3"
-    await edge_tts.Communicate(narration, voice=voice, rate="+0%", volume="+0%").save(str(narration_path))
-
-    # Never cut off the narration: extend the video when speech is longer than target.
-    narration_duration = probe_duration(narration_path)
-    duration = max(TARGET_DURATION, math.ceil(narration_duration + 2))
+    dialogue_path = WORK / "dialogue.mp3"
+    dialogue_duration, subtitle_path, bimo_voice, jaka_voice = await make_dialogue(
+        title, narration, captions, dialogue_path
+    )
+    duration = max(TARGET_DURATION, math.ceil(dialogue_duration + 2))
     scene_duration = duration / SCENE_COUNT
 
     for index, caption in enumerate(captions):
@@ -243,9 +241,20 @@ async def main():
         handle.write(f"file '{(FRAMES / f'scene{SCENE_COUNT}.jpg').resolve()}'\n")
 
     visual_path = WORK / "visual.mp4"
+    subtitle_filter = (
+        f"subtitles={subtitle_path}:force_style='FontName=DejaVu Sans,FontSize=20,"
+        "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H80000000,"
+        "BorderStyle=3,Outline=2,Shadow=0,Alignment=8,MarginV=470'"
+    )
+    video_filter = (
+        f"scale={W}:{H},"
+        f"zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':"
+        f"y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
+        f"{subtitle_filter},format=yuv420p"
+    )
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-t", str(duration), "-r", str(FPS), "-vf", f"scale={W}:{H},zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},format=yuv420p",
+        "-t", str(duration), "-r", str(FPS), "-vf", video_filter,
         "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-movflags", "+faststart",
         str(visual_path),
     ], check=True)
@@ -255,9 +264,8 @@ async def main():
     date = now.strftime("%Y%m%d")
     safe_title = title.lower().replace(" ", "-")
     output_path = OUT / f"{date}-slot{slot + 1}-{safe_title}.mp4"
-
     subprocess.run([
-        "ffmpeg", "-y", "-i", str(visual_path), "-i", str(narration_path), "-i", str(music_path),
+        "ffmpeg", "-y", "-i", str(visual_path), "-i", str(dialogue_path), "-i", str(music_path),
         "-filter_complex", f"[1:a]volume=1.0,apad=pad_dur={duration}[voice];[2:a]volume=0.12[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2[audio]",
         "-map", "0:v:0", "-map", "[audio]", "-t", str(duration),
         "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
@@ -265,9 +273,9 @@ async def main():
     ], check=True)
 
     print(f"Created: {output_path}")
-    print(f"Topic: {title} | Voice: {voice}")
+    print(f"Topic: {title} | Bimo: {bimo_voice} | Jaka: {jaka_voice}")
     print(f"Resolution: {W}x{H} | FPS: {FPS} | Duration: {duration}s")
-    print(f"Narration duration: {narration_duration:.2f}s")
+    print(f"Dialogue duration: {dialogue_duration:.2f}s | Subtitles: {subtitle_path}")
 
 
 if __name__ == "__main__":
