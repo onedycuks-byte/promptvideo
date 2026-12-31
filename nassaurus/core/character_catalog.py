@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import PurePosixPath
+import math
 from typing import Any
 
 
@@ -12,7 +13,7 @@ class CharacterCatalogError(ValueError):
 def _safe_asset_uri(value: Any) -> bool:
     return (
         isinstance(value, str) and bool(value.strip())
-        and not value.startswith("/") and chr(92) not in value
+        and not value.startswith("/") and chr(92) not in value and "\\x00" not in value
         and ".." not in PurePosixPath(value).parts
     )
 
@@ -56,7 +57,7 @@ def validate_character_entry(entry: Any) -> list[str]:
                 errors.append(f"{label}.name must be non-empty")
             duration = clip.get("duration_seconds")
             if (isinstance(duration, bool) or not isinstance(duration, (int, float))
-                    or duration <= 0):
+                    or not math.isfinite(duration) or duration <= 0):
                 errors.append(f"{label}.duration_seconds must be positive")
     return errors
 
