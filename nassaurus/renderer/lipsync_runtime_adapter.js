@@ -31,10 +31,20 @@ function createLipSyncRuntime(mesh, options = {}) {
       if (!Number.isInteger(index) || index < 0 || index >= mesh.morphTargetInfluences.length) {
         throw new LipSyncRuntimeError(`morph target "${name}" is not present on the mesh`);
       }
-      if (!finite(scale) || scale < 0 || scale > 1) {
-        throw new LipSyncRuntimeError(`mapping weight for "${name}" must be between 0 and 1`);
+      let descriptor;
+      if (finite(scale)) {
+        if (scale < 0 || scale > 1) {
+          throw new LipSyncRuntimeError(`mapping weight for "${name}" must be between 0 and 1`);
+        }
+        descriptor = { mode: "scaled", value: scale };
+      } else if (scale && typeof scale === "object" && !Array.isArray(scale) &&
+          (scale.mode === "absolute" || scale.mode === "scaled") &&
+          finite(scale.value) && scale.value >= 0 && scale.value <= 1) {
+        descriptor = { mode: scale.mode, value: scale.value };
+      } else {
+        throw new LipSyncRuntimeError(`mapping weight for "${name}" must be a number or valid weight descriptor`);
       }
-      values.set(index, scale);
+      values.set(index, descriptor);
       controlled.add(index);
     }
     resolved.set(symbol, values);
@@ -67,8 +77,9 @@ function createLipSyncRuntime(mesh, options = {}) {
     if (active) {
       const targets = resolved.get(active.symbol);
       if (targets) {
-        for (const [index, scale] of targets) {
-          mesh.morphTargetInfluences[index] = clamp(active.mouth_open * scale);
+        for (const [index, descriptor] of targets) {
+          mesh.morphTargetInfluences[index] = descriptor.mode === "absolute"
+            ? descriptor.value : clamp(active.mouth_open * descriptor.value);
         }
       }
     }
