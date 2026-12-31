@@ -78,6 +78,7 @@ Validasi otomatis menjalankan:
 - Unit test rig, pose, acting, facial animation, timeline, dan viseme.
 - Pemeriksaan komposisi SVG karakter.
 - Tes render SVG menjadi urutan JPEG bernomor yang siap diproses FFmpeg.
+- Validasi MP4: stream H.264/AAC, resolusi, durasi minimum, dan selisih durasi audio-video (maksimal 1 detik bila FFprobe menyediakan durasi per stream).
 
 Tes tidak memanggil layanan TTS dan tidak membuat MP4 final.
 
@@ -91,7 +92,7 @@ Tes tidak memanggil layanan TTS dan tidak membuat MP4 final.
 
 ## Arah pengembangan berikutnya
 
-1. Menstabilkan render MP4 penuh dan memeriksa sinkronisasi audio/subtitle.
+1. Menjalankan render MP4 penuh pertama dan memeriksa sinkronisasi audio/subtitle secara visual serta auditori.
 2. Memperhalus rig karakter, ekspresi wajah, gestur, dan shot kamera.
 3. Menambah variasi visual, latar, transisi, dan efek suara.
 4. Membuat sistem naskah/topik yang dapat dikendalikan.
