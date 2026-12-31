@@ -33,7 +33,7 @@ class CharacterFrameRendererTests(unittest.TestCase):
         self.assertNotEqual(jaka.attrib["data-viseme"], "REST")
         self.assertGreater(float(jaka.attrib["data-mouth-open"]), 0.0)
         self.assertEqual(jaka.attrib["data-mouth-shape"], "wide" if jaka.attrib["data-viseme"] == "A" else jaka.attrib["data-mouth-shape"])
-        mouth = root.find(".//{http://www.w3.org/2000/svg}g[@id='mouth']")
+        mouth = root.find(".//{http://www.w3.org/2000/svg}g[@id='jaka']/{http://www.w3.org/2000/svg}g[@id='mouth']")
         self.assertIsNotNone(mouth)
         self.assertGreater(float(mouth.attrib["data-mouth-open"]), 0.0)
 
