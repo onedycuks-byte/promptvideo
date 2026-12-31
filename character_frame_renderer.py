@@ -143,13 +143,13 @@ def build_frame_svg(
             name, pose, time_seconds, expression, root_dir,
             pose_data["composition"]["motion_intensity"], pose_data["facial"]
         ))
-        visible = camera["focus"] == "BOTH" or camera["focus"] == name
+        visibility = camera.get("visibility", {}).get(name, 1.0 if camera["focus"] == "BOTH" or camera["focus"] == name else 0.0)
         wrapper = _add(root, "g", {
             "id": name.lower(),
-            "opacity": "1" if visible else "0",
+            "opacity": f"{visibility:.3f}",
             "transform": f"translate({centers[name] - 500 * scale + camera.get('x', 0.0) * width:.2f} {650 + camera.get('y', 0.0) * height:.2f}) scale({scale:.4f})",
             "data-speaking": "true" if name == speaker else "false",
-            "data-camera-visible": "true" if visible else "false",
+            "data-camera-visible": "true" if visibility >= 0.999 else "false",
             "data-viseme": (pose_data.get("viseme") or {}).get("symbol", "REST"),
             "data-mouth-shape": pose_data["facial"]["mouth_shape"],
             "data-mouth-open": f"{pose_data['facial']['mouth_open']:.3f}",
