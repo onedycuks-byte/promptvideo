@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "project_id": "nassaurus_halo_aku_datang_v1",
+  "title": "NASSAURUS — Halo, Aku Datang!",
+  "status": "draft_ready_for_scene_test",
+  "production": {
+    "aspect_ratio": "9:16",
+    "target_duration_seconds": 30,
+    "fps": 24,
+    "background_music": false,
+    "render_requested": false
+  },
+  "character": {
+    "character_id": "nassaurus_rigged_v1",
+    "display_name": "Nassaurus",
+    "selection_scope": "this_project_only",
+    "default_character_unchanged": true,
+    "asset_uri": "characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb"
+  },
+  "voice": {
+    "provider": "edge_tts",
+    "character_id": "NASSAURUS",
+    "locale": "id-ID",
+    "voice": "id-ID-ArdiNeural",
+    "voice_env": "TTS_VOICE_NASSAURUS",
+    "fallback_env": "TTS_VOICE",
+    "segment_per_scene": true,
+    "word_timing_source": "edge_tts_word_boundary",
+    "lip_sync": {
+      "enabled": false,
+      "reason": "No facial morph targets or jaw joint; do not claim facial lip-sync."
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "title": "Perkenalan",
+      "start_seconds": 0,
+      "end_seconds": 6,
+      "camera": {
+        "shot": "medium",
+        "movement": "slow_push_in"
+      },
+      "animation": [
+        "idle",
+        "wave"
+      ],
+      "dialogue": [
+        {
+          "character_id": "NASSAURUS",
+          "text": "Halo, teman-teman! Kenalkan, aku Nassaurus!"
+        }
+      ],
+      "voice_direction": "Ceria, ramah, penuh semangat."
+    },
+    {
+      "id": "scene_02",
+      "title": "Mulai Beraksi",
+      "start_seconds": 6,
+      "end_seconds": 13,
+      "camera": {
+        "shot": "full_body",
+        "movement": "static_follow"
+      },
+      "animation": [
+        "walk"
+      ],
+      "dialogue": [
+        {
+          "character_id": "NASSAURUS",
+          "text": "Aku datang untuk menemani kalian dengan cerita-cerita seru dan petualangan menarik!"
+        }
+      ],
+      "voice_direction": "Antusias dan sedikit jenaka."
+    },
+    {
+      "id": "scene_03",
+      "title": "Kejutan",
+      "start_seconds": 13,
+      "end_seconds": 21,
+      "camera": {
+        "shot": "low_angle",
+        "movement": "subtle_push_in"
+      },
+      "animation": [
+        "jump"
+      ],
+      "dialogue": [
+        {
+          "character_id": "NASSAURUS",
+          "text": "Siap-siap ya! Karena setiap hari selalu ada hal baru yang bisa kita pelajari!"
+        }
+      ],
+      "voice_direction": "Semakin bersemangat; beri jeda singkat sebelum Siap-siap.",
+      "pause_before_phrase": "Siap-siap"
+    },
+    {
+      "id": "scene_04",
+      "title": "Penutup",
+      "start_seconds": 21,
+      "end_seconds": 30,
+      "camera": {
+        "shot": "medium_close_up",
+        "movement": "slow_push_in"
+      },
+      "animation": [
+        "victory",
+        "idle"
+      ],
+      "dialogue": [
+        {
+          "character_id": "NASSAURUS",
+          "text": "Yuk, ikuti petualanganku! Jangan lupa, kita bertemu lagi di video berikutnya!"
+        }
+      ],
+      "voice_direction": "Hangat, ceria, bersahabat."
+    }
+  ],
+  "safeguards": {
+    "preserve_legacy_pipeline": true,
+    "preserve_existing_characters": true,
+    "no_auto_post": true,
+    "no_production_default_change": true,
+    "no_render_until_explicit_request": true
+  }
+}
