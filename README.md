@@ -47,3 +47,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 3. Tambahkan generator naskah dialog dua tokoh.
 4. Tambahkan gerakan, subtitle, efek suara, dan transisi.
 5. Perkuat publikasi dan penyimpanan video.
+
+
+## Sistem animasi karakter (pengembangan)
+
+- Modul baru `character_animation.py` menghitung state animasi Bimo dan Jaka secara terpisah dari proses gambar/video.
+- Setiap giliran dialog menentukan ekspresi dan pose dasar: penasaran, menjelaskan, bereaksi, dan memberi semangat.
+- State juga menyediakan isyarat gerak badan, gestur, arah kepala, kedipan, dan mulut untuk karakter yang sedang berbicara.
+- Pengujian unit berjalan tanpa membuat audio, gambar, atau MP4. Workflow validasi kode saat ini sengaja tidak menjalankan proses render sampai tahap pengembangan animasi siap.
+- Sinkronisasi mulut masih berupa gerak ritmis berdasarkan waktu dialog, bukan lipsync fonem.
