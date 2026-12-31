@@ -17,6 +17,16 @@ class GltfResourceAcceptanceTests(unittest.TestCase):
             self.assertTrue(report["valid"], report["errors"])
             self.assertEqual(report["external_found"], 2)
 
+    def test_external_buffer_byte_length_mismatch_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "mesh.bin").write_bytes(b"12345")
+            report = inspect_gltf_resources(
+                {"buffers": [{"uri": "mesh.bin", "byteLength": 4}]},
+                root / "actor.gltf")
+            self.assertFalse(report["valid"])
+            self.assertTrue(any("does not match byteLength" in e for e in report["errors"]))
+
     def test_missing_external_file_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             report = inspect_gltf_resources(
@@ -41,6 +51,22 @@ class GltfResourceAcceptanceTests(unittest.TestCase):
                 Path(tmp) / "actor.gltf")
             self.assertTrue(report["valid"], report["errors"])
             self.assertEqual(report["embedded_count"], 1)
+
+    def test_rejects_embedded_buffer_byte_length_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = inspect_gltf_resources(
+                {"buffers": [{"uri": "data:application/octet-stream;base64,YWJj",
+                              "byteLength": 4}]},
+                Path(tmp) / "actor.gltf")
+            self.assertFalse(report["valid"])
+            self.assertTrue(any("does not match byteLength" in e for e in report["errors"]))
+
+    def test_rejects_buffer_without_uri_in_standalone_gltf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = inspect_gltf_resources(
+                {"buffers": [{"byteLength": 3}]}, Path(tmp) / "actor.gltf")
+            self.assertFalse(report["valid"])
+            self.assertTrue(any("has no URI" in e for e in report["errors"]))
 
     def test_rejects_remote_uri(self):
         with tempfile.TemporaryDirectory() as tmp:
