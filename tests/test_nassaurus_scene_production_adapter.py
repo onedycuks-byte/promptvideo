@@ -71,9 +71,11 @@ class SceneProductionAdapterTests(unittest.TestCase):
         self.assertEqual(first[1]["runtime_binding"]["commands"][0]["animation_index"], 1)
 
         third = scenes["scene_03"]["animation_segments"]
-        self.assertEqual([item["clip_id"] for item in third], ["jump", "idle"])
+        self.assertEqual([item["clip_id"] for item in third], ["jump", "jump"])
         self.assertAlmostEqual(third[0]["duration_seconds"], 1.2)
+        self.assertEqual(third[1]["kind"], "hold_last_pose")
         self.assertAlmostEqual(third[1]["duration_seconds"], 6.8)
+        self.assertTrue(third[1]["requires_renderer_pose_clamp"])
 
     def test_output_is_metadata_only_and_does_not_render_or_synthesize(self):
         result = self.compile()
