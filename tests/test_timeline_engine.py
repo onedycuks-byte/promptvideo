@@ -33,11 +33,14 @@ class TimelineEngineTests(unittest.TestCase):
         self.assertEqual(set(frame.characters), {"BIMO", "JAKA"})
         self.assertTrue(frame.characters["JAKA"]["animation"].speaking)
         self.assertIn("head", frame.characters["BIMO"]["composition"]["parts"])
+        self.assertEqual(frame.characters["JAKA"]["acting"].gesture, "hand_sweep")
+        self.assertEqual(frame.characters["JAKA"]["composition"]["pose"], "explaining")
 
     def test_pause_keeps_both_characters_non_speaking(self):
         frame = frame_at(DIALOGUE, 9.5)
         self.assertFalse(frame.characters["BIMO"]["animation"].speaking)
         self.assertFalse(frame.characters["JAKA"]["animation"].speaking)
+        self.assertEqual(frame.characters["BIMO"]["acting"].gesture, "idle")
 
     def test_invalid_fps_and_timestamp_rejected(self):
         with self.assertRaises(ValueError):
