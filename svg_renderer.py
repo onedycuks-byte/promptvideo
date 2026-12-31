@@ -4,6 +4,8 @@ This creates an SVG document only. It does not rasterize images or render video.
 Run build_character_assets.py first to create the editable per-part SVG files.
 """
 from pathlib import Path
+from copy import deepcopy
+from functools import lru_cache
 from typing import Optional
 from xml.etree import ElementTree as ET
 
@@ -41,6 +43,12 @@ def _tag(name: str) -> str:
 
 def _asset_file(asset_root: Path, character: str, layer: dict) -> Path:
     return asset_root / character.lower() / (layer["key"] + ".svg")
+
+
+@lru_cache(maxsize=128)
+def _load_svg_root(path_string: str):
+    """Cache parsed immutable SVG source layers across adjacent video frames."""
+    return ET.parse(path_string).getroot()
 
 
 def render_svg(
@@ -107,7 +115,7 @@ def render_svg(
                 })
             continue
 
-        source_root = ET.parse(path).getroot()
+        source_root = _load_svg_root(str(path.resolve()))
         if source_root.tag != _tag("svg"):
             raise ValueError(f"asset is not an SVG document: {path}")
 
@@ -122,6 +130,6 @@ def render_svg(
             "transform": transform,
         })
         for child in list(source_root):
-            group.append(child)
+            group.append(deepcopy(child))
 
     return ET.tostring(root, encoding="unicode")
