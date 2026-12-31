@@ -6,7 +6,7 @@ Connect the existing Edge TTS word-boundary and grapheme-derived viseme timeline
 
 ## Runtime contract
 
-`nassaurus/renderer/lipsync_runtime_adapter.js` exposes `createLipSyncRuntime(mesh, { timeline, mapping, speaker })`. Each event uses absolute `start`/`end` seconds, a viseme `symbol`, normalized `mouth_open`, and optional `speaker`. The mapping resolves each viseme symbol to named glTF morph targets and scale values.
+`nassaurus/renderer/lipsync_runtime_adapter.js` exposes `createLipSyncRuntime(mesh, { timeline, mapping, speaker })`. Each event uses absolute `start`/`end` seconds, a viseme `symbol`, normalized `mouth_open`, and optional `speaker`. The mapping resolves each viseme symbol to named glTF morph targets. Numeric values scale the event's mouth_open amount; descriptors such as `{ mode: "absolute", value: 1 }` set a target directly (useful for closed-lip poses such as MBP).
 
 Calling `applyAt(timeSeconds)` deterministically clears previously controlled morphs, applies the active event, respects speaker filtering and word gaps, and returns the active symbol. `dispose()` resets controlled influences and closes the runtime.
 
