@@ -41,7 +41,7 @@ def validate_rig_manifest(manifest: Any) -> list[str]:
             errors.append("procedural assets must not define asset.uri")
     elif not isinstance(uri, str) or not uri.strip():
         errors.append("asset.uri is required for glb/gltf assets")
-    elif "\\\\" in uri or uri.startswith("/") or ".." in PurePosixPath(uri).parts:
+    elif chr(92) in uri or uri.startswith("/") or ".." in PurePosixPath(uri).parts:
         errors.append("asset.uri must be a safe repository-relative path")
 
     axes = manifest.get("coordinate_system", {})
