@@ -146,12 +146,12 @@ try{
    renderer.render(scene,camera);
  };
  window.__NASSAURUS_RENDER__={status:"PASS",animation_count:clips.length,character:"nassaurus_rigged_v1"};
- status.ready=true;window.NASSAURUS_READY=status;
+ status.ready=true;status.status="PASS";window.NASSAURUS_READY=status;
 }catch(error){status.error=String(error&&error.stack||error);window.NASSAURUS_READY=status;}
 </script>"""
     pagefile = work / "render.html"
     # Resolve local imports from repository root using a temporary root-level page.
-    pagefile = ROOT / "nassaurus-render-temp.html"
+    pagefile = HERE / "nassaurus-render-temp.html"
     pagefile.write_text(html, encoding="utf-8")
     frames = work / "frames"
     frames.mkdir()
