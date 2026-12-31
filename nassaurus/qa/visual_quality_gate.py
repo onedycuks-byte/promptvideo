@@ -48,7 +48,7 @@ def validate(path: Path, *, width: int = 1080, height: int = 1920,
         if video.get("codec_name") != "h264":
             errors.append(f"expected h264; found {video.get('codec_name')}")
         if (video.get("width"), video.get("height")) != (width, height):
-            errors.append(f"expected {width}x{height}; found {video.get('width')}x{video.get('height')}")
+            errors.append(f"expected resolution {width}x{height}; found {video.get('width')}x{video.get('height')}")
         rate = video.get("avg_frame_rate") or video.get("r_frame_rate")
         try:
             numerator, denominator = (int(x) for x in rate.split("/"))
