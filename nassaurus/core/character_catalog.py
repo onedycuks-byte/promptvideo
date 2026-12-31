@@ -31,8 +31,12 @@ def validate_character_entry(entry: Any) -> list[str]:
             errors.append(f"{field} must be a non-empty string")
     if not _safe_asset_uri(entry.get("asset_uri")):
         errors.append("asset_uri must be a safe repository-relative path")
-    if entry.get("asset_status") not in {"ready", "pending_binary_upload"}:
-        errors.append("asset_status must be ready or pending_binary_upload")
+    if entry.get("asset_status") not in {
+        "ready", "pending_binary_upload", "pending_binary_validation"
+    }:
+        errors.append(
+            "asset_status must be ready, pending_binary_upload, or pending_binary_validation"
+        )
     joint_count = entry.get("joint_count")
     if isinstance(joint_count, bool) or not isinstance(joint_count, int) or joint_count < 0:
         errors.append("joint_count must be a non-negative integer")
