@@ -84,3 +84,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Bimo dan Jaka menggunakan bentuk dasar konsisten, tetapi warna baju mengikuti palet karakter masing-masing.
 - Jalankan `python build_character_assets.py --character all` untuk membuat aset di `assets/characters/bimo` dan `assets/characters/jaka`.
 - Pengujian memeriksa struktur SVG tanpa membuat video. Aset belum dihubungkan ke renderer utama.
+
+
+## Character Composer
+
+- `character_composer.py` menyusun transformasi setiap bagian tubuh berdasarkan hierarki parent-child dari Character Rig.
+- Mendukung pose `idle`, `questioning`, `explaining`, `listening`, `encouraging`, dan `walking`.
+- Mendukung ekspresi wajah terpisah: `neutral`, `curious`, `concerned`, `surprised`, `encouraging`, `sad`, dan `happy`.
+- Hasilnya berupa data komposisi: urutan layer, pivot, palet, serta transformasi SVG untuk tiap bagian.
+- Modul ini belum menggabungkan aset menjadi gambar final dan belum terhubung ke proses render video.
