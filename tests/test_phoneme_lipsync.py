@@ -1,6 +1,12 @@
 import unittest
 
-from phoneme_lipsync import build_viseme_timeline, viseme_at, viseme_for_text_time
+from phoneme_lipsync import (
+    build_viseme_timeline,
+    build_viseme_timeline_from_words,
+    viseme_at,
+    viseme_for_text_time,
+    viseme_from_word_timeline,
+)
 
 
 class PhonemeLipSyncTests(unittest.TestCase):
@@ -33,6 +39,29 @@ class PhonemeLipSyncTests(unittest.TestCase):
             build_viseme_timeline("halo", -1.0)
         with self.assertRaises(TypeError):
             build_viseme_timeline(None, 1.0)
+
+
+    def test_word_timing_subdivides_graphemes_inside_real_word_interval(self):
+        words = ({"text": "ai", "start": 2.0, "end": 3.0, "speaker": "BIMO"},)
+        timeline = build_viseme_timeline_from_words(words)
+        self.assertEqual(timeline[0]["start"], 2.0)
+        self.assertAlmostEqual(timeline[-1]["end"], 3.0)
+        self.assertEqual(timeline[0]["word"], "ai")
+        self.assertEqual(timeline[0]["speaker"], "BIMO")
+
+    def test_absolute_lookup_respects_speaker_and_word_gaps(self):
+        words = ({"text": "ai", "start": 2.0, "end": 3.0, "speaker": "BIMO"},)
+        timeline = build_viseme_timeline_from_words(words)
+        first = viseme_from_word_timeline(timeline, 2.1, speaker="BIMO")
+        wrong_speaker = viseme_from_word_timeline(timeline, 2.1, speaker="JAKA")
+        gap = viseme_from_word_timeline(timeline, 3.1, speaker="BIMO")
+        self.assertEqual(first["word"], "ai")
+        self.assertEqual(wrong_speaker["mouth_shape"], "closed")
+        self.assertEqual(gap["mouth_open"], 0.0)
+
+    def test_invalid_word_timing_rejected(self):
+        with self.assertRaises(ValueError):
+            build_viseme_timeline_from_words(({"text": "halo", "start": 2.0, "end": 1.0},))
 
 
 if __name__ == "__main__":
