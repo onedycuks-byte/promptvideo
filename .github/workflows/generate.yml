@@ -57,11 +57,13 @@ jobs:
       - name: Choose daily slot
         id: slot
         shell: bash
+        env:
+          ISSUE_BODY_JSON: ${{ toJSON(github.event.issue.body) }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             VALUE="${{ inputs.slot }}"
           elif [ "${{ github.event_name }}" = "issues" ]; then
-            VALUE="$(printf '%s' "${{ toJSON(github.event.issue.body) }}" | python -c 'import json,sys; s=json.load(sys.stdin) or ""; print(next((x.split("=",1)[1].strip() for x in s.splitlines() if x.strip().startswith("slot=")), "1"))')"
+            VALUE="$(python -c 'import json,os; s=json.loads(os.environ["ISSUE_BODY_JSON"]) or ""; print(next((x.split("=",1)[1].strip() for x in s.splitlines() if x.strip().startswith("slot=")), "1"))')"
           else
             SCHEDULE="${{ github.event.schedule }}"
             case "$SCHEDULE" in
