@@ -38,6 +38,9 @@ jobs:
       - name: Test live glTF facial morph animation through Three.js AnimationMixer
         working-directory: nassaurus/renderer
         run: python test_morph_animation_integration.py
+      - name: Test combined character skeletal and facial runtime
+        working-directory: nassaurus/renderer
+        run: python test_combined_character_runtime.py
       - name: Check Three.js
         working-directory: nassaurus/renderer
         run: node -e "const T=require('three'); if(!T.WebGLRenderer) process.exit(1); console.log('Three.js revision',T.REVISION)"
