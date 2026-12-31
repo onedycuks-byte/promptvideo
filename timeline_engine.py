@@ -9,6 +9,7 @@ from character_animation import DialogueTurn, character_states
 from character_composer import compose_character
 from acting_engine import acting_at, build_acting_plan
 from facial_animation import build_facial_state
+from phoneme_lipsync import viseme_for_text_time
 
 
 POSE_ALIASES = {
@@ -84,10 +85,19 @@ def frame_at(
         expression = acting.emotion if acting.emotion in (
             "neutral", "curious", "concerned", "surprised", "encouraging", "sad", "happy"
         ) else state.expression
-        active_text = next(
-            (turn[3] for turn in timeline if turn[0] <= time_seconds < turn[1]),
-            "",
+        active_turn = next(
+            (turn for turn in timeline if turn[0] <= time_seconds < turn[1]),
+            None,
         )
+        active_text = active_turn[3] if active_turn else ""
+        is_active_speaker = bool(active_turn and active_turn[2] == name and acting.speaking)
+        viseme = None
+        if is_active_speaker:
+            viseme = viseme_for_text_time(
+                active_text,
+                time_seconds - active_turn[0],
+                active_turn[1] - active_turn[0],
+            )
         facial = build_facial_state(
             name,
             time_seconds,
@@ -96,11 +106,13 @@ def frame_at(
             gaze_target=acting.gaze_target,
             intensity=acting.intensity,
             text=active_text if acting.speaking else "",
+            mouth_override=viseme if is_active_speaker else None,
         )
         composed[name] = {
             "animation": state,
             "acting": acting,
             "facial": facial,
+            "viseme": viseme if is_active_speaker else None,
             "composition": compose_character(
                 name,
                 pose_name=pose,
