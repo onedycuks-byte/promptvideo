@@ -7,6 +7,7 @@ from typing import Any
 
 from nassaurus.core.gltf_inspector import GltfInspectionError, inspect_glb, inspect_gltf_document
 from nassaurus.qa.gltf_resource_acceptance import inspect_gltf_resources
+from nassaurus.qa.gltf_buffer_view_acceptance import inspect_gltf_buffer_views
 
 
 def inspect_character_models(root: str | Path) -> dict[str, Any]:
@@ -20,6 +21,7 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
     for path in candidates:
         relative = path.relative_to(base).as_posix()
         resources = None
+        buffer_views = None
         try:
             if path.suffix.lower() == ".glb":
                 inspection = inspect_glb(path.read_bytes())
@@ -27,11 +29,12 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 document = json.loads(path.read_text(encoding="utf-8"))
                 inspection = inspect_gltf_document(document)
                 resources = inspect_gltf_resources(document, path)
-                if not resources["valid"]:
+                buffer_views = inspect_gltf_buffer_views(document)
+                if not resources["valid"] or not buffer_views["valid"]:
                     inspection = {
                         **inspection,
                         "valid": False,
-                        "errors": [*inspection.get("errors", []), *resources["errors"]],
+                        "errors": [*inspection.get("errors", []), *resources["errors"], *buffer_views["errors"]],
                     }
             results.append({
                 "path": relative,
@@ -41,6 +44,8 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 "errors": inspection.get("errors", []),
                 "warnings": inspection.get("warnings", []),
                 "resource_audit": resources,
+                "buffer_view_audit": buffer_views,
+                "buffer_view_audit": buffer_views,
             })
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, GltfInspectionError) as exc:
             results.append({
