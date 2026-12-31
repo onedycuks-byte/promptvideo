@@ -32,6 +32,9 @@ jobs:
       - name: Test real GLTF animation through Three.js AnimationMixer
         working-directory: nassaurus/renderer
         run: python test_gltf_animation_integration.py
+      - name: Test real skinned GLTF rig and vertex deformation
+        working-directory: nassaurus/renderer
+        run: python test_skinned_rig_integration.py
       - name: Check Three.js
         working-directory: nassaurus/renderer
         run: node -e "const T=require('three'); if(!T.WebGLRenderer) process.exit(1); console.log('Three.js revision',T.REVISION)"
