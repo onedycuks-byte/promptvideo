@@ -125,6 +125,7 @@ jobs:
           curl --fail-with-body --silent --show-error \
             -X POST "https://graph.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/video_reels" \
             -F "upload_phase=START" \
+            -F "file_size=${FILE_SIZE}" \
             -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
             -o facebook-reel-start.json
 
