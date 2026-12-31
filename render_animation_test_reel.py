@@ -1,4 +1,4 @@
-"""Render a silent visual test reel for PromptVideo character animation."""
+"""Render a 25-second hybrid-style visual sample for Episode 1."""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -9,30 +9,32 @@ from mp4_validation import validate_mp4
 FPS = 12
 WIDTH = 720
 HEIGHT = 1280
-DURATION = 12.0
+DURATION = 25.0
 TIMELINE = (
-    (0.0, 2.8, "BIMO", "Mulailah dari langkah kecil. Jangan menunggu sempurna."),
-    (2.8, 5.6, "JAKA", "Apa kita mulai sekarang? Aku siap!"),
-    (5.6, 8.4, "BIMO", "Ayo berjalan bersama, satu langkah dulu."),
-    (8.4, 11.2, "JAKA", "Haha, ternyata lebih mudah kalau bersama!"),
+    (0.0, 5.0, "BIMO", "Dompetku kosong, Jak. Kalau dibuka, isinya cuma angin!"),
+    (5.0, 10.0, "JAKA", "Kalau cuma mengeluh, kapan dompetmu berubah?"),
+    (10.0, 15.0, "BIMO", "Aku sudah punya rencana besar. Tinggal mulai... besok!"),
+    (15.0, 20.0, "JAKA", "Jangan tunggu besok. Satu langkah kecil, mulai hari ini."),
+    (20.0, 25.0, "BIMO", "Miskin hari ini bukan berarti menyerah selamanya!"),
 )
 CAPTIONS = (
-    "SHOT 1 • TWO SHOT + GESTUR MENJELASKAN",
-    "SHOT 2 • CLOSE-UP + TELAPAK BERTANYA",
-    "SHOT 3 • REACTION + SIKLUS JALAN",
-    "SHOT 4 • TWO SHOT + REAKSI BERSAMA",
+    "BIMO • DOMPET KOSONG, TAPI MASIH BISA BERCANDA",
+    "JAKA • BERHENTI MENGELUH, MULAI BERGERAK",
+    "BIMO • PUNYA RENCANA, TAPI SUKA MENUNDA",
+    "JAKA • SATU LANGKAH KECIL HARI INI",
+    "PENUTUP • MISKIN BOLEH, MENYERAH JANGAN!",
 )
 
 
 def main():
     output_dir = Path("output")
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "promptvideo-animation-test-reel.mp4"
-    with tempfile.TemporaryDirectory(prefix="promptvideo-reel-") as temp:
+    output_path = output_dir / "episode-01-miskin-boleh-menyerah-jangan.mp4"
+    with tempfile.TemporaryDirectory(prefix="promptvideo-episode-01-") as temp:
         frames = Path(temp) / "frames"
         count = render_svg_frame_sequence(
             timeline=TIMELINE,
-            title="UJI ANIMASI KARAKTER",
+            title="MISKIN BOLEH, MENYERAH JANGAN!",
             captions=CAPTIONS,
             duration=DURATION,
             output_dir=frames,
@@ -52,7 +54,7 @@ def main():
         subprocess.run(command, check=True)
     result = validate_mp4(
         output_path, expected_width=WIDTH, expected_height=HEIGHT,
-        min_duration=10,
+        min_duration=20,
     )
     print(f"Rendered {count} frames at {FPS} FPS: {output_path}")
     print(result)
