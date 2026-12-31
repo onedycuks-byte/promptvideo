@@ -129,13 +129,11 @@ def build_frame_svg(
         "ry": "410", "fill": "#E2EBE4",
     })
 
-    # Shot scale is deliberately capped to keep both characters on-canvas.
-    scale = min(0.72, 0.62 * camera["scale"])
+    # Keep a stable two-shot stage. Close-ups translate the active character
+    # to center and fully hide the off-screen partner instead of leaving a
+    # distracting, partially cropped body at the frame edge.
+    scale = min(0.76, 0.62 * camera["scale"])
     centers = {"BIMO": width * 0.32, "JAKA": width * 0.68}
-    if camera["focus"] == "BIMO":
-        centers = {"BIMO": width * 0.43, "JAKA": width * 0.88}
-    elif camera["focus"] == "JAKA":
-        centers = {"BIMO": width * 0.12, "JAKA": width * 0.57}
 
     for name in ("BIMO", "JAKA"):
         pose_data = state.characters[name]
@@ -145,10 +143,13 @@ def build_frame_svg(
             name, pose, time_seconds, expression, root_dir,
             pose_data["composition"]["motion_intensity"], pose_data["facial"]
         ))
+        visible = camera["focus"] == "BOTH" or camera["focus"] == name
         wrapper = _add(root, "g", {
             "id": name.lower(),
+            "opacity": "1" if visible else "0",
             "transform": f"translate({centers[name] - 500 * scale + camera.get('x', 0.0) * width:.2f} {650 + camera.get('y', 0.0) * height:.2f}) scale({scale:.4f})",
             "data-speaking": "true" if name == speaker else "false",
+            "data-camera-visible": "true" if visible else "false",
             "data-viseme": (pose_data.get("viseme") or {}).get("symbol", "REST"),
             "data-mouth-shape": pose_data["facial"]["mouth_shape"],
             "data-mouth-open": f"{pose_data['facial']['mouth_open']:.3f}",
