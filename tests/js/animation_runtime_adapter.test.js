@@ -98,7 +98,6 @@ test("holds a clip on its final sampled pose without wrapping to the first frame
   const result = runtime.applyFrame(frame([
     { animation_index: 0, time_seconds: 1.2, weight: 1, duration_seconds: 1.2, hold: true }
   ]));
-  const action = mixers[0].cache.get(runtime ? { name: "jump", duration: 1.2 } : null);
   const held = result.held_animation_indices;
   assert.deepEqual(held, [0]);
   const actualAction = [...mixers[0].cache.values()][0];
