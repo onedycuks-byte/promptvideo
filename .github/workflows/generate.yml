@@ -1,29 +1,38 @@
 name: PromptVideo Auto
 
 on:
-  push:
-    branches: [main]
+  schedule:
+    # Empat kali sehari: 07.00, 12.00, 16.00, 20.00 WIB (UTC 00, 05, 09, 13)
+    - cron: "0 0 * * *"
+    - cron: "0 5 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       slot:
         description: "Nomor video (1-4)"
         required: false
         default: "1"
-  schedule:
-    # WIB: 06:00, 12:00, 16:00, 19:00 (UTC: 23:00, 05:00, 09:00, 12:00)
-    - cron: "0 23,5,9,12 * * *"
+      publish_facebook:
+        description: "Publikasikan ke Facebook Reels dan Page setelah render"
+        required: true
+        type: boolean
+        default: false
+  issues:
+    types: [opened]
 
 permissions:
   contents: read
 
 concurrency:
-  group: promptvideo-${{ github.workflow }}-${{ github.ref }}
+  group: promptvideo-render-${{ github.ref }}-${{ github.event.schedule || inputs.slot || github.event.issue.number || 'scheduled' }}
   cancel-in-progress: false
 
 jobs:
   render:
+    if: ${{ github.event_name != 'issues' || (startsWith(github.event.issue.title, '[PROMPTVIDEO RUN]') && (github.event.issue.author_association == 'OWNER' || github.event.issue.author_association == 'COLLABORATOR' || github.event.issue.author_association == 'MEMBER')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,40 +51,161 @@ jobs:
       - name: Install Python packages
         run: pip install -r requirements.txt
 
+      - name: Run renderer regression tests
+        run: python -m unittest discover -s tests -v
+
       - name: Choose daily slot
         id: slot
         shell: bash
+        env:
+          ISSUE_BODY_JSON: ${{ toJSON(github.event.issue.body) }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "value=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+            VALUE="${{ inputs.slot }}"
+          elif [ "${{ github.event_name }}" = "issues" ]; then
+            VALUE="$(python -c 'import json,os; s=json.loads(os.environ["ISSUE_BODY_JSON"]) or ""; print(next((x.split("=",1)[1].strip() for x in s.splitlines() if x.strip().startswith("slot=")), "1"))')"
           else
-            HOUR=$(date -u +%H)
-            case "$HOUR" in
-              23) VALUE=1 ;;
-              05) VALUE=2 ;;
-              09) VALUE=3 ;;
-              12) VALUE=4 ;;
-              *) VALUE=1 ;;
+            SCHEDULE="${{ github.event.schedule }}"
+            case "$SCHEDULE" in
+              "0 0 * * *") VALUE=1 ;;
+              "0 5 * * *") VALUE=2 ;;
+              "0 9 * * *") VALUE=3 ;;
+              "0 13 * * *") VALUE=4 ;;
+              *)
+                echo "Jadwal tidak dikenali: $SCHEDULE"
+                exit 1
+                ;;
             esac
-            echo "value=$VALUE" >> "$GITHUB_OUTPUT"
           fi
+          if ! [[ "$VALUE" =~ ^[1-4]$ ]]; then
+            echo "Slot harus bernilai 1 sampai 4, bukan: $VALUE"
+            exit 1
+          fi
+          echo "value=$VALUE" >> "$GITHUB_OUTPUT"
 
-      - name: Render 20-second video
+      - name: Render vertical video (1080x1920)
         env:
           VIDEO_SLOT: ${{ steps.slot.outputs.value }}
+          VIDEO_WIDTH: "1080"
+          VIDEO_HEIGHT: "1920"
+          VIDEO_FPS: "24"
+          VIDEO_DURATION: "30"
           TTS_VOICE: id-ID-ArdiNeural
+          TTS_VOICE_BIMO: id-ID-ArdiNeural
+          TTS_VOICE_JAKA: id-ID-GadisNeural
         run: python generate.py
 
-      - name: Upload video to YouTube (private test)
+      - name: Validate MP4 output
+        run: python mp4_validation.py output/*.mp4 --width 1080 --height 1920 --min-duration 20
+
+      - name: Publish MP4 to Facebook Reels and Page
+        if: ${{ github.event_name == 'schedule' || inputs.publish_facebook == true || (github.event_name == 'issues' && contains(github.event.issue.body, 'publish_facebook=true')) }}
         env:
-          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
-        run: python upload_youtube.py
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_API_VERSION: "v27.0"
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${FB_PAGE_ID:-}" ] || [ -z "${FB_PAGE_ACCESS_TOKEN:-}" ]; then
+            echo "FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum dikonfigurasi di GitHub Secrets."
+            exit 1
+          fi
+
+          mapfile -t VIDEOS < <(find output -maxdepth 1 -type f -name '*.mp4' -print | sort)
+          if [ "${#VIDEOS[@]}" -ne 1 ]; then
+            echo "Diharapkan tepat satu MP4, ditemukan ${#VIDEOS[@]}."
+            exit 1
+          fi
+          VIDEO="${VIDEOS[0]}"
+          FILE_SIZE=$(stat -c%s "$VIDEO")
+          TITLE="PromptVideo - $(basename "$VIDEO" .mp4)"
+
+          echo "Memulai unggahan Facebook Reels..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://graph.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/video_reels" \
+            -F "upload_phase=START" \
+            -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
+            -o facebook-reel-start.json
+
+          readarray -t REEL_UPLOAD < <(python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("facebook-reel-start.json").read_text())
+          video_id = data.get("video_id")
+          upload_url = data.get("upload_url")
+          if not video_id or not upload_url:
+              raise SystemExit("Meta tidak mengembalikan video_id/upload_url: " + json.dumps(data))
+          print(video_id)
+          print(upload_url)
+          PY
+          )
+          REEL_ID="${REEL_UPLOAD[0]}"
+          REEL_UPLOAD_URL="${REEL_UPLOAD[1]}"
+
+          echo "Mengunggah file Reel (ID: $REEL_ID)..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "${REEL_UPLOAD_URL}" \
+            -H "Authorization: OAuth ${FB_PAGE_ACCESS_TOKEN}" \
+            -H "offset: 0" \
+            -H "file_size: ${FILE_SIZE}" \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary "@${VIDEO}" \
+            -o facebook-reel-upload.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("facebook-reel-upload.json").read_text())
+          if data.get("success") is False:
+              raise SystemExit("Unggah file Reel gagal: " + json.dumps(data))
+          print("File Reel berhasil dikirim ke Meta.")
+          PY
+
+          echo "Menerbitkan Reel..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://graph.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/video_reels" \
+            -F "upload_phase=FINISH" \
+            -F "video_id=${REEL_ID}" \
+            -F "video_state=PUBLISHED" \
+            -F "title=${TITLE}" \
+            -F "description=Video terbaru dari PromptVideo Auto #Reels" \
+            -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
+            -o facebook-reel-publish.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("facebook-reel-publish.json").read_text())
+          if data.get("success") is not True:
+              raise SystemExit("Meta belum mengonfirmasi publikasi Reel: " + json.dumps(data))
+          print("Meta menerima permintaan publikasi Reel.")
+          PY
+
+          echo "Mengunggah salinan video ke Facebook Page..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://graph-video.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/videos" \
+            -F "source=@${VIDEO};type=video/mp4" \
+            -F "title=${TITLE}" \
+            -F "description=Video terbaru dari PromptVideo Auto" \
+            -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
+            -o facebook-page-publish.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("facebook-page-publish.json").read_text())
+          video_id = data.get("id")
+          if not video_id:
+              raise SystemExit("Facebook Page tidak mengembalikan ID video: " + json.dumps(data))
+          print(f"Facebook Page menerima video. Video ID: {video_id}")
+          PY
 
       - name: Upload MP4 artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: promptvideo-${{ github.run_number }}
+          name: promptvideo-${{ github.run_number }}-slot${{ steps.slot.outputs.value }}
           path: output/*.mp4
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 14

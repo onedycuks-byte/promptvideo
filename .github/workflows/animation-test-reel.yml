@@ -1,0 +1,54 @@
+name: PromptVideo Animation Test Reel
+
+on:
+  push:
+    branches:
+      - develop/phase-1-video-engine
+    paths:
+      - "render_animation_test_reel.py"
+      - "cartoon_effects.py"
+      - "acting_engine.py"
+      - "character_rig.py"
+      - "character_assets.py"
+      - "character_composer.py"
+      - "timeline_engine.py"
+      - "scene_director.py"
+      - "facial_animation.py"
+      - "phoneme_lipsync.py"
+      - "svg_renderer.py"
+      - "character_frame_renderer.py"
+      - "build_character_assets.py"
+      - "mp4_validation.py"
+      - "requirements.txt"
+      - ".github/workflows/animation-test-reel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-test-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Render animation test reel
+        run: python render_animation_test_reel.py
+      - name: Upload test reel
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptvideo-episode-01
+          path: output/episode-01-miskin-boleh-menyerah-jangan.mp4
+          if-no-files-found: error
+          retention-days: 14
