@@ -18,7 +18,7 @@ class SvgRendererTests(unittest.TestCase):
             svg = render_svg("BIMO", "explaining", 0.4, "encouraging", root_dir)
             root = ET.fromstring(svg)
             groups = [node for node in root if node.tag == f"{{{SVG_NS}}}g"]
-            self.assertEqual(len(groups), 16)
+            self.assertEqual(len(groups), 18)
             z_values = [int(group.attrib["data-z-index"]) for group in groups]
             self.assertEqual(z_values, sorted(z_values))
             self.assertTrue(all(group.attrib.get("transform", "").startswith("matrix(") for group in groups))
