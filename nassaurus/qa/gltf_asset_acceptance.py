@@ -8,6 +8,7 @@ from typing import Any
 from nassaurus.core.gltf_inspector import GltfInspectionError, inspect_glb, inspect_gltf_document
 from nassaurus.qa.gltf_resource_acceptance import inspect_gltf_resources
 from nassaurus.qa.gltf_buffer_view_acceptance import inspect_gltf_buffer_views
+from nassaurus.qa.gltf_accessor_acceptance import inspect_gltf_accessors
 
 
 def inspect_character_models(root: str | Path) -> dict[str, Any]:
@@ -22,6 +23,7 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
         relative = path.relative_to(base).as_posix()
         resources = None
         buffer_views = None
+        accessors = None
         try:
             if path.suffix.lower() == ".glb":
                 inspection = inspect_glb(path.read_bytes())
@@ -30,11 +32,12 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 inspection = inspect_gltf_document(document)
                 resources = inspect_gltf_resources(document, path)
                 buffer_views = inspect_gltf_buffer_views(document)
-                if not resources["valid"] or not buffer_views["valid"]:
+                accessors = inspect_gltf_accessors(document)
+                if not resources["valid"] or not buffer_views["valid"] or not accessors["valid"]:
                     inspection = {
                         **inspection,
                         "valid": False,
-                        "errors": [*inspection.get("errors", []), *resources["errors"], *buffer_views["errors"]],
+                        "errors": [*inspection.get("errors", []), *resources["errors"], *buffer_views["errors"], *accessors["errors"]],
                     }
             results.append({
                 "path": relative,
@@ -45,6 +48,7 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 "warnings": inspection.get("warnings", []),
                 "resource_audit": resources,
                 "buffer_view_audit": buffer_views,
+                "accessor_audit": accessors,
             })
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, GltfInspectionError) as exc:
             results.append({
@@ -72,6 +76,6 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
         "limitations": [
             "A valid JSON/container structure does not prove buffer payload integrity or browser playback.",
             "This stage does not perform bone, morph, clip, deformation, or visual-quality acceptance.",
-            "Standalone glTF resource paths and bufferView declared ranges are checked; GLB bufferView ranges are not yet covered.",
+            "Standalone glTF resource paths, bufferView ranges, and accessor layouts are checked; GLB payload/accessor ranges are not yet covered.",
         ],
     }
