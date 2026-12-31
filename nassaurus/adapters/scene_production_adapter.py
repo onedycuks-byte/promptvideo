@@ -81,11 +81,8 @@ def _build_animation_segments(
         raise SceneProductionAdapterError(
             f"{scene.get('id')}: non-looping animations exceed scene duration"
         )
-    loop_duration = scene_duration - fixed_duration
-    if not looping_positions and abs(fixed_duration - scene_duration) > 1e-6:
-        raise SceneProductionAdapterError(
-            f"{scene.get('id')}: non-looping animation sequence does not fill scene duration"
-        )
+    loop_duration = scene_duration - fixed_duration if looping_positions else 0.0
+    hold_duration = scene_duration - fixed_duration if not looping_positions else 0.0
 
     segments = []
     cursor = scene_start
@@ -117,6 +114,21 @@ def _build_animation_segments(
             "runtime_binding": binding,
         })
         cursor += occupied
+
+    if hold_duration > 1e-6:
+        final_clip = resolved[-1]
+        segments.append({
+            "kind": "hold_last_pose",
+            "clip_id": final_clip["clip_id"],
+            "gltf_animation_clip_id": final_clip["runtime_clip_id"],
+            "animation_index": final_clip["animation_index"],
+            "start_seconds": round(cursor, 6),
+            "end_seconds": round(scene_end, 6),
+            "duration_seconds": round(hold_duration, 6),
+            "hold_time_seconds": final_clip["clip_duration_seconds"],
+            "requires_renderer_pose_clamp": True,
+        })
+        cursor = scene_end
 
     if abs(cursor - scene_end) > 1e-5:
         raise SceneProductionAdapterError(f"{scene.get('id')}: compiled animation timeline has a gap")
