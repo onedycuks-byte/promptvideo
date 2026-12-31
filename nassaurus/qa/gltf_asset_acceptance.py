@@ -19,6 +19,7 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
     results = []
     for path in candidates:
         relative = path.relative_to(base).as_posix()
+        resources = None
         try:
             if path.suffix.lower() == ".glb":
                 inspection = inspect_glb(path.read_bytes())
@@ -27,16 +28,19 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 inspection = inspect_gltf_document(document)
                 resources = inspect_gltf_resources(document, path)
                 if not resources["valid"]:
-                    inspection = {**inspection, "valid": False,
-                                  "errors": [*inspection.get("errors", []), *resources["errors"]]}
-            results.append({}
+                    inspection = {
+                        **inspection,
+                        "valid": False,
+                        "errors": [*inspection.get("errors", []), *resources["errors"]],
+                    }
+            results.append({
                 "path": relative,
                 "format": path.suffix.lower().lstrip("."),
                 "status": "STRUCTURE_VALID" if inspection["valid"] else "STRUCTURE_INVALID",
                 "summary": inspection.get("summary", {}),
                 "errors": inspection.get("errors", []),
                 "warnings": inspection.get("warnings", []),
-                "resource_audit": resources if path.suffix.lower() == ".gltf" else None,
+                "resource_audit": resources,
             })
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, GltfInspectionError) as exc:
             results.append({
@@ -46,6 +50,7 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 "summary": {},
                 "errors": [str(exc)],
                 "warnings": [],
+                "resource_audit": resources,
             })
     return {
         "schema_version": 1,
