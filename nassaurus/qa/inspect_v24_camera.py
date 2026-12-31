@@ -3,15 +3,12 @@
 from __future__ import annotations
 
 import argparse
-import re
 from pathlib import Path
 
-PATTERNS = (
-    re.compile(r"PerspectiveCamera|OrthographicCamera"),
-    re.compile(r"camera\\.position|camera\\.lookAt"),
-    re.compile(r"lookAt\\s*\\("),
-    re.compile(r"camera\\s*=|this\\.camera"),
-    re.compile(r"setViewOffset|fov|zoom"),
+TOKENS = (
+    "PerspectiveCamera", "OrthographicCamera", "camera.position",
+    "camera.lookAt", "lookAt(", "camera =", "this.camera",
+    "setViewOffset", ".fov", ".zoom",
 )
 
 
@@ -19,7 +16,7 @@ def inspect(path: Path, context: int = 3) -> tuple[list[str], list[tuple[int, st
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     hits: dict[int, str] = {}
     for number, line in enumerate(lines, 1):
-        if any(pattern.search(line) for pattern in PATTERNS):
+        if any(token in line for token in TOKENS):
             hits[number] = line.rstrip()
     if not hits:
         raise RuntimeError("no recognizable camera declarations or updates found")
@@ -28,7 +25,8 @@ def inspect(path: Path, context: int = 3) -> tuple[list[str], list[tuple[int, st
     for number in hits:
         selected.update(range(max(1, number - context), min(len(lines), number + context) + 1))
     excerpts = [(number, lines[number - 1].rstrip()) for number in sorted(selected)]
-    return [f"camera-related match at line {n}: {line.strip()}" for n, line in hits.items()], excerpts
+    matches = [f"camera-related match at line {n}: {line.strip()}" for n, line in hits.items()]
+    return matches, excerpts
 
 
 def main() -> int:
@@ -44,7 +42,8 @@ def main() -> int:
     print(f"Found {len(matches)} camera-related source lines in {args.engine}")
     for item in matches:
         print(item)
-    print("\\n--- CAMERA SOURCE EXCERPTS ---")
+    print()
+    print("--- CAMERA SOURCE EXCERPTS ---")
     for number, line in excerpts:
         print(f"{number:5d}: {line}")
     print("--- END CAMERA SOURCE EXCERPTS ---")
