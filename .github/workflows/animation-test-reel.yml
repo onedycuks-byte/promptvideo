@@ -6,6 +6,7 @@ on:
       - develop/phase-1-video-engine
     paths:
       - "render_animation_test_reel.py"
+      - "cartoon_effects.py"
       - "acting_engine.py"
       - "character_rig.py"
       - "character_assets.py"
