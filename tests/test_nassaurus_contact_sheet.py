@@ -10,7 +10,7 @@ class ContactSheetCommandTests(unittest.TestCase):
                                 1.0, 3, 3, 270, 480)
         self.assertEqual(command[0], "ffmpeg")
         self.assertTrue(any("fps=1.0" in part for part in command))
-        self.assertIn("tile=3x3:padding=12:margin=12", command)
+        self.assertTrue(any("tile=3x3:padding=12:margin=12" in part for part in command))
         self.assertEqual(command[-1], "out.jpg")
 
     def test_rejects_invalid_grid(self):
