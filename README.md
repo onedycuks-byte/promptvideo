@@ -139,3 +139,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Layer tubuh dipetakan ke sendi rig terdekat; pemetaan ini merupakan tahap awal dan belum memisahkan seluruh segmen anatomi secara sempurna.
 - Jalankan `python build_character_assets.py --character all` terlebih dahulu, lalu gunakan fungsi `render_svg("BIMO", "explaining", 0.5, "happy")` untuk memperoleh teks SVG.
 - Renderer hanya menyusun SVG dan membaca aset lokal. Tidak membuat PNG, audio, atau MP4; pengujian memakai folder sementara.
+
+
+## Phase 17 — Motion Refinement
+
+- Interpolasi antar-keyframe memakai smoothstep agar perpindahan pose memiliki awal/akhir gerak yang lebih lembut.
+- Secondary motion menambahkan ayunan kecil dan deterministik pada kepala, lengan, siku, dan kaki sesuai profil pose.
+- Intensitas gerak mengikuti nilai acting intensity dari Dialogue Timeline; saat intensitas nol, komposisi kembali ke pose utama tanpa secondary motion.
+- Profil idle, questioning, explaining, listening, encouraging, thinking, laughing, dan walking memiliki pola gerak berbeda.
+- Perubahan ini hanya menghasilkan transformasi rig. Tidak membuat gambar, audio, atau video.
