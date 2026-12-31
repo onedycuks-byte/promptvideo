@@ -8,11 +8,12 @@ Catalog asset path:
 `characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb`
 
 The catalog display name remains **Nassaurus Rigged — Additional Character**.
-The asset is registered additively and is not the project default. It remains
-`pending_binary_validation` until the repository binary is checked against the
-source size and SHA-256 and passes the browser GLTFLoader acceptance test.
+The file's size and SHA-256 have passed GitHub Actions checks. Browser GLTFLoader
+and AnimationMixer acceptance also passed: 1 skinned mesh, 24 joints, and all
+12 clips exercised. The catalog remains `pending_visual_review`; do not select
+it for production scenes until the animation appearance has been reviewed.
 
 Expected source size: 23,366,180 bytes
-Expected SHA-256: `5a6d7c5b84e8432b3e99c0944b95fb9153383f5fc77349a5ea7ee983ad637e03`
+Verified SHA-256: `5a6d7c5b84e8432b3e99c0944b95fb9153383f5fc77349a5ea7ee983ad637e03`
 
 Do not replace or rename any existing character assets.
