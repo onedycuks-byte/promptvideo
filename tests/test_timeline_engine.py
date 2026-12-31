@@ -46,6 +46,16 @@ class TimelineEngineTests(unittest.TestCase):
         self.assertEqual(frame.characters["JAKA"]["facial"]["mouth_shape"], frame.characters["JAKA"]["viseme"]["mouth_shape"])
         self.assertIsNone(frame.characters["BIMO"]["viseme"])
 
+    def test_dialogue_gesture_is_applied_to_character_rig(self):
+        frame = frame_at(DIALOGUE, 2.5)
+        jaka = frame.characters["JAKA"]
+        self.assertEqual(jaka["acting"].gesture, "hand_sweep")
+        self.assertEqual(jaka["composition"]["gesture"], "hand_sweep")
+        self.assertNotEqual(
+            jaka["composition"]["parts"]["left_upper_arm"]["transform"],
+            frame_at(DIALOGUE, 9.5).characters["JAKA"]["composition"]["parts"]["left_upper_arm"]["transform"],
+        )
+
     def test_pause_keeps_both_characters_non_speaking(self):
         frame = frame_at(DIALOGUE, 9.5)
         self.assertFalse(frame.characters["BIMO"]["animation"].speaking)
