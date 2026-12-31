@@ -50,16 +50,20 @@ def cartoon_effect_state(pose, expression, time_seconds, intensity=1.0):
     }
 
 
-
 def camera_shake_at(time_seconds, expression="neutral", intensity=0.0):
-    """Return a restrained deterministic impact shake for surprise reactions."""
+    """Return a restrained, one-shot impact shake that decays after surprise.
+
+    time_seconds is elapsed time since the reaction began. Do not wrap the
+    envelope in a repeating modulo: doing so restarts the shake every 0.42s.
+    """
     if time_seconds < 0:
         raise ValueError("time_seconds must be non-negative")
     strength = _clamp(float(intensity), 0.0, 1.0)
     if str(expression).casefold() != "surprised" or strength <= 0.0:
         return 0.0, 0.0
-    phase = float(time_seconds) * 2.0 * math.pi * 8.0
-    envelope = math.exp(-((float(time_seconds) % 0.42) / 0.18) * 2.0)
+    elapsed = float(time_seconds)
+    phase = elapsed * 2.0 * math.pi * 8.0
+    envelope = math.exp(-elapsed / 0.18)
     amplitude = 2.2 * strength * envelope
     return (round(math.sin(phase) * amplitude, 3),
             round(math.cos(phase * 0.83) * amplitude * 0.65, 3))
