@@ -167,3 +167,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Ini pendekatan grapheme-to-viseme berbasis teks, bukan deteksi fonem akustik atau alignment kata dari audio. Akurasi waktu per suku kata masih perkiraan karena timestamp kata dari TTS belum diekstrak.
 - Tes memeriksa urutan pose mulut, pembagian durasi, lookup timestamp, dan integrasi timeline.
 - Hanya metadata dan tes kode yang dijalankan; tidak ada gambar, audio, atau MP4 yang dibuat.
+
+
+## Phase 20 — TTS Word Timing Extractor
+
+- `tts_word_timing.py` mengubah metadata `WordBoundary` dari Edge TTS (offset/duration 100-nanosecond ticks) menjadi rentang waktu kata dalam detik.
+- `generate.py` kini mengumpulkan event kata dari stream Edge TTS sambil menyimpan audio segmen, lalu menulis metadata gabungan ke `work/word_timing.json` dengan teks, pembicara, waktu mulai, dan waktu selesai.
+- Waktu kata memakai timestamp dari layanan TTS, bukan pembagian rata berdasarkan panjang kalimat. Jika provider tidak mengirim event batas kata, daftar metadata bisa kosong dan perlu fallback.
+- Pengujian memeriksa konversi tick, normalisasi waktu absolut antar-giliran, batas durasi segmen, deduplikasi, dan pencarian kata aktif.
+- Workflow hanya memeriksa sintaks dan unit test. Tidak ada TTS yang dipanggil dan tidak ada audio/gambar/MP4 yang dibuat selama validasi.
