@@ -17,6 +17,8 @@ on:
     paths:
       - "generate.py"
       - "character_animation.py"
+      - "character_rig.py"
+      - "build_character_assets.py"
       - "character_assets.py"
       - "tests/**"
       - "requirements.txt"
