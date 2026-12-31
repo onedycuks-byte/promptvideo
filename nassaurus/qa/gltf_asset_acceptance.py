@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from nassaurus.core.gltf_inspector import GltfInspectionError, inspect_glb, inspect_gltf_document
+from nassaurus.qa.gltf_resource_acceptance import inspect_gltf_resources
 
 
 def inspect_character_models(root: str | Path) -> dict[str, Any]:
@@ -24,13 +25,18 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
             else:
                 document = json.loads(path.read_text(encoding="utf-8"))
                 inspection = inspect_gltf_document(document)
-            results.append({
+                resources = inspect_gltf_resources(document, path)
+                if not resources["valid"]:
+                    inspection = {**inspection, "valid": False,
+                                  "errors": [*inspection.get("errors", []), *resources["errors"]]}
+            results.append({}
                 "path": relative,
                 "format": path.suffix.lower().lstrip("."),
                 "status": "STRUCTURE_VALID" if inspection["valid"] else "STRUCTURE_INVALID",
                 "summary": inspection.get("summary", {}),
                 "errors": inspection.get("errors", []),
                 "warnings": inspection.get("warnings", []),
+                "resource_audit": resources if path.suffix.lower() == ".gltf" else None,
             })
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, GltfInspectionError) as exc:
             results.append({
@@ -56,6 +62,6 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
         "limitations": [
             "A valid JSON/container structure does not prove buffer payload integrity or browser playback.",
             "This stage does not perform bone, morph, clip, deformation, or visual-quality acceptance.",
-            "GLTF external buffer/image URIs are not downloaded or resolved by this offline validator.",
+            "GLTF external resource paths are checked locally, but buffer/image payloads are not decoded.",
         ],
     }
