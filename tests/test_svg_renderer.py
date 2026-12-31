@@ -34,6 +34,25 @@ class SvgRendererTests(unittest.TestCase):
             jaka_torso = next(g for g in jaka if g.attrib.get("id") == "torso")
             self.assertNotEqual(ET.tostring(bimo_torso), ET.tostring(jaka_torso))
 
+    def test_viseme_shapes_change_rendered_mouth_geometry(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root_dir = Path(temp)
+            build_character("BIMO", root_dir)
+            wide = ET.fromstring(render_svg(
+                "BIMO", asset_root=root_dir,
+                facial_state={"mouth_shape": "wide", "mouth_open": 0.9},
+            ))
+            round_mouth = ET.fromstring(render_svg(
+                "BIMO", asset_root=root_dir,
+                facial_state={"mouth_shape": "round", "mouth_open": 0.9},
+            ))
+            wide_group = next(node for node in wide if node.attrib.get("id") == "mouth")
+            round_group = next(node for node in round_mouth if node.attrib.get("id") == "mouth")
+            wide_ellipse = next(node for node in wide_group if node.tag == f"{{{SVG_NS}}}ellipse")
+            round_ellipse = next(node for node in round_group if node.tag == f"{{{SVG_NS}}}ellipse")
+            self.assertGreater(float(wide_ellipse.attrib["rx"]), float(round_ellipse.attrib["rx"]))
+            self.assertNotEqual(wide_ellipse.attrib["ry"], round_ellipse.attrib["ry"])
+
     def test_missing_required_asset_has_clear_error(self):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(FileNotFoundError, "required character layer"):
