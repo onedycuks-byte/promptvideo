@@ -5,7 +5,8 @@ Generator video vertikal otomatis berbasis Python, Edge TTS, Pillow, dan FFmpeg.
 ## Mesin render saat ini
 - Output default 1080x1920 (9:16), 24 FPS.
 - Durasi target 30 detik; video otomatis diperpanjang bila narasi lebih panjang agar ucapan tidak terpotong.
-- Empat scene ilustrasi 2D dengan judul dan caption.
+- Empat scene ilustrasi 2D dengan dua sahabat kartun berulang (kepala besar, tubuh kecil), pakaian lusuh, variasi pose, judul, dan caption.
+- Gerak kamera halus (zoom perlahan) agar scene tidak terasa seperti slideshow yang benar-benar diam.
 - Narasi bahasa Indonesia (default: `id-ID-ArdiNeural`).
 - Musik latar sintetis dengan volume lebih rendah dari narasi.
 - MP4 memakai H.264, AAC, dan `faststart` agar lebih mudah diputar/diunggah.
@@ -34,7 +35,7 @@ GitHub Actions memakai UTC; waktu mulai aktual dapat sedikit terlambat.
 Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tidak valid, langkah upload dilaporkan gagal tetapi artifact MP4 tetap disimpan untuk diunduh dan diperiksa. Status unggahan saat ini masih private untuk pengujian.
 
 ## Batasan yang diketahui
-- Scene masih berupa ilustrasi statis, belum animasi karakter.
+- Pose karakter berganti antar-scene dan kamera bergerak halus; gerak tubuh/lipsync per frame belum tersedia.
 - Materi masih berasal dari daftar topik tetap di `generate.py`.
 - Belum ada dashboard, penyimpanan permanen, Facebook Page, atau TikTok.
 - Edge TTS memerlukan koneksi internet saat render.
