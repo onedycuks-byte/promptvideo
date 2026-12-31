@@ -25,7 +25,8 @@ function mergeAdditiveCharacterCatalog(existingCatalog, additionsDocument) {
       throw new CharacterCatalogRuntimeError("duplicate character_id: " + item.character_id);
     }
     if (typeof item.asset_uri !== "string" || !item.asset_uri.trim() ||
-        item.asset_uri.startsWith("/") || item.asset_uri.includes("\\") ||\n        item.asset_uri.includes("\\0") || item.asset_uri.split("/").includes("..")) {
+        item.asset_uri.startsWith("/") || item.asset_uri.includes("\\") ||
+        item.asset_uri.includes(String.fromCharCode(0)) || item.asset_uri.split("/").includes("..")) {
       throw new CharacterCatalogRuntimeError("character asset_uri must be a safe relative path");
     }
     if (!Array.isArray(item.animation_clips) || !item.animation_clips.length) {
