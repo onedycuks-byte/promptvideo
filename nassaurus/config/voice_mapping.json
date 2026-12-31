@@ -18,6 +18,12 @@
       "voice_env": "TTS_VOICE_NARRATOR",
       "fallback_env": "TTS_VOICE",
       "default_voice": "id-ID-ArdiNeural"
+    },
+    "NASSAURUS": {
+      "promptvideo_speaker": "NASSAURUS",
+      "voice_env": "TTS_VOICE_NASSAURUS",
+      "fallback_env": "TTS_VOICE",
+      "default_voice": "id-ID-ArdiNeural"
     }
   },
   "timing": {
