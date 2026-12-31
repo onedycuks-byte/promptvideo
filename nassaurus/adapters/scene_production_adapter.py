@@ -17,7 +17,8 @@ class SceneProductionAdapterError(ValueError):
 
 
 def _positive_number(value: Any, label: str) -> float:
-    if (isinstance(value, bool) or not isinstance(value, (int, float))\n            or not math.isfinite(value) or value <= 0):
+    if (isinstance(value, bool) or not isinstance(value, (int, float))
+            or not math.isfinite(value) or value <= 0):
         raise SceneProductionAdapterError(f"{label} must be a positive number")
     return float(value)
 
