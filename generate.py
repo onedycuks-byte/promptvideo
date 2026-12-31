@@ -10,6 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import edge_tts
 from tts_word_timing import normalize_word_boundaries
+from mp4_validation import validate_mp4
 from character_frame_renderer import render_svg_frame_sequence
 
 # Render settings can be overridden with environment variables.
@@ -360,6 +361,16 @@ async def main():
         str(output_path),
     ], check=True)
 
+    mp4_info = validate_mp4(
+        output_path,
+        expected_width=W,
+        expected_height=H,
+        min_duration=max(1.0, dialogue_duration * 0.95),
+    )
+    print(
+        f"MP4 validation: {mp4_info['width']}x{mp4_info['height']} | "
+        f"{mp4_info['duration']:.2f}s | H.264/AAC"
+    )
     print(f"Created: {output_path}")
     print(f"Topic: {title} | Bimo: {bimo_voice} | Jaka: {jaka_voice}")
     print(f"Resolution: {W}x{H} | FPS: {FPS} | Duration: {duration}s")
