@@ -10,6 +10,7 @@ from nassaurus.adapters.voice_adapter import (
     load_voice_mapping,
     resolve_voice,
     word_timing_to_viseme_events,
+    word_timing_to_lipsync_timeline,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +73,39 @@ class VoiceMappingTests(unittest.TestCase):
         self.assertEqual(events[0]["type"], "word_activity")
         self.assertIsNone(events[0]["viseme"])
         self.assertEqual(events[0]["source"], "edge_tts_word_boundary")
+
+    def test_edge_word_timing_builds_runtime_ready_viseme_events(self):
+        events = word_timing_to_lipsync_timeline([
+            {"text": "Bapa", "start": 2.0, "end": 2.8, "speaker": "BIMO"},
+            {"text": "makan", "start": 3.0, "end": 3.7, "speaker": "JAKA"},
+        ], known_speakers={"BIMO", "JAKA"})
+        self.assertGreater(len(events), 5)
+        self.assertEqual(events[0]["symbol"], "MBP")
+        self.assertAlmostEqual(events[0]["start"], 2.0)
+        self.assertAlmostEqual(events[-1]["end"], 3.7)
+        self.assertEqual(events[0]["speaker"], "BIMO")
+        self.assertEqual(events[-1]["speaker"], "JAKA")
+        self.assertIn("mouth_open", events[0])
+        self.assertEqual(events[0]["source"], "edge_tts_word_boundary+grapheme_estimate")
+
+    def test_runtime_timeline_preserves_real_word_gaps(self):
+        events = word_timing_to_lipsync_timeline([
+            {"text": "Halo", "start": 0.2, "end": 0.5, "speaker": "BIMO"},
+            {"text": "Dunia", "start": 0.9, "end": 1.4, "speaker": "BIMO"},
+        ])
+        self.assertAlmostEqual(events[0]["start"], 0.2)
+        self.assertAlmostEqual(events[-1]["end"], 1.4)
+        self.assertTrue(all(item["end"] <= 0.5 or item["start"] >= 0.9 for item in events))
+
+    def test_runtime_timeline_rejects_unknown_speaker_and_invalid_interval(self):
+        with self.assertRaises(VoiceAdapterError):
+            word_timing_to_lipsync_timeline([
+                {"text": "Halo", "start": 0.0, "end": 0.4, "speaker": "UNKNOWN"}
+            ], known_speakers={"BIMO", "JAKA"})
+        with self.assertRaises(VoiceAdapterError):
+            word_timing_to_lipsync_timeline([
+                {"text": "Halo", "start": 0.5, "end": 0.4, "speaker": "BIMO"}
+            ])
 
     def test_invalid_word_interval_is_rejected(self):
         with self.assertRaises(VoiceAdapterError):
