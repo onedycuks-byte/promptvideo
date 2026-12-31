@@ -58,14 +58,14 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             VALUE="${{ inputs.slot }}"
           else
-            HOUR=$(date -u +%H)
-            case "$HOUR" in
-              00) VALUE=1 ;;
-              05) VALUE=2 ;;
-              09) VALUE=3 ;;
-              13) VALUE=4 ;;
+            SCHEDULE="${{ github.event.schedule }}"
+            case "$SCHEDULE" in
+              "0 0 * * *") VALUE=1 ;;
+              "0 5 * * *") VALUE=2 ;;
+              "0 9 * * *") VALUE=3 ;;
+              "0 13 * * *") VALUE=4 ;;
               *)
-                echo "Jadwal UTC tidak dikenali: $HOUR"
+                echo "Jadwal tidak dikenali: $SCHEDULE"
                 exit 1
                 ;;
             esac
