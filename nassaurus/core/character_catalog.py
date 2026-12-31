@@ -1,9 +1,4 @@
-"""Additive character catalog for scene-level character selection.
-
-The catalog never replaces the existing default character. New characters are
-registered as optional entries and can be selected by individual scenes once
-their asset is present and marked ready.
-"""
+"""Additive character catalog for scene-level character selection."""
 from __future__ import annotations
 
 from pathlib import PurePosixPath
@@ -32,10 +27,12 @@ def validate_character_entry(entry: Any) -> list[str]:
     if not _safe_asset_uri(entry.get("asset_uri")):
         errors.append("asset_uri must be a safe repository-relative path")
     if entry.get("asset_status") not in {
-        "ready", "pending_binary_upload", "pending_binary_validation"
+        "ready", "pending_binary_upload", "pending_binary_validation",
+        "pending_visual_review",
     }:
         errors.append(
-            "asset_status must be ready, pending_binary_upload, or pending_binary_validation"
+            "asset_status must be ready, pending_binary_upload, "
+            "pending_binary_validation, or pending_visual_review"
         )
     joint_count = entry.get("joint_count")
     if isinstance(joint_count, bool) or not isinstance(joint_count, int) or joint_count < 0:
@@ -69,7 +66,7 @@ def merge_character_catalog(
     additions: list[dict[str, Any]],
     default_character_id: str,
 ) -> dict[str, Any]:
-    """Merge additions without replacing existing entries or changing default."""
+    """Merge additions without replacing entries or changing the default."""
     if not isinstance(existing, list) or not isinstance(additions, list):
         raise CharacterCatalogError("existing and additions must be lists")
     merged: list[dict[str, Any]] = []
@@ -78,9 +75,7 @@ def merge_character_catalog(
         for index, entry in enumerate(entries):
             errors = validate_character_entry(entry)
             if errors:
-                raise CharacterCatalogError(
-                    f"{source}[{index}]: " + "; ".join(errors)
-                )
+                raise CharacterCatalogError(f"{source}[{index}]: " + "; ".join(errors))
             character_id = entry["character_id"]
             if character_id in seen:
                 raise CharacterCatalogError(f"duplicate character_id: {character_id}")
@@ -88,17 +83,14 @@ def merge_character_catalog(
             merged.append(dict(entry))
     if not isinstance(default_character_id, str) or default_character_id not in seen:
         raise CharacterCatalogError("default_character_id must reference an existing character")
-    return {
-        "characters": merged,
-        "default_character_id": default_character_id,
-    }
+    return {"characters": merged, "default_character_id": default_character_id}
 
 
 def resolve_scene_character(
     scene_character_id: str | None,
     catalog: dict[str, Any],
 ) -> dict[str, Any]:
-    """Resolve a scene override or unchanged project default; fail closed if unavailable."""
+    """Resolve scene override/default and fail closed until asset is fully accepted."""
     default_id = catalog.get("default_character_id")
     selected_id = scene_character_id or default_id
     characters = {
