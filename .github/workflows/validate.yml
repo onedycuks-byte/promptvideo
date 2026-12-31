@@ -7,6 +7,12 @@ on:
       - "generate.py"
       - "requirements.txt"
       - ".github/workflows/**"
+  push:
+    branches: [develop/phase-1-video-engine]
+    paths:
+      - "generate.py"
+      - "requirements.txt"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
