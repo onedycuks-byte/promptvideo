@@ -1,0 +1,77 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Stage 6R combined synthetic character: two-bone skin + facial morph in one GLTF. -->
+<script src="./animation_runtime_adapter.js"></script>
+<script src="./skinned_rig_runtime.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "./node_modules/three/build/three.module.js";
+import { GLTFLoader } from "./node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+function fixture(){
+ const chunks=[],views=[];let length=0;
+ function add(a){while(length%4){chunks.push(new Uint8Array([0]));length++;}
+  const b=new Uint8Array(a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)),o=length;
+  chunks.push(b);length+=b.byteLength;views.push({buffer:0,byteOffset:o,byteLength:b.byteLength});return views.length-1;}
+ const pos=add(new Float32Array([0,0,0,0,1,0,0,0,1]));
+ const joints=add(new Uint8Array([0,0,0,0,1,0,0,0,1,0,0,0]));
+ const weights=add(new Float32Array([1,0,0,0,1,0,0,0,1,0,0,0]));
+ const idx=add(new Uint16Array([0,1,2]));
+ const delta=add(new Float32Array([0,0,0,0,0.5,0,0,0.5,0]));
+ const identity=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ const ibm=add(new Float32Array([...identity,...identity]));
+ const times=add(new Float32Array([0,1]));
+ const translations=add(new Float32Array([0,0,0,1,0,0]));
+ const morphWeights=add(new Float32Array([0,1]));
+ const bin=new Uint8Array(length);let cursor=0;for(const c of chunks){bin.set(c,cursor);cursor+=c.byteLength;}
+ let s="";for(let i=0;i<bin.length;i+=0x8000)s+=String.fromCharCode(...bin.subarray(i,i+0x8000));
+ const uri="data:application/octet-stream;base64,"+btoa(s);
+ return {asset:{version:"2.0",generator:"Nassaurus Stage 6R combined runtime fixture"},scene:0,scenes:[{nodes:[0,2]}],
+ nodes:[{name:"RootBone",children:[1]},{name:"ChildBone"},{name:"RianCharacter",mesh:0,skin:0}],
+ meshes:[{name:"RianBodyAndFace",weights:[0],extras:{targetNames:["JawOpen"]},
+ primitives:[{attributes:{POSITION:0,JOINTS_0:1,WEIGHTS_0:2},indices:3,targets:[{POSITION:4}]}]}],
+ skins:[{name:"TwoBoneRig",inverseBindMatrices:5,skeleton:0,joints:[0,1]}],
+ buffers:[{byteLength:bin.length,uri}],bufferViews:views,
+ accessors:[
+ {bufferView:pos,componentType:5126,count:3,type:"VEC3",min:[0,0,0],max:[0,1,1]},
+ {bufferView:joints,componentType:5121,count:3,type:"VEC4"},
+ {bufferView:weights,componentType:5126,count:3,type:"VEC4"},
+ {bufferView:idx,componentType:5123,count:3,type:"SCALAR",min:[0],max:[2]},
+ {bufferView:delta,componentType:5126,count:3,type:"VEC3"},
+ {bufferView:ibm,componentType:5126,count:2,type:"MAT4"},
+ {bufferView:times,componentType:5126,count:2,type:"SCALAR",min:[0],max:[1]},
+ {bufferView:translations,componentType:5126,count:2,type:"VEC3",min:[0,0,0],max:[1,0,0]},
+ {bufferView:morphWeights,componentType:5126,count:2,type:"SCALAR",min:[0],max:[1]}
+ ],
+ animations:[
+ {name:"MoveChildBone",samplers:[{input:6,output:7,interpolation:"LINEAR"}],channels:[{sampler:0,target:{node:1,path:"translation"}}]},
+ {name:"JawOpen",samplers:[{input:6,output:8,interpolation:"LINEAR"}],channels:[{sampler:0,target:{node:2,path:"weights"}}]}
+ ]};
+}
+try{
+ const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(fixture(),"",resolve,reject));
+ const root=gltf.scene;root.updateMatrixWorld(true);
+ const rootBone=root.getObjectByName("RootBone"),childBone=root.getObjectByName("ChildBone"),mesh=root.getObjectByName("RianCharacter");
+ if(!rootBone||!childBone||!mesh?.isSkinnedMesh)throw new Error("Expected two-bone SkinnedMesh");
+ if(mesh.morphTargetDictionary?.JawOpen!==0||mesh.morphTargetInfluences?.length!==1)throw new Error("JawOpen morph target was not loaded");
+ const rig=window.NassaurusSkinnedRigRuntime.inspectSkinnedRig({root,nodeObjects:[rootBone,childBone],mapping:{root:0,child:1},requiredBones:["root","child"]});
+ if(!rig.valid)throw new Error("Rig contract failed: "+rig.errors.join("; "));
+ mesh.skeleton.update();const p=mesh.geometry.attributes.position;
+ const rootBefore=mesh.applyBoneTransform(0,new THREE.Vector3().fromBufferAttribute(p,0));
+ const childBefore=mesh.applyBoneTransform(1,new THREE.Vector3().fromBufferAttribute(p,1));
+ const runtime=window.NassaurusAnimationRuntime.createAnimationRuntime(THREE,{root,animations:gltf.animations});
+ runtime.applyFrame({valid:true,commands:[
+  {animation_index:0,time_seconds:0.5,weight:1,duration_seconds:1},
+  {animation_index:1,time_seconds:0.5,weight:1,duration_seconds:1}
+ ]});
+ root.updateMatrixWorld(true);mesh.skeleton.update();
+ const rootAfter=mesh.applyBoneTransform(0,new THREE.Vector3().fromBufferAttribute(p,0));
+ const childAfter=mesh.applyBoneTransform(1,new THREE.Vector3().fromBufferAttribute(p,1));
+ const rootDelta=rootAfter.x-rootBefore.x,childDelta=childAfter.x-childBefore.x,jaw=mesh.morphTargetInfluences[0];
+ if(Math.abs(rootDelta)>0.001)throw new Error("Root vertex moved unexpectedly: "+rootDelta);
+ if(Math.abs(childDelta-0.5)>0.001)throw new Error("Child deformation expected 0.5, got "+childDelta);
+ if(Math.abs(jaw-0.5)>0.001)throw new Error("JawOpen influence expected 0.5, got "+jaw);
+ runtime.dispose();
+ window.__NASSAURUS_COMBINED_TEST__={status:"PASS",animations:gltf.animations.map(a=>a.name),bone_count:rig.total_skeleton_bones,
+ root_vertex_delta_x:rootDelta,child_vertex_delta_x:childDelta,morph_target:"JawOpen",morph_influence:jaw};
+}catch(e){window.__NASSAURUS_COMBINED_TEST__={status:"FAIL",error:String(e&&e.stack||e)};}
+</script>
