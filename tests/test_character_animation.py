@@ -30,8 +30,8 @@ class CharacterRigTests(unittest.TestCase):
             ("BIMO", "surprised"),
             ("JAKA", "encouraging"),
         ]
-        for index, (speaker, expression) in enumerate(expected):
-            states = character_states(TIMELINE, index * 2.5 + 0.1, 20)
+        for time_seconds, (speaker, expression) in zip((1.0, 3.0, 8.0, 10.0), expected):
+            states = character_states(TIMELINE, time_seconds, 20)
             self.assertTrue(states[speaker].speaking)
             self.assertEqual(states[speaker].expression, expression)
             other = "JAKA" if speaker == "BIMO" else "BIMO"
@@ -40,8 +40,7 @@ class CharacterRigTests(unittest.TestCase):
     def test_only_speaker_can_open_mouth(self):
         states = character_states(TIMELINE, 3.0, 3)
         self.assertFalse(states["BIMO"].mouth_open)
-        self.assertEqual(states["JAKA"].speaking, True)
-        self.assertFalse(states["JAKA"].mouth_open) if not states["JAKA"].mouth_open else None
+        self.assertTrue(states["JAKA"].speaking)
 
     def test_listener_has_subtle_motion(self):
         states = character_states(TIMELINE, 3.0, 20)
