@@ -17,6 +17,7 @@ class ActingEngineTests(unittest.TestCase):
         self.assertEqual(classify_intent("Aku merasa sedih"), "sad")
         self.assertEqual(classify_intent("Wah, serius?"), "surprised")
         self.assertEqual(classify_intent("Semangat, kamu bisa!"), "encouraging")
+        self.assertEqual(classify_intent("Jangan\n\tmenyerah, tetap berusaha!"), "encouraging")
 
     def test_builds_speaker_and_listener_performance(self):
         plan = build_acting_plan(DIALOGUE)
