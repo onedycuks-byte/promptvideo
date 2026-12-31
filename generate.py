@@ -38,6 +38,7 @@ TOPICS = [
     ("Rajin Menabung", "Menabung mengajarkan kita mengatur uang. Sisihkan sedikit dari uang yang dimiliki sebelum membeli sesuatu. Jumlah kecil yang dikumpulkan rutin dapat menjadi bekal di kemudian hari.", ["Belajar mengatur uang", "Sisihkan sedikit", "Lakukan dengan rutin", "Siapkan masa depan"]),
     ("Berani Bertanya", "Tidak memahami sesuatu bukanlah hal memalukan. Bertanyalah dengan sopan ketika bingung. Pertanyaan yang baik membantu kita belajar dan mencegah kesalahpahaman.", ["Tidak tahu itu wajar", "Jangan malu bertanya", "Bertanya dengan sopan", "Terus belajar"]),
     ("Tolong-Menolong", "Membantu tidak harus dengan sesuatu yang besar. Menawarkan bantuan, berbagi ilmu, atau mendengarkan teman juga berarti. Kebaikan kecil dapat membuat hari seseorang lebih baik.", ["Bantu sesama", "Tak harus besar", "Berbagi dan mendengarkan", "Mulai dari hal kecil"]),
+    ("Kenapa Langit Biru?", "Cahaya matahari terdiri dari berbagai warna. Ketika memasuki atmosfer, molekul udara menyebarkan cahaya biru lebih kuat daripada cahaya merah. Cahaya biru yang tersebar ke berbagai arah itulah yang membuat langit tampak biru bagi mata kita.", ["Cahaya matahari punya banyak warna", "Udara menyebarkan cahaya biru", "Biru tersebar ke berbagai arah", "Itulah sebabnya langit tampak biru"]),
 ]
 
 PALETTES = [(31, 112, 94), (42, 103, 145), (133, 91, 157), (190, 119, 48)]
@@ -343,17 +344,16 @@ async def main():
         str(visual_path),
     ], check=True)
 
-    music_path = WORK / "music.wav"
-    make_music(music_path, duration)
+    # Copyright-conscious default: no generated music bed or third-party soundtrack.
+    # Keep the two-speaker dialogue as the sole audio stream.
     date = now.strftime("%Y%m%d")
-    safe_title = title.lower().replace(" ", "-")
+    safe_title = "-".join("".join(ch.lower() if ch.isalnum() else " " for ch in title).split())
     output_path = OUT / f"{date}-slot{slot + 1}-{safe_title}.mp4"
     subprocess.run([
-        "ffmpeg", "-y", "-i", str(visual_path), "-i", str(dialogue_path), "-i", str(music_path),
-        "-filter_complex", f"[1:a]volume=1.0,apad=pad_dur={duration}[voice];[2:a]volume=0.12[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2[audio]",
-        "-map", "0:v:0", "-map", "[audio]", "-t", str(duration),
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
-        str(output_path),
+        "ffmpeg", "-y", "-i", str(visual_path), "-i", str(dialogue_path),
+        "-map", "0:v:0", "-map", "1:a:0", "-af", "apad",
+        "-t", str(duration), "-c:v", "copy", "-c:a", "aac",
+        "-b:a", "160k", "-movflags", "+faststart", str(output_path),
     ], check=True)
 
     mp4_info = validate_mp4(
