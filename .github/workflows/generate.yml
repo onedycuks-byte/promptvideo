@@ -72,8 +72,6 @@ jobs:
           TTS_VOICE: id-ID-ArdiNeural
           TTS_VOICE_BIMO: id-ID-ArdiNeural
           TTS_VOICE_JAKA: id-ID-GadisNeural
-          TTS_VOICE_BIMO: id-ID-ArdiNeural
-          TTS_VOICE_JAKA: id-ID-GadisNeural
         run: python generate.py
 
       - name: Upload video to YouTube (private test)
