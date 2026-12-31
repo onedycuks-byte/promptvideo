@@ -1,0 +1,50 @@
+import unittest
+
+from timeline_engine import frame_at, timeline_duration, validate_timeline
+
+
+DIALOGUE = (
+    (0.0, 2.0, "BIMO", "Bagaimana memulainya?"),
+    (2.0, 5.5, "JAKA", "Mulailah dari langkah kecil."),
+    (5.5, 7.0, "BIMO", "Jadi jangan menyerah?"),
+    (7.0, 9.0, "JAKA", "Betul, teruslah mencoba."),
+)
+
+
+class TimelineEngineTests(unittest.TestCase):
+    def test_validates_and_measures_dialogue(self):
+        self.assertEqual(validate_timeline(DIALOGUE), ())
+        self.assertEqual(timeline_duration(DIALOGUE), 9.0)
+
+    def test_rejects_overlap_unknown_speaker_and_empty_text(self):
+        invalid = (
+            (0, 2, "BIMO", "Hai"),
+            (1, 3, "OTHER", "Halo"),
+            (3, 4, "JAKA", " "),
+        )
+        errors = validate_timeline(invalid)
+        self.assertTrue(any("overlaps" in error for error in errors))
+        self.assertTrue(any("unknown speaker" in error for error in errors))
+        self.assertTrue(any("empty" in error for error in errors))
+
+    def test_frame_composes_both_characters(self):
+        frame = frame_at(DIALOGUE, 2.5)
+        self.assertEqual(frame.frame_number, 30)
+        self.assertEqual(set(frame.characters), {"BIMO", "JAKA"})
+        self.assertTrue(frame.characters["JAKA"]["animation"].speaking)
+        self.assertIn("head", frame.characters["BIMO"]["composition"]["parts"])
+
+    def test_pause_keeps_both_characters_non_speaking(self):
+        frame = frame_at(DIALOGUE, 9.5)
+        self.assertFalse(frame.characters["BIMO"]["animation"].speaking)
+        self.assertFalse(frame.characters["JAKA"]["animation"].speaking)
+
+    def test_invalid_fps_and_timestamp_rejected(self):
+        with self.assertRaises(ValueError):
+            frame_at(DIALOGUE, 1, fps=0)
+        with self.assertRaises(ValueError):
+            frame_at(DIALOGUE, -1)
+
+
+if __name__ == "__main__":
+    unittest.main()
