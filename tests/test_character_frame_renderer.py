@@ -1,7 +1,10 @@
 import unittest
+import tempfile
+from pathlib import Path
+from PIL import Image
 from xml.etree import ElementTree as ET
 
-from character_frame_renderer import build_frame_svg, render_frame_png
+from character_frame_renderer import build_frame_svg, render_frame_png, render_svg_frame_sequence
 
 DIALOGUE = (
     (0.0, 2.0, "BIMO", "Jaka, aku ingin belajar."),
@@ -36,6 +39,28 @@ class CharacterFrameRendererTests(unittest.TestCase):
         mouth = root.find(".//{http://www.w3.org/2000/svg}g[@id='jaka']/{http://www.w3.org/2000/svg}g[@id='mouth']")
         self.assertIsNotNone(mouth)
         self.assertGreater(float(mouth.attrib["data-mouth-open"]), 0.0)
+
+
+    def test_renders_numbered_jpeg_sequence_for_mp4(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            count = render_svg_frame_sequence(
+                timeline=DIALOGUE,
+                title="Belajar",
+                captions=("Mulai", "Terus mencoba"),
+                duration=2,
+                output_dir=temp_dir,
+                fps=1,
+                width=320,
+                height=568,
+            )
+            self.assertEqual(count, 2)
+            first = Path(temp_dir) / "frame_000000.jpg"
+            second = Path(temp_dir) / "frame_000001.jpg"
+            self.assertTrue(first.is_file())
+            self.assertTrue(second.is_file())
+            with Image.open(first) as frame:
+                self.assertEqual(frame.size, (320, 568))
+            self.assertFalse((Path(temp_dir) / "frame_000000.png").exists())
 
     def test_rejects_invalid_dimensions_and_time(self):
         with self.assertRaises(ValueError):
