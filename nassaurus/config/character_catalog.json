@@ -1,6 +1,5 @@
 {
   "schema_version": 1,
-  "default_character_id": "__KEEP_EXISTING_PROJECT_DEFAULT__",
   "characters": [
     {
       "character_id": "nassaurus_rigged_v1",
@@ -92,5 +91,7 @@
         "jaw_joint": false
       }
     }
-  ]
+  ],
+  "mode": "additive",
+  "preserve_existing_default": true
 }
