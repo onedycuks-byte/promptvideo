@@ -42,6 +42,9 @@ class TimelineEngineTests(unittest.TestCase):
         self.assertIn("eye_open", frame.characters["JAKA"]["facial"])
         self.assertEqual(frame.characters["JAKA"]["composition"]["face"]["mouth_shape"], frame.characters["JAKA"]["facial"]["mouth_shape"])
         self.assertGreater(frame.characters["JAKA"]["facial"]["mouth_open"], 0.0)
+        self.assertIsNotNone(frame.characters["JAKA"]["viseme"])
+        self.assertEqual(frame.characters["JAKA"]["facial"]["mouth_shape"], frame.characters["JAKA"]["viseme"]["mouth_shape"])
+        self.assertIsNone(frame.characters["BIMO"]["viseme"])
 
     def test_pause_keeps_both_characters_non_speaking(self):
         frame = frame_at(DIALOGUE, 9.5)
