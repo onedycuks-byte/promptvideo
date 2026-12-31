@@ -6,6 +6,7 @@ change the legacy production pipeline.
 from __future__ import annotations
 
 from typing import Any, Mapping
+import math
 
 from nassaurus.adapters.voice_adapter import build_voice_manifest
 from nassaurus.core.animation_runtime_binding import compile_runtime_bindings
@@ -16,7 +17,7 @@ class SceneProductionAdapterError(ValueError):
 
 
 def _positive_number(value: Any, label: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+    if (isinstance(value, bool) or not isinstance(value, (int, float))\n            or not math.isfinite(value) or value <= 0):
         raise SceneProductionAdapterError(f"{label} must be a positive number")
     return float(value)
 
