@@ -47,7 +47,7 @@ def classify_intent(text: str, fallback: str = "neutral") -> str:
     """Classify a dialogue line using simple Indonesian/English keyword cues."""
     if not isinstance(text, str):
         raise TypeError("dialogue text must be a string")
-    normalized = re.sub(r"\\s+", " ", text.casefold())
+    normalized = re.sub(r"\s+", " ", text.casefold())
     for intent, keywords in INTENT_KEYWORDS:
         if any(keyword in normalized for keyword in keywords):
             return intent
