@@ -7,10 +7,14 @@ from typing import Sequence, Tuple
 
 from character_animation import DialogueTurn, character_states
 from character_composer import compose_character
+from acting_engine import acting_at, build_acting_plan
 
 
 POSE_ALIASES = {
     "reacting": "listening",
+    "concerned": "listening",
+    "thinking": "thinking",
+    "laughing": "laughing",
     "questioning": "questioning",
     "explaining": "explaining",
     "listening": "listening",
@@ -70,16 +74,23 @@ def frame_at(
 
     frame_number = round(time_seconds * fps)
     states = character_states(timeline, time_seconds, frame_number, fps)
+    acting_plan = build_acting_plan(timeline)
+    performance = acting_at(acting_plan, time_seconds)
     composed = {}
     for name, state in states.items():
-        pose = POSE_ALIASES.get(state.pose, "listening")
+        acting = performance[name]
+        pose = POSE_ALIASES.get(acting.pose, POSE_ALIASES.get(state.pose, "listening"))
+        expression = acting.emotion if acting.emotion in (
+            "neutral", "curious", "concerned", "surprised", "encouraging", "sad", "happy"
+        ) else state.expression
         composed[name] = {
             "animation": state,
+            "acting": acting,
             "composition": compose_character(
                 name,
                 pose_name=pose,
                 time_seconds=time_seconds,
-                expression_name=state.expression,
+                expression_name=expression,
             ),
         }
     return TimelineFrame(float(time_seconds), frame_number, composed)
