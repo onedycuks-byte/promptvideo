@@ -24,6 +24,20 @@ class CharacterFrameRendererTests(unittest.TestCase):
         self.assertIsNotNone(root.find(f"{ns}g[@id='jaka']"))
         self.assertEqual(root.find(f"{ns}g[@id='jaka']").attrib["data-speaking"], "true")
 
+    def test_long_title_and_caption_wrap_without_truncation(self):
+        title = "Judul video edukasi yang cukup panjang agar terbagi menjadi beberapa baris"
+        caption = "Biasakan melakukan kebaikan kecil setiap hari karena perubahan besar dimulai dari tindakan sederhana"
+        root = ET.fromstring(build_frame_svg(DIALOGUE, 1.0, title, caption))
+        ns = "{http://www.w3.org/2000/svg}"
+        title_node = root.find(f"{ns}text[@y='205']")
+        caption_node = root.find(f"{ns}text[@y='1600']")
+        self.assertIsNotNone(title_node)
+        self.assertIsNotNone(caption_node)
+        self.assertEqual("".join(title_node.itertext()).replace(" ", ""), title.replace(" ", ""))
+        self.assertEqual("".join(caption_node.itertext()).replace(" ", ""), caption.replace(" ", ""))
+        self.assertGreater(len(title_node.findall(f"{ns}tspan")), 1)
+        self.assertGreater(len(caption_node.findall(f"{ns}tspan")), 1)
+
     def test_uses_word_aligned_viseme_data(self):
         words = (
             {"text": "Mulai", "start": 2.1, "end": 2.6, "speaker": "JAKA"},
