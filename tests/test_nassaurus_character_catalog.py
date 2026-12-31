@@ -1,0 +1,66 @@
+import unittest
+
+from nassaurus.core.character_catalog import (
+    CharacterCatalogError,
+    merge_character_catalog,
+    resolve_scene_character,
+)
+
+
+def character(character_id, status="ready"):
+    return {
+        "character_id": character_id,
+        "display_name": character_id,
+        "asset_uri": f"characters/{character_id}/character.glb",
+        "asset_status": status,
+        "joint_count": 24,
+        "animation_clips": [
+            {"id": "idle", "name": "Idle", "duration_seconds": 1.0}
+        ],
+    }
+
+
+class CharacterCatalogTests(unittest.TestCase):
+    def test_addition_preserves_existing_characters_and_default(self):
+        old = [character("legacy_a"), character("legacy_b")]
+        new = [character("nassaurus_rigged_v1")]
+        catalog = merge_character_catalog(old, new, "legacy_a")
+        self.assertEqual(
+            [item["character_id"] for item in catalog["characters"]],
+            ["legacy_a", "legacy_b", "nassaurus_rigged_v1"],
+        )
+        self.assertEqual(catalog["default_character_id"], "legacy_a")
+
+    def test_scene_can_select_additional_character(self):
+        catalog = merge_character_catalog(
+            [character("legacy_a")], [character("nassaurus_rigged_v1")], "legacy_a"
+        )
+        self.assertEqual(
+            resolve_scene_character("nassaurus_rigged_v1", catalog)["character_id"],
+            "nassaurus_rigged_v1",
+        )
+
+    def test_unset_scene_uses_existing_default(self):
+        catalog = merge_character_catalog(
+            [character("legacy_a")], [character("nassaurus_rigged_v1")], "legacy_a"
+        )
+        self.assertEqual(resolve_scene_character(None, catalog)["character_id"], "legacy_a")
+
+    def test_pending_asset_is_not_selectable(self):
+        catalog = merge_character_catalog(
+            [character("legacy_a")],
+            [character("nassaurus_rigged_v1", "pending_binary_upload")],
+            "legacy_a",
+        )
+        with self.assertRaisesRegex(CharacterCatalogError, "not ready"):
+            resolve_scene_character("nassaurus_rigged_v1", catalog)
+
+    def test_duplicate_character_id_is_rejected(self):
+        with self.assertRaisesRegex(CharacterCatalogError, "duplicate"):
+            merge_character_catalog(
+                [character("legacy_a")], [character("legacy_a")], "legacy_a"
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
