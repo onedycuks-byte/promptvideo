@@ -121,3 +121,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Intensitas gerak masuk dan keluar secara bertahap agar pergantian akting tidak terasa mendadak.
 - Klasifikasi berbasis kata kunci adalah fondasi awal, bukan pemahaman emosi otomatis yang sempurna.
 - Seluruhnya berupa metadata dan unit test; workflow validasi tidak membuat gambar, audio, atau MP4.
+
+
+## Integrasi Acting ke Timeline dan Character Rig
+
+- `timeline_engine.py` kini membaca rencana akting dari `acting_engine.py` untuk setiap timestamp.
+- State hasil timeline memuat arahan akting pembicara dan pendengar, termasuk emosi, pose, gestur, arah pandang, dan intensitas.
+- Composer memilih ekspresi dan pose rig berdasarkan arahan akting; pose baru `thinking` dan `laughing` ditambahkan ke `character_rig.py`.
+- Tes timeline memeriksa bahwa dialog penjelasan menghasilkan gestur sapuan tangan dan pose explaining, serta jeda mengembalikan karakter ke keadaan idle.
+- Integrasi ini masih menghasilkan metadata transformasi; belum menggambar aset SVG dan belum menjalankan render video.
