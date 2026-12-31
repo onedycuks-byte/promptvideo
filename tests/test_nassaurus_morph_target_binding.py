@@ -64,6 +64,11 @@ class MorphBindingTests(unittest.TestCase):
         with self.assertRaises(MorphBindingError):
             build_morph_target_binding(data, gltf())
 
+    def test_rejects_explicit_index_outside_mesh_target_range(self):
+        result = build_morph_target_binding(manifest(), gltf(), {"mouth_open": 4})
+        self.assertFalse(result["valid"])
+        self.assertTrue(any("outside one or more mesh target ranges" in e for e in result["errors"]))
+
     def test_allows_unresolved_optional_targets_when_not_required(self):
         data = gltf()
         data["meshes"][0]["extras"]["targetNames"] = ["smile", "blink"]
