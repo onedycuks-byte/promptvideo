@@ -10,7 +10,7 @@ class FacialAnimationTests(unittest.TestCase):
         self.assertEqual(first, second)
 
     def test_blink_is_bounded_and_changes_eye_opening(self):
-        values = [build_facial_state("BIMO", t)["eye_open"] for t in (0.0, 0.12, 0.2)]
+        values = [build_facial_state("BIMO", t)["eye_open"] for t in (3.47, 3.55, 3.62)]
         self.assertTrue(all(0.0 <= value <= 1.0 for value in values))
         self.assertLess(min(values), 1.0)
 
