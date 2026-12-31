@@ -17,7 +17,6 @@ try {
   if (Math.abs(x-0.5)>0.0001) throw new Error("Expected animated node x=0.5, got "+x);
   const holdResult = runtime.applyFrame({valid:true,commands:[{animation_index:0,time_seconds:1,weight:1,duration_seconds:1,hold:true}]});
   const heldX = animatedNode.position.x;
-  const heldAction = runtime.mixer.existingAction ? runtime.mixer.existingAction : null;
   if (Math.abs(heldX-1)>0.001) throw new Error("Expected held final pose x≈1, got "+heldX);
   if (holdResult.held_animation_indices[0] !== 0) throw new Error("Expected animation 0 to be held");
   runtime.applyFrame({valid:true,commands:[{animation_index:0,time_seconds:0.25,weight:1,duration_seconds:1}]});
