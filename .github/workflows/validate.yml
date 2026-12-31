@@ -80,5 +80,8 @@ jobs:
       - name: Test Three.js runtime adapter (mocked Three.js API)
         run: node --test tests/js/animation_runtime_adapter.test.js
 
+      - name: Test live skinned rig runtime validator
+        run: node --test tests/js/skinned_rig_runtime.test.js
+
       - name: Test animation planning and SVG frame composition
         run: python -m unittest discover -s tests -v
