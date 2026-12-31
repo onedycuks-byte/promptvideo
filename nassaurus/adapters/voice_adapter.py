@@ -119,6 +119,49 @@ def word_timing_to_viseme_events(
     return sorted(events, key=lambda item: (item["start"], item["end"]))
 
 
+
+def word_timing_to_lipsync_timeline(
+    word_timeline: list[dict[str, Any]],
+    *,
+    known_speakers: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Convert Edge TTS word boundaries into Stage 6S runtime-ready viseme events.
+
+    The returned event shape is directly consumable by
+    createLipSyncRuntime(mesh, {timeline, mapping, speaker}). Viseme identity
+    remains a grapheme-derived estimate; the timing windows are fitted within
+    the measured Edge TTS word boundaries.
+    """
+    if not isinstance(word_timeline, (list, tuple)):
+        raise VoiceAdapterError("word_timeline must be a list or tuple")
+    from phoneme_lipsync import build_viseme_timeline_from_words
+
+    normalized = []
+    for index, word in enumerate(word_timeline, start=1):
+        if not isinstance(word, dict):
+            raise VoiceAdapterError(f"word timing {index} must be an object")
+        speaker = str(word.get("speaker", "")).upper()
+        if known_speakers is not None and speaker not in known_speakers:
+            raise VoiceAdapterError(f"unknown speaker in word timing: {speaker}")
+        normalized.append({**word, "speaker": speaker})
+    try:
+        cues = build_viseme_timeline_from_words(tuple(normalized))
+    except (TypeError, ValueError) as exc:
+        raise VoiceAdapterError(f"cannot build lip-sync timeline: {exc}") from exc
+    return [
+        {
+            "symbol": cue["symbol"],
+            "start": float(cue["start"]),
+            "end": float(cue["end"]),
+            "mouth_open": float(cue["mouth_open"]),
+            "speaker": cue.get("speaker", ""),
+            "word": cue.get("word", ""),
+            "source": "edge_tts_word_boundary+grapheme_estimate",
+        }
+        for cue in cues
+    ]
+
+
 def build_voice_manifest(
     brief: dict[str, Any],
     *,
