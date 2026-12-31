@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 
 from character_assets import asset_manifest
 from character_composer import compose_character
+from character_rig import blink_at
 
 
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -87,6 +88,32 @@ def render_svg(
         if not path.is_file():
             if layer.get("required", True):
                 raise FileNotFoundError(f"required character layer not found: {path}")
+            continue
+
+        if layer["key"] == "eyes":
+            face = composition["face"]
+            default_phase = 0.0 if name == "BIMO" else 1.1
+            openness = float(face.get(
+                "eye_open",
+                blink_at(time_seconds, phase_offset=default_phase),
+            ))
+            openness = max(0.0, min(1.0, openness))
+            source_root = _load_svg_root(str(path.resolve()))
+            if source_root.tag != _tag("svg"):
+                raise ValueError(f"asset is not an SVG document: {path}")
+            part_name = LAYER_PARTS["eyes"]
+            group = ET.SubElement(root, _tag("g"), {
+                "id": "eyes",
+                "data-z-index": str(layer["z_index"]),
+                "data-rig-part": part_name,
+                "data-eye-open": f"{openness:.3f}",
+                "transform": composition["parts"][part_name]["transform"],
+            })
+            eye_group = ET.SubElement(group, _tag("g"), {
+                "transform": f"translate(0 335) scale(1 {openness:.4f}) translate(0 -335)",
+            })
+            for child in list(source_root):
+                eye_group.append(deepcopy(child))
             continue
 
         if layer["key"] == "mouth":
