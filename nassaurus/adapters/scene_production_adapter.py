@@ -117,6 +117,23 @@ def _build_animation_segments(
 
     if hold_duration > 1e-6:
         final_clip = resolved[-1]
+        hold_time = max(0.0, final_clip["clip_duration_seconds"] - min(
+            1e-4, final_clip["clip_duration_seconds"] / 1000.0
+        ))
+        hold_snapshot = {
+            "current_state": final_clip["clip_id"],
+            "layers": [{
+                "clip_id": final_clip["runtime_clip_id"],
+                "state": final_clip["clip_id"],
+                "role": "current",
+                "time_seconds": hold_time,
+                "weight": 1.0,
+            }],
+            "transition_progress": 1.0,
+        }
+        hold_binding = compile_runtime_bindings(compatibility_report, hold_snapshot)
+        for command in hold_binding["commands"]:
+            command["hold"] = True
         segments.append({
             "kind": "hold_last_pose",
             "clip_id": final_clip["clip_id"],
@@ -125,8 +142,9 @@ def _build_animation_segments(
             "start_seconds": round(cursor, 6),
             "end_seconds": round(scene_end, 6),
             "duration_seconds": round(hold_duration, 6),
-            "hold_time_seconds": final_clip["clip_duration_seconds"],
+            "hold_time_seconds": hold_time,
             "requires_renderer_pose_clamp": True,
+            "runtime_binding": hold_binding,
         })
         cursor = scene_end
 
