@@ -12,7 +12,7 @@ const timeline = [
   { symbol: "MBP", start: 0.2, end: 0.4, mouth_open: 0, speaker: "BIMO" },
   { symbol: "O", start: 0.5, end: 0.8, mouth_open: 0.7, speaker: "JAKA" }
 ];
-const mapping = { A: { JawOpen: 1, MouthWide: 0.8 }, MBP: { LipClose: 1 }, O: { JawOpen: 0.7 } };
+const mapping = { A: { JawOpen: 1, MouthWide: 0.8 }, MBP: { LipClose: { mode: "absolute", value: 1 } }, O: { JawOpen: 0.7 } };
 
 test("maps an absolute-time vowel viseme to live morph influences", () => {
   const m = mesh(), runtime = createLipSyncRuntime(m, { timeline, mapping, speaker: "BIMO" });
@@ -24,7 +24,7 @@ test("maps an absolute-time vowel viseme to live morph influences", () => {
 test("applies closed-mouth consonant and clears previous targets", () => {
   const m = mesh(), runtime = createLipSyncRuntime(m, { timeline, mapping, speaker: "BIMO" });
   runtime.applyAt(0.1); runtime.applyAt(0.3);
-  assert.deepEqual(m.morphTargetInfluences, [0, 0, 0]);
+  assert.deepEqual(m.morphTargetInfluences, [0, 0, 1]);
   assert.equal(runtime.applyAt(0.3).symbol, "MBP");
 });
 
