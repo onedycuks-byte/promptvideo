@@ -1,5 +1,5 @@
-name: PromptVideo One-time Preview Render
-# Safe audio-regression preview: dialogue-only MP4, no publishing step.
+name: PromptVideo Educational Reel Render
+# Educational Reel render: original dialogue only, no background music, no publishing step.
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
       - name: Render sample video
         env:
           VIDEO_SLOT: "1"
-          VIDEO_TOPIC_INDEX: "0"
+          VIDEO_TOPIC_INDEX: "12"
           ANIMATION_FPS: "24"
           VIDEO_WIDTH: "1080"
           VIDEO_HEIGHT: "1920"
@@ -47,7 +47,7 @@ jobs:
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: promptvideo-preview-jangan-menunda
+          name: promptvideo-reel-kenapa-langit-biru
           path: output/*.mp4
           if-no-files-found: error
           retention-days: 14
