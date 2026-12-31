@@ -1,12 +1,9 @@
 name: Nassaurus v24 Renderer Preview (Experimental)
+
+# Rendering is intentionally manual while the engine and adapters are still
+# under development. This prevents PR/push updates from generating MP4 files.
 on:
   workflow_dispatch:
-  push:
-    branches: [integration/nassaurus-stage1-foundation]
-    paths: ["nassaurus/renderer/**", ".github/workflows/nassaurus-renderer-preview.yml"]
-  pull_request:
-    branches: [main]
-    paths: ["nassaurus/renderer/**", ".github/workflows/nassaurus-renderer-preview.yml", "tests/test_nassaurus_renderer_preview.py"]
 permissions:
   contents: read
 jobs:
