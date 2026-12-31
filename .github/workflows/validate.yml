@@ -12,6 +12,7 @@ on:
       - "timeline_engine.py"
       - "scene_director.py"
       - "acting_engine.py"
+      - "facial_animation.py"
       - "svg_renderer.py"
       - "build_character_assets.py"
       - "tests/**"
@@ -52,7 +53,7 @@ jobs:
           python-version: "3.11"
 
       - name: Check Python syntax
-        run: python -m py_compile generate.py character_animation.py character_rig.py character_assets.py build_character_assets.py character_composer.py timeline_engine.py scene_director.py acting_engine.py svg_renderer.py upload_youtube.py tests/test_character_animation.py tests/test_character_rig.py tests/test_character_assets.py tests/test_character_asset_builder.py tests/test_character_composer.py tests/test_timeline_engine.py tests/test_scene_director.py tests/test_acting_engine.py tests/test_svg_renderer.py
+        run: python -m py_compile generate.py character_animation.py character_rig.py character_assets.py build_character_assets.py character_composer.py timeline_engine.py scene_director.py acting_engine.py facial_animation.py svg_renderer.py upload_youtube.py tests/test_character_animation.py tests/test_character_rig.py tests/test_character_assets.py tests/test_character_asset_builder.py tests/test_character_composer.py tests/test_timeline_engine.py tests/test_scene_director.py tests/test_acting_engine.py tests/test_facial_animation.py tests/test_svg_renderer.py
 
       - name: Test animation planning without rendering
         run: python -m unittest discover -s tests -v
