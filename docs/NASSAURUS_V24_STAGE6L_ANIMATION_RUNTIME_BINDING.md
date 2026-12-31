@@ -6,7 +6,7 @@
 - Resolves state-layer clip IDs to glTF animation indices and preserves elapsed time, crossfade weight, role, duration, and track metadata.
 - Optionally resolves explicit animation layers and carries bone/morph index maps into the adapter payload.
 - Fails closed for missing clips, invalid state layers, duplicate compatible clip IDs, and malformed mapping values.
-- Includes 9 unit tests and is added to the integration validation workflow.
+- Includes 10 unit tests and is added to the integration validation workflow.
 
 ## Runtime boundary
 
