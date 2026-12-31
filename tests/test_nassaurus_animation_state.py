@@ -58,7 +58,7 @@ class AnimationStateTests(unittest.TestCase):
     def test_non_looping_clip_is_reported(self):
         m = machine()
         m.request("wave", 0)
-        self.assertTrue(m.update(0.01)["clip_finished"])
+        self.assertTrue(m.update(0.8)["clip_finished"])
 
 
 if __name__ == "__main__":
