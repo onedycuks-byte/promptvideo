@@ -11,8 +11,8 @@ def make_glb(document, payload=None):
     encoded += b" " * ((-len(encoded)) % 4)
     chunks = struct.pack("<I4s", len(encoded), b"JSON") + encoded
     if payload is not None:
-        payload += b"\\x00" * ((-len(payload)) % 4)
-        chunks += struct.pack("<I4s", len(payload), b"BIN\\x00") + payload
+        payload += b"\x00" * ((-len(payload)) % 4)
+        chunks += struct.pack("<I4s", len(payload), b"BIN\x00") + payload
     total = 12 + len(chunks)
     return struct.pack("<4sII", b"glTF", 2, total) + chunks
 
