@@ -6,6 +6,7 @@ on:
     paths:
       - "generate.py"
       - "character_animation.py"
+      - "character_rig.py"
       - "tests/**"
       - "requirements.txt"
       - ".github/workflows/**"
@@ -36,7 +37,7 @@ jobs:
           python-version: "3.11"
 
       - name: Check Python syntax
-        run: python -m py_compile generate.py character_animation.py upload_youtube.py tests/test_character_animation.py
+        run: python -m py_compile generate.py character_animation.py character_rig.py upload_youtube.py tests/test_character_animation.py tests/test_character_rig.py
 
       - name: Test animation planning without rendering
         run: python -m unittest discover -s tests -v
