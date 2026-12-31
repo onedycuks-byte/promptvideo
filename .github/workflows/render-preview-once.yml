@@ -1,0 +1,49 @@
+name: PromptVideo One-time Preview Render
+
+on:
+  push:
+    branches:
+      - develop/phase-1-video-engine
+    paths:
+      - ".github/workflows/render-preview-once.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Render sample video
+        env:
+          VIDEO_SLOT: "1"
+          VIDEO_WIDTH: "1080"
+          VIDEO_HEIGHT: "1920"
+          VIDEO_FPS: "24"
+          VIDEO_DURATION: "30"
+          TTS_VOICE_BIMO: id-ID-ArdiNeural
+          TTS_VOICE_JAKA: id-ID-GadisNeural
+        run: python generate.py
+      - name: Validate MP4 output
+        run: python mp4_validation.py output/*.mp4 --width 1080 --height 1920 --min-duration 20
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptvideo-preview-jangan-menunda
+          path: output/*.mp4
+          if-no-files-found: error
+          retention-days: 14
