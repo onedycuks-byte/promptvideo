@@ -1,0 +1,2887 @@
+{
+  "version": 1,
+  "language": "id-ID",
+  "description": "240 naskah pengetahuan unik untuk 60 hari, empat video per hari.",
+  "scripts": [
+    {
+      "id": "KN-001",
+      "category": "Astronomi",
+      "title": "Bulan memantulkan cahaya",
+      "narration": "Bulan tidak menghasilkan cahaya sendiri, melainkan memantulkan cahaya Matahari.",
+      "captions": [
+        "Tahukah kamu? Bulan memantulkan cahaya",
+        "Bulan tidak menghasilkan cahaya sendiri, melainkan memantulkan cahaya Mat...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-002",
+      "category": "Astronomi",
+      "title": "Fase Bulan",
+      "narration": "Fase Bulan berubah karena posisi relatif Bumi, Bulan, dan Matahari.",
+      "captions": [
+        "Tahukah kamu? Fase Bulan",
+        "Fase Bulan berubah karena posisi relatif Bumi, Bulan, dan Matahari.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-003",
+      "category": "Astronomi",
+      "title": "Gerhana Matahari",
+      "narration": "Gerhana Matahari terjadi ketika Bulan berada di antara Bumi dan Matahari.",
+      "captions": [
+        "Tahukah kamu? Gerhana Matahari",
+        "Gerhana Matahari terjadi ketika Bulan berada di antara Bumi dan Matahari.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-004",
+      "category": "Astronomi",
+      "title": "Gerhana Bulan",
+      "narration": "Gerhana Bulan terjadi ketika bayangan Bumi jatuh ke permukaan Bulan.",
+      "captions": [
+        "Tahukah kamu? Gerhana Bulan",
+        "Gerhana Bulan terjadi ketika bayangan Bumi jatuh ke permukaan Bulan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-005",
+      "category": "Astronomi",
+      "title": "Rotasi Bumi",
+      "narration": "Rotasi Bumi pada porosnya menyebabkan pergantian siang dan malam.",
+      "captions": [
+        "Tahukah kamu? Rotasi Bumi",
+        "Rotasi Bumi pada porosnya menyebabkan pergantian siang dan malam.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-006",
+      "category": "Astronomi",
+      "title": "Revolusi Bumi",
+      "narration": "Bumi mengelilingi Matahari sekitar 365,24 hari dalam satu kali revolusi.",
+      "captions": [
+        "Tahukah kamu? Revolusi Bumi",
+        "Bumi mengelilingi Matahari sekitar 365,24 hari dalam satu kali revolusi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-007",
+      "category": "Astronomi",
+      "title": "Langit biru",
+      "narration": "Molekul udara lebih kuat menghamburkan cahaya biru daripada cahaya merah.",
+      "captions": [
+        "Tahukah kamu? Langit biru",
+        "Molekul udara lebih kuat menghamburkan cahaya biru daripada cahaya merah.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-008",
+      "category": "Astronomi",
+      "title": "Cahaya bintang",
+      "narration": "Cahaya bintang memerlukan waktu untuk mencapai Bumi sehingga kita melihat masa lalunya.",
+      "captions": [
+        "Tahukah kamu? Cahaya bintang",
+        "Cahaya bintang memerlukan waktu untuk mencapai Bumi sehingga kita melihat...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-009",
+      "category": "Astronomi",
+      "title": "Matahari adalah bintang",
+      "narration": "Matahari merupakan bintang terdekat dari Bumi dan sumber energi utama kehidupan.",
+      "captions": [
+        "Tahukah kamu? Matahari adalah bintang",
+        "Matahari merupakan bintang terdekat dari Bumi dan sumber energi utama keh...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-010",
+      "category": "Astronomi",
+      "title": "Jupiter terbesar",
+      "narration": "Jupiter merupakan planet terbesar di Tata Surya.",
+      "captions": [
+        "Tahukah kamu? Jupiter terbesar",
+        "Jupiter merupakan planet terbesar di Tata Surya.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-011",
+      "category": "Astronomi",
+      "title": "Venus terpanas",
+      "narration": "Venus adalah planet terpanas karena atmosfernya menahan panas melalui efek rumah kaca.",
+      "captions": [
+        "Tahukah kamu? Venus terpanas",
+        "Venus adalah planet terpanas karena atmosfernya menahan panas melalui efe...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-012",
+      "category": "Astronomi",
+      "title": "Cincin Saturnus",
+      "narration": "Cincin Saturnus tersusun terutama dari partikel es, debu, dan batuan.",
+      "captions": [
+        "Tahukah kamu? Cincin Saturnus",
+        "Cincin Saturnus tersusun terutama dari partikel es, debu, dan batuan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-013",
+      "category": "Astronomi",
+      "title": "Jejak di Bulan",
+      "narration": "Jejak di Bulan dapat bertahan lama karena hampir tidak ada angin dan hujan.",
+      "captions": [
+        "Tahukah kamu? Jejak di Bulan",
+        "Jejak di Bulan dapat bertahan lama karena hampir tidak ada angin dan hujan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-014",
+      "category": "Astronomi",
+      "title": "Gravitasi Bulan",
+      "narration": "Gravitasi permukaan Bulan sekitar seperenam gravitasi permukaan Bumi.",
+      "captions": [
+        "Tahukah kamu? Gravitasi Bulan",
+        "Gravitasi permukaan Bulan sekitar seperenam gravitasi permukaan Bumi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-015",
+      "category": "Astronomi",
+      "title": "Merkurius",
+      "narration": "Merkurius menyelesaikan orbit Matahari dalam sekitar 88 hari Bumi.",
+      "captions": [
+        "Tahukah kamu? Merkurius",
+        "Merkurius menyelesaikan orbit Matahari dalam sekitar 88 hari Bumi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-016",
+      "category": "Astronomi",
+      "title": "Bintang jatuh",
+      "narration": "Bintang jatuh sebenarnya meteor yang berpijar ketika memasuki atmosfer.",
+      "captions": [
+        "Tahukah kamu? Bintang jatuh",
+        "Bintang jatuh sebenarnya meteor yang berpijar ketika memasuki atmosfer.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-017",
+      "category": "Astronomi",
+      "title": "Bima Sakti",
+      "narration": "Tata Surya berada di Galaksi Bima Sakti yang berisi sangat banyak bintang.",
+      "captions": [
+        "Tahukah kamu? Bima Sakti",
+        "Tata Surya berada di Galaksi Bima Sakti yang berisi sangat banyak bintang.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-018",
+      "category": "Astronomi",
+      "title": "Cahaya Matahari",
+      "narration": "Cahaya Matahari memerlukan sekitar delapan menit dua puluh detik untuk mencapai Bumi.",
+      "captions": [
+        "Tahukah kamu? Cahaya Matahari",
+        "Cahaya Matahari memerlukan sekitar delapan menit dua puluh detik untuk me...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-019",
+      "category": "Astronomi",
+      "title": "Pluto",
+      "narration": "Pluto diklasifikasikan sebagai planet kerdil karena belum membersihkan lingkungan orbitnya.",
+      "captions": [
+        "Tahukah kamu? Pluto",
+        "Pluto diklasifikasikan sebagai planet kerdil karena belum membersihkan li...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-020",
+      "category": "Astronomi",
+      "title": "Pasang surut",
+      "narration": "Gravitasi Bulan menjadi pengaruh utama pasang surut laut, sementara Matahari juga berperan.",
+      "captions": [
+        "Tahukah kamu? Pasang surut",
+        "Gravitasi Bulan menjadi pengaruh utama pasang surut laut, sementara Matah...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-021",
+      "category": "Bumi dan Cuaca",
+      "title": "Troposfer",
+      "narration": "Sebagian besar fenomena cuaca berlangsung di lapisan atmosfer bernama troposfer.",
+      "captions": [
+        "Tahukah kamu? Troposfer",
+        "Sebagian besar fenomena cuaca berlangsung di lapisan atmosfer bernama tro...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-022",
+      "category": "Bumi dan Cuaca",
+      "title": "Lapisan ozon",
+      "narration": "Lapisan ozon di stratosfer menyerap sebagian besar radiasi ultraviolet berbahaya.",
+      "captions": [
+        "Tahukah kamu? Lapisan ozon",
+        "Lapisan ozon di stratosfer menyerap sebagian besar radiasi ultraviolet be...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-023",
+      "category": "Bumi dan Cuaca",
+      "title": "Petir dan guntur",
+      "narration": "Petir memanaskan udara dengan cepat dan pemuaian mendadak menghasilkan suara guntur.",
+      "captions": [
+        "Tahukah kamu? Petir dan guntur",
+        "Petir memanaskan udara dengan cepat dan pemuaian mendadak menghasilkan su...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-024",
+      "category": "Bumi dan Cuaca",
+      "title": "Pembentukan awan",
+      "narration": "Awan terbentuk ketika uap air mendingin lalu mengembun menjadi tetesan kecil atau kristal es.",
+      "captions": [
+        "Tahukah kamu? Pembentukan awan",
+        "Awan terbentuk ketika uap air mendingin lalu mengembun menjadi tetesan ke...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-025",
+      "category": "Bumi dan Cuaca",
+      "title": "Hujan es",
+      "narration": "Hujan es tumbuh berlapis-lapis di dalam awan badai sebelum jatuh ke permukaan.",
+      "captions": [
+        "Tahukah kamu? Hujan es",
+        "Hujan es tumbuh berlapis-lapis di dalam awan badai sebelum jatuh ke permu...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-026",
+      "category": "Bumi dan Cuaca",
+      "title": "Angin",
+      "narration": "Angin adalah gerakan udara yang terutama dipicu oleh perbedaan tekanan.",
+      "captions": [
+        "Tahukah kamu? Angin",
+        "Angin adalah gerakan udara yang terutama dipicu oleh perbedaan tekanan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-027",
+      "category": "Bumi dan Cuaca",
+      "title": "Tekanan udara",
+      "narration": "Tekanan udara umumnya menurun saat ketinggian bertambah.",
+      "captions": [
+        "Tahukah kamu? Tekanan udara",
+        "Tekanan udara umumnya menurun saat ketinggian bertambah.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-028",
+      "category": "Bumi dan Cuaca",
+      "title": "Laut asin",
+      "narration": "Garam terlarut di laut berasal antara lain dari pelapukan batuan selama waktu geologis.",
+      "captions": [
+        "Tahukah kamu? Laut asin",
+        "Garam terlarut di laut berasal antara lain dari pelapukan batuan selama w...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-029",
+      "category": "Bumi dan Cuaca",
+      "title": "Air tawar",
+      "narration": "Sebagian besar air tawar Bumi tersimpan sebagai es dan air tanah.",
+      "captions": [
+        "Tahukah kamu? Air tawar",
+        "Sebagian besar air tawar Bumi tersimpan sebagai es dan air tanah.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-030",
+      "category": "Bumi dan Cuaca",
+      "title": "Siklus air",
+      "narration": "Air berpindah melalui penguapan, kondensasi, hujan, dan aliran kembali.",
+      "captions": [
+        "Tahukah kamu? Siklus air",
+        "Air berpindah melalui penguapan, kondensasi, hujan, dan aliran kembali.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-031",
+      "category": "Bumi dan Cuaca",
+      "title": "Gempa tektonik",
+      "narration": "Gempa tektonik terjadi ketika energi dilepaskan akibat pergeseran batuan pada patahan.",
+      "captions": [
+        "Tahukah kamu? Gempa tektonik",
+        "Gempa tektonik terjadi ketika energi dilepaskan akibat pergeseran batuan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-032",
+      "category": "Bumi dan Cuaca",
+      "title": "Gunung berapi",
+      "narration": "Gunung berapi terbentuk ketika magma mencapai permukaan sebagai lava, abu, atau gas.",
+      "captions": [
+        "Tahukah kamu? Gunung berapi",
+        "Gunung berapi terbentuk ketika magma mencapai permukaan sebagai lava, abu...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-033",
+      "category": "Bumi dan Cuaca",
+      "title": "Lempeng tektonik",
+      "narration": "Permukaan luar Bumi terbagi menjadi lempeng yang bergerak perlahan.",
+      "captions": [
+        "Tahukah kamu? Lempeng tektonik",
+        "Permukaan luar Bumi terbagi menjadi lempeng yang bergerak perlahan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-034",
+      "category": "Bumi dan Cuaca",
+      "title": "Gurun dingin",
+      "narration": "Gurun ditentukan oleh curah hujan rendah, bukan suhu; Antarktika juga merupakan gurun.",
+      "captions": [
+        "Tahukah kamu? Gurun dingin",
+        "Gurun ditentukan oleh curah hujan rendah, bukan suhu; Antarktika juga mer...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-035",
+      "category": "Bumi dan Cuaca",
+      "title": "Kutub dingin",
+      "narration": "Wilayah kutub menerima sinar Matahari lebih miring sehingga energi tersebar lebih luas.",
+      "captions": [
+        "Tahukah kamu? Kutub dingin",
+        "Wilayah kutub menerima sinar Matahari lebih miring sehingga energi terseb...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-036",
+      "category": "Bumi dan Cuaca",
+      "title": "Pelangi",
+      "narration": "Pelangi terbentuk melalui pembiasan, pemantulan, dan penguraian cahaya dalam tetesan air.",
+      "captions": [
+        "Tahukah kamu? Pelangi",
+        "Pelangi terbentuk melalui pembiasan, pemantulan, dan penguraian cahaya da...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-037",
+      "category": "Bumi dan Cuaca",
+      "title": "Warna Matahari",
+      "narration": "Matahari tampak putih dari luar angkasa; atmosfer membuat tampilannya berbeda dari permukaan Bumi.",
+      "captions": [
+        "Tahukah kamu? Warna Matahari",
+        "Matahari tampak putih dari luar angkasa; atmosfer membuat tampilannya ber...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-038",
+      "category": "Bumi dan Cuaca",
+      "title": "Batuan sedimen",
+      "narration": "Batuan sedimen terbentuk dari endapan material yang memadat atau mengendap secara kimia.",
+      "captions": [
+        "Tahukah kamu? Batuan sedimen",
+        "Batuan sedimen terbentuk dari endapan material yang memadat atau mengenda...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-039",
+      "category": "Bumi dan Cuaca",
+      "title": "Tanah subur",
+      "narration": "Tanah subur memiliki mineral, bahan organik, air, udara, dan organisme tanah.",
+      "captions": [
+        "Tahukah kamu? Tanah subur",
+        "Tanah subur memiliki mineral, bahan organik, air, udara, dan organisme ta...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-040",
+      "category": "Bumi dan Cuaca",
+      "title": "Benua bergerak",
+      "narration": "Benua bergerak bersama lempeng tektonik dengan laju umumnya beberapa sentimeter per tahun.",
+      "captions": [
+        "Tahukah kamu? Benua bergerak",
+        "Benua bergerak bersama lempeng tektonik dengan laju umumnya beberapa sent...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-041",
+      "category": "Hewan",
+      "title": "Lebah",
+      "narration": "Lebah membantu penyerbukan dengan memindahkan serbuk sari dari satu bunga ke bunga lain.",
+      "captions": [
+        "Tahukah kamu? Lebah",
+        "Lebah membantu penyerbukan dengan memindahkan serbuk sari dari satu bunga...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-042",
+      "category": "Hewan",
+      "title": "Gurita cerdas",
+      "narration": "Banyak neuron gurita berada di lengannya sehingga lengan dapat melakukan gerakan kompleks.",
+      "captions": [
+        "Tahukah kamu? Gurita cerdas",
+        "Banyak neuron gurita berada di lengannya sehingga lengan dapat melakukan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-043",
+      "category": "Hewan",
+      "title": "Tiga jantung gurita",
+      "narration": "Gurita memiliki tiga jantung: dua memompa darah ke insang dan satu ke seluruh tubuh.",
+      "captions": [
+        "Tahukah kamu? Tiga jantung gurita",
+        "Gurita memiliki tiga jantung: dua memompa darah ke insang dan satu ke sel...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-044",
+      "category": "Hewan",
+      "title": "Ekolokasi kelelawar",
+      "narration": "Banyak kelelawar memancarkan suara lalu membaca pantulannya untuk menemukan objek.",
+      "captions": [
+        "Tahukah kamu? Ekolokasi kelelawar",
+        "Banyak kelelawar memancarkan suara lalu membaca pantulannya untuk menemuk...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-045",
+      "category": "Hewan",
+      "title": "Migrasi burung",
+      "narration": "Burung bermigrasi untuk mencari makanan, tempat berkembang biak, atau iklim yang sesuai.",
+      "captions": [
+        "Tahukah kamu? Migrasi burung",
+        "Burung bermigrasi untuk mencari makanan, tempat berkembang biak, atau ikl...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-046",
+      "category": "Hewan",
+      "title": "Paus bernapas",
+      "narration": "Paus adalah mamalia berparu-paru dan harus naik ke permukaan untuk bernapas.",
+      "captions": [
+        "Tahukah kamu? Paus bernapas",
+        "Paus adalah mamalia berparu-paru dan harus naik ke permukaan untuk bernapas.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-047",
+      "category": "Hewan",
+      "title": "Sayap penguin",
+      "narration": "Sayap penguin beradaptasi menjadi sirip untuk berenang, bukan untuk terbang.",
+      "captions": [
+        "Tahukah kamu? Sayap penguin",
+        "Sayap penguin beradaptasi menjadi sirip untuk berenang, bukan untuk terbang.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-048",
+      "category": "Hewan",
+      "title": "Warna bunglon",
+      "narration": "Bunglon mengubah warna melalui sel khusus kulit untuk komunikasi dan pengaturan suhu.",
+      "captions": [
+        "Tahukah kamu? Warna bunglon",
+        "Bunglon mengubah warna melalui sel khusus kulit untuk komunikasi dan peng...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-049",
+      "category": "Hewan",
+      "title": "Semut dan feromon",
+      "narration": "Semut memakai feromon, zat kimia, untuk meninggalkan jejak dan menyampaikan informasi.",
+      "captions": [
+        "Tahukah kamu? Semut dan feromon",
+        "Semut memakai feromon, zat kimia, untuk meninggalkan jejak dan menyampaik...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-050",
+      "category": "Hewan",
+      "title": "Sutra laba-laba",
+      "narration": "Sutra laba-laba memadukan kekuatan dan kelenturan untuk membantu menangkap mangsa.",
+      "captions": [
+        "Tahukah kamu? Sutra laba-laba",
+        "Sutra laba-laba memadukan kekuatan dan kelenturan untuk membantu menangka...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-051",
+      "category": "Hewan",
+      "title": "Belalai gajah",
+      "narration": "Belalai gajah merupakan gabungan hidung dan bibir atas untuk mencium dan mengambil benda.",
+      "captions": [
+        "Tahukah kamu? Belalai gajah",
+        "Belalai gajah merupakan gabungan hidung dan bibir atas untuk mencium dan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-052",
+      "category": "Hewan",
+      "title": "Sidik jari koala",
+      "narration": "Pola sidik jari koala sangat mirip dengan manusia.",
+      "captions": [
+        "Tahukah kamu? Sidik jari koala",
+        "Pola sidik jari koala sangat mirip dengan manusia.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-053",
+      "category": "Hewan",
+      "title": "Warna flamingo",
+      "narration": "Warna merah muda flamingo berasal dari pigmen karotenoid dalam makanannya.",
+      "captions": [
+        "Tahukah kamu? Warna flamingo",
+        "Warna merah muda flamingo berasal dari pigmen karotenoid dalam makanannya.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-054",
+      "category": "Hewan",
+      "title": "Punuk unta",
+      "narration": "Punuk unta menyimpan lemak sebagai cadangan energi, bukan menyimpan air.",
+      "captions": [
+        "Tahukah kamu? Punuk unta",
+        "Punuk unta menyimpan lemak sebagai cadangan energi, bukan menyimpan air.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-055",
+      "category": "Hewan",
+      "title": "Kerangka hiu",
+      "narration": "Kerangka hiu terutama tersusun dari tulang rawan, bukan tulang keras.",
+      "captions": [
+        "Tahukah kamu? Kerangka hiu",
+        "Kerangka hiu terutama tersusun dari tulang rawan, bukan tulang keras.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-056",
+      "category": "Hewan",
+      "title": "Kaki kupu-kupu",
+      "narration": "Kupu-kupu memiliki reseptor rasa pada kaki untuk mengenali tanaman.",
+      "captions": [
+        "Tahukah kamu? Kaki kupu-kupu",
+        "Kupu-kupu memiliki reseptor rasa pada kaki untuk mengenali tanaman.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-057",
+      "category": "Hewan",
+      "title": "Berang-berang",
+      "narration": "Berang-berang laut dapat menggunakan batu sebagai alat untuk membuka cangkang.",
+      "captions": [
+        "Tahukah kamu? Berang-berang",
+        "Berang-berang laut dapat menggunakan batu sebagai alat untuk membuka cang...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-058",
+      "category": "Hewan",
+      "title": "Kulit katak",
+      "narration": "Banyak katak menyerap air melalui kulit, terutama bagian bawah tubuh.",
+      "captions": [
+        "Tahukah kamu? Kulit katak",
+        "Banyak katak menyerap air melalui kulit, terutama bagian bawah tubuh.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-059",
+      "category": "Hewan",
+      "title": "Tidur lumba-lumba",
+      "narration": "Lumba-lumba dapat mengistirahatkan satu belahan otak pada satu waktu.",
+      "captions": [
+        "Tahukah kamu? Tidur lumba-lumba",
+        "Lumba-lumba dapat mengistirahatkan satu belahan otak pada satu waktu.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-060",
+      "category": "Hewan",
+      "title": "Ekor cicak",
+      "narration": "Beberapa cicak melepaskan ekor untuk menghindari predator dan dapat menumbuhkannya kembali.",
+      "captions": [
+        "Tahukah kamu? Ekor cicak",
+        "Beberapa cicak melepaskan ekor untuk menghindari predator dan dapat menum...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-061",
+      "category": "Tumbuhan",
+      "title": "Fotosintesis",
+      "narration": "Tumbuhan menggunakan cahaya untuk mengubah air dan karbon dioksida menjadi gula dan oksigen.",
+      "captions": [
+        "Tahukah kamu? Fotosintesis",
+        "Tumbuhan menggunakan cahaya untuk mengubah air dan karbon dioksida menjad...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-062",
+      "category": "Tumbuhan",
+      "title": "Klorofil",
+      "narration": "Klorofil adalah pigmen hijau yang menyerap energi cahaya untuk fotosintesis.",
+      "captions": [
+        "Tahukah kamu? Klorofil",
+        "Klorofil adalah pigmen hijau yang menyerap energi cahaya untuk fotosintesis.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-063",
+      "category": "Tumbuhan",
+      "title": "Rambut akar",
+      "narration": "Rambut akar memperluas permukaan penyerapan air dan mineral dari tanah.",
+      "captions": [
+        "Tahukah kamu? Rambut akar",
+        "Rambut akar memperluas permukaan penyerapan air dan mineral dari tanah.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-064",
+      "category": "Tumbuhan",
+      "title": "Xilem",
+      "narration": "Xilem mengangkut air dan mineral dari akar menuju bagian tumbuhan lainnya.",
+      "captions": [
+        "Tahukah kamu? Xilem",
+        "Xilem mengangkut air dan mineral dari akar menuju bagian tumbuhan lainnya.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-065",
+      "category": "Tumbuhan",
+      "title": "Floem",
+      "narration": "Floem menyalurkan hasil fotosintesis ke bagian tumbuhan yang membutuhkan atau menyimpannya.",
+      "captions": [
+        "Tahukah kamu? Floem",
+        "Floem menyalurkan hasil fotosintesis ke bagian tumbuhan yang membutuhkan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-066",
+      "category": "Tumbuhan",
+      "title": "Stomata",
+      "narration": "Stomata adalah pori kecil daun yang mengatur pertukaran gas dan uap air.",
+      "captions": [
+        "Tahukah kamu? Stomata",
+        "Stomata adalah pori kecil daun yang mengatur pertukaran gas dan uap air.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-067",
+      "category": "Tumbuhan",
+      "title": "Lingkaran pohon",
+      "narration": "Lingkaran pertumbuhan pada banyak pohon dapat membantu memperkirakan umurnya.",
+      "captions": [
+        "Tahukah kamu? Lingkaran pohon",
+        "Lingkaran pertumbuhan pada banyak pohon dapat membantu memperkirakan umur...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-068",
+      "category": "Tumbuhan",
+      "title": "Perkecambahan",
+      "narration": "Biji umumnya memerlukan air, oksigen, dan suhu sesuai untuk berkecambah.",
+      "captions": [
+        "Tahukah kamu? Perkecambahan",
+        "Biji umumnya memerlukan air, oksigen, dan suhu sesuai untuk berkecambah.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-069",
+      "category": "Tumbuhan",
+      "title": "Penyerbukan",
+      "narration": "Penyerbukan adalah perpindahan serbuk sari ke bagian penerima pada bunga.",
+      "captions": [
+        "Tahukah kamu? Penyerbukan",
+        "Penyerbukan adalah perpindahan serbuk sari ke bagian penerima pada bunga.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-070",
+      "category": "Tumbuhan",
+      "title": "Buah",
+      "narration": "Pada tumbuhan berbunga, buah berkembang dari ovarium dan membantu melindungi biji.",
+      "captions": [
+        "Tahukah kamu? Buah",
+        "Pada tumbuhan berbunga, buah berkembang dari ovarium dan membantu melindu...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-071",
+      "category": "Tumbuhan",
+      "title": "Kaktus",
+      "narration": "Banyak kaktus menyimpan air di batang tebal dan memiliki duri untuk mengurangi kehilangan air.",
+      "captions": [
+        "Tahukah kamu? Kaktus",
+        "Banyak kaktus menyimpan air di batang tebal dan memiliki duri untuk mengu...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-072",
+      "category": "Tumbuhan",
+      "title": "Daun gugur",
+      "narration": "Sebagian pohon menggugurkan daun untuk mengurangi kehilangan air atau menghadapi musim dingin.",
+      "captions": [
+        "Tahukah kamu? Daun gugur",
+        "Sebagian pohon menggugurkan daun untuk mengurangi kehilangan air atau men...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-073",
+      "category": "Tumbuhan",
+      "title": "Bunga matahari",
+      "narration": "Bunga matahari muda dapat mengikuti arah Matahari; bunga dewasa biasanya menghadap timur.",
+      "captions": [
+        "Tahukah kamu? Bunga matahari",
+        "Bunga matahari muda dapat mengikuti arah Matahari; bunga dewasa biasanya...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-074",
+      "category": "Tumbuhan",
+      "title": "Putri malu",
+      "narration": "Daun putri malu menutup akibat perubahan tekanan air di sel khusus.",
+      "captions": [
+        "Tahukah kamu? Putri malu",
+        "Daun putri malu menutup akibat perubahan tekanan air di sel khusus.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-075",
+      "category": "Tumbuhan",
+      "title": "Bambu",
+      "narration": "Beberapa jenis bambu termasuk tumbuhan dengan pertumbuhan batang tercepat.",
+      "captions": [
+        "Tahukah kamu? Bambu",
+        "Beberapa jenis bambu termasuk tumbuhan dengan pertumbuhan batang tercepat.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-076",
+      "category": "Tumbuhan",
+      "title": "Jamur",
+      "narration": "Jamur bukan tumbuhan; jamur memperoleh nutrisi dengan menyerap bahan organik.",
+      "captions": [
+        "Tahukah kamu? Jamur",
+        "Jamur bukan tumbuhan; jamur memperoleh nutrisi dengan menyerap bahan orga...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-077",
+      "category": "Tumbuhan",
+      "title": "Lumut",
+      "narration": "Lumut tidak memiliki akar sejati dan sering tumbuh di tempat lembap.",
+      "captions": [
+        "Tahukah kamu? Lumut",
+        "Lumut tidak memiliki akar sejati dan sering tumbuh di tempat lembap.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-078",
+      "category": "Tumbuhan",
+      "title": "Mangrove",
+      "narration": "Akar mangrove membantu meredam gelombang dan menangkap sedimen pesisir.",
+      "captions": [
+        "Tahukah kamu? Mangrove",
+        "Akar mangrove membantu meredam gelombang dan menangkap sedimen pesisir.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-079",
+      "category": "Tumbuhan",
+      "title": "Tanaman karnivora",
+      "narration": "Tanaman karnivora menangkap hewan kecil untuk memperoleh unsur hara.",
+      "captions": [
+        "Tahukah kamu? Tanaman karnivora",
+        "Tanaman karnivora menangkap hewan kecil untuk memperoleh unsur hara.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-080",
+      "category": "Tumbuhan",
+      "title": "Umbi kentang",
+      "narration": "Umbi kentang merupakan organ penyimpanan cadangan energi bagi tumbuhan.",
+      "captions": [
+        "Tahukah kamu? Umbi kentang",
+        "Umbi kentang merupakan organ penyimpanan cadangan energi bagi tumbuhan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-081",
+      "category": "Tubuh Manusia",
+      "title": "Tulang",
+      "narration": "Jaringan tulang terus mengalami pembongkaran dan pembentukan kembali.",
+      "captions": [
+        "Tahukah kamu? Tulang",
+        "Jaringan tulang terus mengalami pembongkaran dan pembentukan kembali.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-082",
+      "category": "Tubuh Manusia",
+      "title": "Otak",
+      "narration": "Otak menggunakan bagian besar energi tubuh meskipun massanya relatif kecil.",
+      "captions": [
+        "Tahukah kamu? Otak",
+        "Otak menggunakan bagian besar energi tubuh meskipun massanya relatif kecil.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-083",
+      "category": "Tubuh Manusia",
+      "title": "Alveolus",
+      "narration": "Pertukaran oksigen dan karbon dioksida berlangsung terutama di alveolus paru-paru.",
+      "captions": [
+        "Tahukah kamu? Alveolus",
+        "Pertukaran oksigen dan karbon dioksida berlangsung terutama di alveolus p...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-084",
+      "category": "Tubuh Manusia",
+      "title": "Hemoglobin",
+      "narration": "Hemoglobin dalam sel darah merah mengikat dan mengangkut oksigen.",
+      "captions": [
+        "Tahukah kamu? Hemoglobin",
+        "Hemoglobin dalam sel darah merah mengikat dan mengangkut oksigen.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-085",
+      "category": "Tubuh Manusia",
+      "title": "Jantung",
+      "narration": "Jantung manusia memiliki empat ruang yang membantu mengalirkan darah.",
+      "captions": [
+        "Tahukah kamu? Jantung",
+        "Jantung manusia memiliki empat ruang yang membantu mengalirkan darah.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-086",
+      "category": "Tubuh Manusia",
+      "title": "Kulit",
+      "narration": "Kulit merupakan organ terbesar dan berfungsi sebagai pelindung serta pengatur suhu.",
+      "captions": [
+        "Tahukah kamu? Kulit",
+        "Kulit merupakan organ terbesar dan berfungsi sebagai pelindung serta peng...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-087",
+      "category": "Tubuh Manusia",
+      "title": "Air tubuh",
+      "narration": "Air membantu mengatur suhu, mengangkut zat, dan menjalankan reaksi kimia tubuh.",
+      "captions": [
+        "Tahukah kamu? Air tubuh",
+        "Air membantu mengatur suhu, mengangkut zat, dan menjalankan reaksi kimia...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-088",
+      "category": "Tubuh Manusia",
+      "title": "Air liur",
+      "narration": "Air liur melembapkan makanan dan enzim amilase mulai memecah pati.",
+      "captions": [
+        "Tahukah kamu? Air liur",
+        "Air liur melembapkan makanan dan enzim amilase mulai memecah pati.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-089",
+      "category": "Tubuh Manusia",
+      "title": "Asam lambung",
+      "narration": "Asam lambung membantu pencernaan dan mengaktifkan enzim pemecah protein.",
+      "captions": [
+        "Tahukah kamu? Asam lambung",
+        "Asam lambung membantu pencernaan dan mengaktifkan enzim pemecah protein.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-090",
+      "category": "Tubuh Manusia",
+      "title": "Usus halus",
+      "narration": "Sebagian besar penyerapan zat gizi berlangsung di usus halus.",
+      "captions": [
+        "Tahukah kamu? Usus halus",
+        "Sebagian besar penyerapan zat gizi berlangsung di usus halus.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-091",
+      "category": "Tubuh Manusia",
+      "title": "Hati",
+      "narration": "Hati mengolah nutrisi, menghasilkan empedu, dan memproses berbagai zat dalam darah.",
+      "captions": [
+        "Tahukah kamu? Hati",
+        "Hati mengolah nutrisi, menghasilkan empedu, dan memproses berbagai zat da...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-092",
+      "category": "Tubuh Manusia",
+      "title": "Ginjal",
+      "narration": "Ginjal menyaring darah dan mengatur keseimbangan cairan serta elektrolit.",
+      "captions": [
+        "Tahukah kamu? Ginjal",
+        "Ginjal menyaring darah dan mengatur keseimbangan cairan serta elektrolit.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-093",
+      "category": "Tubuh Manusia",
+      "title": "Otot berpasangan",
+      "narration": "Banyak gerakan melibatkan otot yang bekerja berlawanan.",
+      "captions": [
+        "Tahukah kamu? Otot berpasangan",
+        "Banyak gerakan melibatkan otot yang bekerja berlawanan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-094",
+      "category": "Tubuh Manusia",
+      "title": "Telinga dalam",
+      "narration": "Struktur telinga bagian dalam membantu mendeteksi gerakan kepala dan menjaga keseimbangan.",
+      "captions": [
+        "Tahukah kamu? Telinga dalam",
+        "Struktur telinga bagian dalam membantu mendeteksi gerakan kepala dan menj...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-095",
+      "category": "Tubuh Manusia",
+      "title": "Pupil",
+      "narration": "Pupil adalah lubang di tengah iris yang mengatur jumlah cahaya masuk.",
+      "captions": [
+        "Tahukah kamu? Pupil",
+        "Pupil adalah lubang di tengah iris yang mengatur jumlah cahaya masuk.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-096",
+      "category": "Tubuh Manusia",
+      "title": "Menguap",
+      "narration": "Menguap adalah refleks kompleks dan penyebab pastinya belum sepenuhnya dipahami.",
+      "captions": [
+        "Tahukah kamu? Menguap",
+        "Menguap adalah refleks kompleks dan penyebab pastinya belum sepenuhnya di...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-097",
+      "category": "Tubuh Manusia",
+      "title": "Keratin",
+      "narration": "Rambut dan kuku terutama tersusun dari protein keras bernama keratin.",
+      "captions": [
+        "Tahukah kamu? Keratin",
+        "Rambut dan kuku terutama tersusun dari protein keras bernama keratin.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-098",
+      "category": "Tubuh Manusia",
+      "title": "DNA",
+      "narration": "DNA menyimpan instruksi genetik yang berperan dalam perkembangan organisme.",
+      "captions": [
+        "Tahukah kamu? DNA",
+        "DNA menyimpan instruksi genetik yang berperan dalam perkembangan organisme.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-099",
+      "category": "Tubuh Manusia",
+      "title": "Mikrobioma usus",
+      "narration": "Komunitas mikroorganisme usus berinteraksi dengan pencernaan dan sistem kekebalan.",
+      "captions": [
+        "Tahukah kamu? Mikrobioma usus",
+        "Komunitas mikroorganisme usus berinteraksi dengan pencernaan dan sistem k...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-100",
+      "category": "Tubuh Manusia",
+      "title": "Tidur dan ingatan",
+      "narration": "Tidur berperan dalam konsolidasi, yaitu penguatan dan penstabilan ingatan.",
+      "captions": [
+        "Tahukah kamu? Tidur dan ingatan",
+        "Tidur berperan dalam konsolidasi, yaitu penguatan dan penstabilan ingatan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-101",
+      "category": "Fisika",
+      "title": "Inersia",
+      "narration": "Benda mempertahankan keadaan diam atau gerak lurus beraturan jika resultan gaya nol.",
+      "captions": [
+        "Tahukah kamu? Inersia",
+        "Benda mempertahankan keadaan diam atau gerak lurus beraturan jika resulta...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-102",
+      "category": "Fisika",
+      "title": "Hukum Newton kedua",
+      "narration": "Resultan gaya sama dengan massa dikalikan percepatan.",
+      "captions": [
+        "Tahukah kamu? Hukum Newton kedua",
+        "Resultan gaya sama dengan massa dikalikan percepatan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-103",
+      "category": "Fisika",
+      "title": "Gesekan",
+      "narration": "Gesekan antara alas kaki dan tanah memberi pijakan saat kita berjalan.",
+      "captions": [
+        "Tahukah kamu? Gesekan",
+        "Gesekan antara alas kaki dan tanah memberi pijakan saat kita berjalan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-104",
+      "category": "Fisika",
+      "title": "Bunyi",
+      "narration": "Bunyi adalah gelombang mekanik yang memerlukan medium untuk merambat.",
+      "captions": [
+        "Tahukah kamu? Bunyi",
+        "Bunyi adalah gelombang mekanik yang memerlukan medium untuk merambat.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-105",
+      "category": "Fisika",
+      "title": "Cahaya",
+      "narration": "Cahaya dapat merambat di ruang hampa, tidak seperti bunyi.",
+      "captions": [
+        "Tahukah kamu? Cahaya",
+        "Cahaya dapat merambat di ruang hampa, tidak seperti bunyi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-106",
+      "category": "Fisika",
+      "title": "Pembiasan",
+      "narration": "Cahaya berubah arah ketika memasuki medium berbeda karena kecepatannya berubah.",
+      "captions": [
+        "Tahukah kamu? Pembiasan",
+        "Cahaya berubah arah ketika memasuki medium berbeda karena kecepatannya be...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-107",
+      "category": "Fisika",
+      "title": "Cermin datar",
+      "narration": "Pada cermin datar, sudut pantul sama dengan sudut datang terhadap garis normal.",
+      "captions": [
+        "Tahukah kamu? Cermin datar",
+        "Pada cermin datar, sudut pantul sama dengan sudut datang terhadap garis n...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-108",
+      "category": "Fisika",
+      "title": "Kekekalan energi",
+      "narration": "Energi tidak diciptakan atau dimusnahkan, tetapi dapat berubah bentuk.",
+      "captions": [
+        "Tahukah kamu? Kekekalan energi",
+        "Energi tidak diciptakan atau dimusnahkan, tetapi dapat berubah bentuk.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-109",
+      "category": "Fisika",
+      "title": "Kalor",
+      "narration": "Kalor berpindah dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah.",
+      "captions": [
+        "Tahukah kamu? Kalor",
+        "Kalor berpindah dari benda bersuhu lebih tinggi ke benda bersuhu lebih re...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-110",
+      "category": "Fisika",
+      "title": "Logam terasa dingin",
+      "narration": "Logam terasa lebih dingin dari kayu pada suhu sama karena menghantarkan kalor lebih cepat.",
+      "captions": [
+        "Tahukah kamu? Logam terasa dingin",
+        "Logam terasa lebih dingin dari kayu pada suhu sama karena menghantarkan k...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-111",
+      "category": "Fisika",
+      "title": "Es mengapung",
+      "narration": "Es mengapung karena massa jenisnya lebih rendah daripada air cair.",
+      "captions": [
+        "Tahukah kamu? Es mengapung",
+        "Es mengapung karena massa jenisnya lebih rendah daripada air cair.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-112",
+      "category": "Fisika",
+      "title": "Tekanan air",
+      "narration": "Tekanan zat cair bertambah seiring kedalaman.",
+      "captions": [
+        "Tahukah kamu? Tekanan air",
+        "Tekanan zat cair bertambah seiring kedalaman.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-113",
+      "category": "Fisika",
+      "title": "Kapal mengapung",
+      "narration": "Gaya apung air dapat menyeimbangkan berat kapal.",
+      "captions": [
+        "Tahukah kamu? Kapal mengapung",
+        "Gaya apung air dapat menyeimbangkan berat kapal.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-114",
+      "category": "Fisika",
+      "title": "Magnet",
+      "narration": "Kutub magnet senama tolak-menolak, sedangkan kutub berbeda tarik-menarik.",
+      "captions": [
+        "Tahukah kamu? Magnet",
+        "Kutub magnet senama tolak-menolak, sedangkan kutub berbeda tarik-menarik.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-115",
+      "category": "Fisika",
+      "title": "Arus listrik",
+      "narration": "Arus listrik adalah laju aliran muatan melalui suatu penampang penghantar.",
+      "captions": [
+        "Tahukah kamu? Arus listrik",
+        "Arus listrik adalah laju aliran muatan melalui suatu penampang penghantar.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-116",
+      "category": "Fisika",
+      "title": "Rangkaian seri",
+      "narration": "Pada rangkaian seri sederhana, arus yang melalui setiap komponen sama.",
+      "captions": [
+        "Tahukah kamu? Rangkaian seri",
+        "Pada rangkaian seri sederhana, arus yang melalui setiap komponen sama.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-117",
+      "category": "Fisika",
+      "title": "Rangkaian paralel",
+      "narration": "Pada rangkaian paralel, tiap cabang memiliki tegangan yang sama pada sumber ideal.",
+      "captions": [
+        "Tahukah kamu? Rangkaian paralel",
+        "Pada rangkaian paralel, tiap cabang memiliki tegangan yang sama pada sumb...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-118",
+      "category": "Fisika",
+      "title": "Frekuensi",
+      "narration": "Frekuensi menyatakan jumlah siklus gelombang per detik dan diukur dalam hertz.",
+      "captions": [
+        "Tahukah kamu? Frekuensi",
+        "Frekuensi menyatakan jumlah siklus gelombang per detik dan diukur dalam h...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-119",
+      "category": "Fisika",
+      "title": "Gema",
+      "narration": "Gema adalah bunyi pantul yang terdengar kembali setelah bunyi asal.",
+      "captions": [
+        "Tahukah kamu? Gema",
+        "Gema adalah bunyi pantul yang terdengar kembali setelah bunyi asal.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-120",
+      "category": "Fisika",
+      "title": "Warna cahaya",
+      "narration": "Dalam cahaya tampak, panjang gelombang merah umumnya lebih besar daripada biru.",
+      "captions": [
+        "Tahukah kamu? Warna cahaya",
+        "Dalam cahaya tampak, panjang gelombang merah umumnya lebih besar daripada...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-121",
+      "category": "Kimia",
+      "title": "Atom",
+      "narration": "Unsur kimia ditentukan oleh jumlah proton di dalam inti atom.",
+      "captions": [
+        "Tahukah kamu? Atom",
+        "Unsur kimia ditentukan oleh jumlah proton di dalam inti atom.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-122",
+      "category": "Kimia",
+      "title": "Molekul air",
+      "narration": "Satu molekul air terdiri dari dua atom hidrogen dan satu atom oksigen.",
+      "captions": [
+        "Tahukah kamu? Molekul air",
+        "Satu molekul air terdiri dari dua atom hidrogen dan satu atom oksigen.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-123",
+      "category": "Kimia",
+      "title": "Garam dapur",
+      "narration": "Garam dapur murni terutama terdiri dari natrium klorida dengan rumus NaCl.",
+      "captions": [
+        "Tahukah kamu? Garam dapur",
+        "Garam dapur murni terutama terdiri dari natrium klorida dengan rumus NaCl.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-124",
+      "category": "Kimia",
+      "title": "Skala pH",
+      "narration": "Pada suhu tertentu, larutan dengan pH di bawah 7 bersifat asam.",
+      "captions": [
+        "Tahukah kamu? Skala pH",
+        "Pada suhu tertentu, larutan dengan pH di bawah 7 bersifat asam.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-125",
+      "category": "Kimia",
+      "title": "Es mencair",
+      "narration": "Es mencair adalah perubahan fisika karena zatnya tetap air.",
+      "captions": [
+        "Tahukah kamu? Es mencair",
+        "Es mencair adalah perubahan fisika karena zatnya tetap air.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-126",
+      "category": "Kimia",
+      "title": "Reaksi kimia",
+      "narration": "Reaksi kimia menyusun ulang atom sehingga terbentuk zat dengan sifat berbeda.",
+      "captions": [
+        "Tahukah kamu? Reaksi kimia",
+        "Reaksi kimia menyusun ulang atom sehingga terbentuk zat dengan sifat berb...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-127",
+      "category": "Kimia",
+      "title": "Karat",
+      "narration": "Karat terbentuk ketika besi bereaksi dengan oksigen dan air.",
+      "captions": [
+        "Tahukah kamu? Karat",
+        "Karat terbentuk ketika besi bereaksi dengan oksigen dan air.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-128",
+      "category": "Kimia",
+      "title": "Pembakaran",
+      "narration": "Pembakaran umumnya memerlukan bahan bakar, oksidator, dan energi awal.",
+      "captions": [
+        "Tahukah kamu? Pembakaran",
+        "Pembakaran umumnya memerlukan bahan bakar, oksidator, dan energi awal.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-129",
+      "category": "Kimia",
+      "title": "Karbon",
+      "narration": "Karbon dapat membentuk banyak ikatan stabil dan menjadi dasar molekul kehidupan.",
+      "captions": [
+        "Tahukah kamu? Karbon",
+        "Karbon dapat membentuk banyak ikatan stabil dan menjadi dasar molekul keh...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-130",
+      "category": "Kimia",
+      "title": "Karbon dioksida",
+      "narration": "Karbon dioksida digunakan tumbuhan dalam fotosintesis dan menyerap radiasi inframerah.",
+      "captions": [
+        "Tahukah kamu? Karbon dioksida",
+        "Karbon dioksida digunakan tumbuhan dalam fotosintesis dan menyerap radias...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-131",
+      "category": "Kimia",
+      "title": "Minyak dan air",
+      "narration": "Minyak umumnya mengapung di air karena massa jenisnya lebih rendah dan keduanya sulit bercampur.",
+      "captions": [
+        "Tahukah kamu? Minyak dan air",
+        "Minyak umumnya mengapung di air karena massa jenisnya lebih rendah dan ke...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-132",
+      "category": "Kimia",
+      "title": "Larutan",
+      "narration": "Larutan adalah campuran homogen dari zat terlarut dan pelarut.",
+      "captions": [
+        "Tahukah kamu? Larutan",
+        "Larutan adalah campuran homogen dari zat terlarut dan pelarut.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-133",
+      "category": "Kimia",
+      "title": "Kristal garam",
+      "narration": "Ion natrium dan klorida tersusun teratur membentuk kisi kristal garam.",
+      "captions": [
+        "Tahukah kamu? Kristal garam",
+        "Ion natrium dan klorida tersusun teratur membentuk kisi kristal garam.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-134",
+      "category": "Kimia",
+      "title": "Soda kue",
+      "narration": "Natrium bikarbonat bereaksi dengan asam dan dapat menghasilkan karbon dioksida.",
+      "captions": [
+        "Tahukah kamu? Soda kue",
+        "Natrium bikarbonat bereaksi dengan asam dan dapat menghasilkan karbon dio...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-135",
+      "category": "Kimia",
+      "title": "Sabun",
+      "narration": "Molekul sabun memiliki bagian yang berinteraksi dengan air dan bagian yang berinteraksi dengan minyak.",
+      "captions": [
+        "Tahukah kamu? Sabun",
+        "Molekul sabun memiliki bagian yang berinteraksi dengan air dan bagian yan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-136",
+      "category": "Kimia",
+      "title": "Logam",
+      "narration": "Banyak logam menghantarkan listrik karena memiliki elektron yang dapat bergerak.",
+      "captions": [
+        "Tahukah kamu? Logam",
+        "Banyak logam menghantarkan listrik karena memiliki elektron yang dapat be...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-137",
+      "category": "Kimia",
+      "title": "Titik didih",
+      "narration": "Titik didih cairan bergantung pada tekanan luar.",
+      "captions": [
+        "Tahukah kamu? Titik didih",
+        "Titik didih cairan bergantung pada tekanan luar.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-138",
+      "category": "Kimia",
+      "title": "Katalis",
+      "narration": "Katalis mempercepat reaksi dengan menyediakan jalur berenergi aktivasi lebih rendah.",
+      "captions": [
+        "Tahukah kamu? Katalis",
+        "Katalis mempercepat reaksi dengan menyediakan jalur berenergi aktivasi le...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-139",
+      "category": "Kimia",
+      "title": "Isotop",
+      "narration": "Isotop adalah atom unsur sama dengan jumlah neutron berbeda.",
+      "captions": [
+        "Tahukah kamu? Isotop",
+        "Isotop adalah atom unsur sama dengan jumlah neutron berbeda.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-140",
+      "category": "Kimia",
+      "title": "Polimer",
+      "narration": "Polimer adalah molekul besar yang tersusun dari unit berulang bernama monomer.",
+      "captions": [
+        "Tahukah kamu? Polimer",
+        "Polimer adalah molekul besar yang tersusun dari unit berulang bernama mon...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-141",
+      "category": "Matematika",
+      "title": "Bilangan prima",
+      "narration": "Bilangan prima lebih dari satu dan hanya memiliki dua pembagi positif.",
+      "captions": [
+        "Tahukah kamu? Bilangan prima",
+        "Bilangan prima lebih dari satu dan hanya memiliki dua pembagi positif.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-142",
+      "category": "Matematika",
+      "title": "Nol",
+      "narration": "Nol bukan bilangan positif maupun negatif dalam sistem bilangan bulat.",
+      "captions": [
+        "Tahukah kamu? Nol",
+        "Nol bukan bilangan positif maupun negatif dalam sistem bilangan bulat.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-143",
+      "category": "Matematika",
+      "title": "Pi",
+      "narration": "Pi adalah perbandingan keliling lingkaran dengan diameternya, sekitar 3,14159.",
+      "captions": [
+        "Tahukah kamu? Pi",
+        "Pi adalah perbandingan keliling lingkaran dengan diameternya, sekitar 3,1...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-144",
+      "category": "Matematika",
+      "title": "Sudut segitiga",
+      "narration": "Jumlah sudut dalam segitiga pada geometri Euclid adalah 180 derajat.",
+      "captions": [
+        "Tahukah kamu? Sudut segitiga",
+        "Jumlah sudut dalam segitiga pada geometri Euclid adalah 180 derajat.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-145",
+      "category": "Matematika",
+      "title": "Luas persegi",
+      "narration": "Luas persegi diperoleh dari sisi dikalikan sisi.",
+      "captions": [
+        "Tahukah kamu? Luas persegi",
+        "Luas persegi diperoleh dari sisi dikalikan sisi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-146",
+      "category": "Matematika",
+      "title": "Keliling lingkaran",
+      "narration": "Keliling lingkaran sama dengan pi dikalikan diameter.",
+      "captions": [
+        "Tahukah kamu? Keliling lingkaran",
+        "Keliling lingkaran sama dengan pi dikalikan diameter.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-147",
+      "category": "Matematika",
+      "title": "Bilangan genap",
+      "narration": "Bilangan bulat genap habis dibagi dua.",
+      "captions": [
+        "Tahukah kamu? Bilangan genap",
+        "Bilangan bulat genap habis dibagi dua.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-148",
+      "category": "Matematika",
+      "title": "Kuadrat",
+      "narration": "Mengalikan bilangan dengan dirinya sendiri disebut mengkuadratkan.",
+      "captions": [
+        "Tahukah kamu? Kuadrat",
+        "Mengalikan bilangan dengan dirinya sendiri disebut mengkuadratkan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-149",
+      "category": "Matematika",
+      "title": "Persentase",
+      "narration": "Persen berarti per seratus; 25 persen berarti 25 dari 100 bagian.",
+      "captions": [
+        "Tahukah kamu? Persentase",
+        "Persen berarti per seratus; 25 persen berarti 25 dari 100 bagian.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-150",
+      "category": "Matematika",
+      "title": "Rata-rata",
+      "narration": "Rata-rata aritmetika adalah jumlah semua nilai dibagi banyaknya nilai.",
+      "captions": [
+        "Tahukah kamu? Rata-rata",
+        "Rata-rata aritmetika adalah jumlah semua nilai dibagi banyaknya nilai.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-151",
+      "category": "Matematika",
+      "title": "Median",
+      "narration": "Median adalah nilai tengah data setelah diurutkan.",
+      "captions": [
+        "Tahukah kamu? Median",
+        "Median adalah nilai tengah data setelah diurutkan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-152",
+      "category": "Matematika",
+      "title": "Peluang",
+      "narration": "Dalam model probabilitas standar, peluang berada antara nol dan satu.",
+      "captions": [
+        "Tahukah kamu? Peluang",
+        "Dalam model probabilitas standar, peluang berada antara nol dan satu.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-153",
+      "category": "Matematika",
+      "title": "Fibonacci",
+      "narration": "Setiap suku Fibonacci setelah dua suku awal merupakan jumlah dua suku sebelumnya.",
+      "captions": [
+        "Tahukah kamu? Fibonacci",
+        "Setiap suku Fibonacci setelah dua suku awal merupakan jumlah dua suku seb...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-154",
+      "category": "Matematika",
+      "title": "Angka Romawi",
+      "narration": "Simbol X dalam angka Romawi bernilai sepuluh.",
+      "captions": [
+        "Tahukah kamu? Angka Romawi",
+        "Simbol X dalam angka Romawi bernilai sepuluh.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-155",
+      "category": "Matematika",
+      "title": "Koordinat",
+      "narration": "Titik pada bidang Kartesius dinyatakan dengan pasangan posisi mendatar dan tegak.",
+      "captions": [
+        "Tahukah kamu? Koordinat",
+        "Titik pada bidang Kartesius dinyatakan dengan pasangan posisi mendatar da...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-156",
+      "category": "Matematika",
+      "title": "Simetri",
+      "narration": "Bangun memiliki simetri lipat jika kedua bagian menutupi satu sama lain saat dilipat.",
+      "captions": [
+        "Tahukah kamu? Simetri",
+        "Bangun memiliki simetri lipat jika kedua bagian menutupi satu sama lain s...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-157",
+      "category": "Matematika",
+      "title": "Pecahan senilai",
+      "narration": "Nilai pecahan tetap sama jika pembilang dan penyebut dikalikan bilangan sama yang bukan nol.",
+      "captions": [
+        "Tahukah kamu? Pecahan senilai",
+        "Nilai pecahan tetap sama jika pembilang dan penyebut dikalikan bilangan s...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-158",
+      "category": "Matematika",
+      "title": "Desimal",
+      "narration": "Digit setelah koma menunjukkan persepuluhan, perseratusan, dan seterusnya.",
+      "captions": [
+        "Tahukah kamu? Desimal",
+        "Digit setelah koma menunjukkan persepuluhan, perseratusan, dan seterusnya.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-159",
+      "category": "Matematika",
+      "title": "Volume kubus",
+      "narration": "Volume kubus adalah panjang rusuk dikalikan dirinya sebanyak tiga kali.",
+      "captions": [
+        "Tahukah kamu? Volume kubus",
+        "Volume kubus adalah panjang rusuk dikalikan dirinya sebanyak tiga kali.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-160",
+      "category": "Matematika",
+      "title": "Pythagoras",
+      "narration": "Pada segitiga siku-siku, kuadrat sisi miring sama dengan jumlah kuadrat dua sisi lainnya.",
+      "captions": [
+        "Tahukah kamu? Pythagoras",
+        "Pada segitiga siku-siku, kuadrat sisi miring sama dengan jumlah kuadrat d...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-161",
+      "category": "Sejarah Indonesia",
+      "title": "Sumpah Pemuda",
+      "narration": "Kongres Pemuda II pada 1928 melahirkan ikrar yang dikenal sebagai Sumpah Pemuda.",
+      "captions": [
+        "Tahukah kamu? Sumpah Pemuda",
+        "Kongres Pemuda II pada 1928 melahirkan ikrar yang dikenal sebagai Sumpah...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-162",
+      "category": "Sejarah Indonesia",
+      "title": "Proklamasi",
+      "narration": "Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945 di Jakarta.",
+      "captions": [
+        "Tahukah kamu? Proklamasi",
+        "Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945 di Jakarta.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-163",
+      "category": "Sejarah Indonesia",
+      "title": "BPUPKI",
+      "narration": "BPUPKI dibentuk pada masa pendudukan Jepang untuk menyelidiki persiapan kemerdekaan.",
+      "captions": [
+        "Tahukah kamu? BPUPKI",
+        "BPUPKI dibentuk pada masa pendudukan Jepang untuk menyelidiki persiapan k...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-164",
+      "category": "Sejarah Indonesia",
+      "title": "PPKI",
+      "narration": "PPKI mengesahkan UUD 1945 serta memilih presiden dan wakil presiden pada 18 Agustus 1945.",
+      "captions": [
+        "Tahukah kamu? PPKI",
+        "PPKI mengesahkan UUD 1945 serta memilih presiden dan wakil presiden pada...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-165",
+      "category": "Sejarah Indonesia",
+      "title": "Merah Putih",
+      "narration": "Merah Putih ditetapkan sebagai bendera negara Indonesia dalam konstitusi.",
+      "captions": [
+        "Tahukah kamu? Merah Putih",
+        "Merah Putih ditetapkan sebagai bendera negara Indonesia dalam konstitusi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-166",
+      "category": "Sejarah Indonesia",
+      "title": "Indonesia Raya",
+      "narration": "Lagu Indonesia Raya karya W.R. Supratman diperdengarkan pada Kongres Pemuda II tahun 1928.",
+      "captions": [
+        "Tahukah kamu? Indonesia Raya",
+        "Lagu Indonesia Raya karya W.R. Supratman diperdengarkan pada Kongres Pemu...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-167",
+      "category": "Sejarah Indonesia",
+      "title": "Hari Pahlawan",
+      "narration": "Hari Pahlawan diperingati setiap 10 November untuk mengenang perjuangan di Surabaya pada 1945.",
+      "captions": [
+        "Tahukah kamu? Hari Pahlawan",
+        "Hari Pahlawan diperingati setiap 10 November untuk mengenang perjuangan d...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-168",
+      "category": "Sejarah Indonesia",
+      "title": "Asia Afrika",
+      "narration": "Konferensi Asia Afrika berlangsung di Bandung pada 1955.",
+      "captions": [
+        "Tahukah kamu? Asia Afrika",
+        "Konferensi Asia Afrika berlangsung di Bandung pada 1955.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-169",
+      "category": "Sejarah Indonesia",
+      "title": "Borobudur",
+      "narration": "Borobudur adalah candi Buddha besar di Jawa Tengah yang dibangun pada masa Wangsa Syailendra.",
+      "captions": [
+        "Tahukah kamu? Borobudur",
+        "Borobudur adalah candi Buddha besar di Jawa Tengah yang dibangun pada mas...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-170",
+      "category": "Sejarah Indonesia",
+      "title": "Majapahit",
+      "narration": "Majapahit berkembang di Jawa Timur dan berpengaruh luas pada abad ke-14.",
+      "captions": [
+        "Tahukah kamu? Majapahit",
+        "Majapahit berkembang di Jawa Timur dan berpengaruh luas pada abad ke-14.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-171",
+      "category": "Sejarah Indonesia",
+      "title": "Sriwijaya",
+      "narration": "Sriwijaya dikenal sebagai kerajaan maritim dan pusat pembelajaran Buddha di Asia Tenggara.",
+      "captions": [
+        "Tahukah kamu? Sriwijaya",
+        "Sriwijaya dikenal sebagai kerajaan maritim dan pusat pembelajaran Buddha...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-172",
+      "category": "Sejarah Indonesia",
+      "title": "VOC",
+      "narration": "VOC didirikan pada 1602 sebagai perusahaan dagang Belanda.",
+      "captions": [
+        "Tahukah kamu? VOC",
+        "VOC didirikan pada 1602 sebagai perusahaan dagang Belanda.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-173",
+      "category": "Sejarah Indonesia",
+      "title": "Kartini",
+      "narration": "R.A. Kartini dikenal melalui gagasannya tentang pendidikan dan kesempatan perempuan.",
+      "captions": [
+        "Tahukah kamu? Kartini",
+        "R.A. Kartini dikenal melalui gagasannya tentang pendidikan dan kesempatan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-174",
+      "category": "Sejarah Indonesia",
+      "title": "Ki Hajar Dewantara",
+      "narration": "Ki Hajar Dewantara dikenal sebagai tokoh pendidikan dan pendiri Taman Siswa.",
+      "captions": [
+        "Tahukah kamu? Ki Hajar Dewantara",
+        "Ki Hajar Dewantara dikenal sebagai tokoh pendidikan dan pendiri Taman Siswa.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-175",
+      "category": "Sejarah Indonesia",
+      "title": "Cut Nyak Dhien",
+      "narration": "Cut Nyak Dhien adalah tokoh perjuangan dari Aceh melawan kolonialisme Belanda.",
+      "captions": [
+        "Tahukah kamu? Cut Nyak Dhien",
+        "Cut Nyak Dhien adalah tokoh perjuangan dari Aceh melawan kolonialisme Bel...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-176",
+      "category": "Sejarah Indonesia",
+      "title": "Pattimura",
+      "narration": "Pattimura memimpin perlawanan di Maluku pada 1817.",
+      "captions": [
+        "Tahukah kamu? Pattimura",
+        "Pattimura memimpin perlawanan di Maluku pada 1817.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-177",
+      "category": "Sejarah Indonesia",
+      "title": "Rengasdengklok",
+      "narration": "Peristiwa Rengasdengklok terjadi menjelang proklamasi dan mendesak kemerdekaan segera diproklamasikan.",
+      "captions": [
+        "Tahukah kamu? Rengasdengklok",
+        "Peristiwa Rengasdengklok terjadi menjelang proklamasi dan mendesak kemerd...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-178",
+      "category": "Sejarah Indonesia",
+      "title": "Linggarjati",
+      "narration": "Perjanjian Linggarjati pada 1946 menjadi upaya diplomasi Indonesia dan Belanda.",
+      "captions": [
+        "Tahukah kamu? Linggarjati",
+        "Perjanjian Linggarjati pada 1946 menjadi upaya diplomasi Indonesia dan Be...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-179",
+      "category": "Sejarah Indonesia",
+      "title": "Dekrit 1959",
+      "narration": "Dekrit Presiden 5 Juli 1959 menyatakan kembali berlakunya UUD 1945.",
+      "captions": [
+        "Tahukah kamu? Dekrit 1959",
+        "Dekrit Presiden 5 Juli 1959 menyatakan kembali berlakunya UUD 1945.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-180",
+      "category": "Sejarah Indonesia",
+      "title": "Reformasi 1998",
+      "narration": "Gerakan Reformasi 1998 mengakhiri pemerintahan Presiden Soeharto.",
+      "captions": [
+        "Tahukah kamu? Reformasi 1998",
+        "Gerakan Reformasi 1998 mengakhiri pemerintahan Presiden Soeharto.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-181",
+      "category": "Geografi",
+      "title": "Indonesia kepulauan",
+      "narration": "Indonesia terdiri dari ribuan pulau di antara Samudra Hindia dan Pasifik.",
+      "captions": [
+        "Tahukah kamu? Indonesia kepulauan",
+        "Indonesia terdiri dari ribuan pulau di antara Samudra Hindia dan Pasifik.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-182",
+      "category": "Geografi",
+      "title": "Khatulistiwa",
+      "narration": "Garis khatulistiwa membagi Bumi menjadi belahan utara dan selatan.",
+      "captions": [
+        "Tahukah kamu? Khatulistiwa",
+        "Garis khatulistiwa membagi Bumi menjadi belahan utara dan selatan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-183",
+      "category": "Geografi",
+      "title": "Samudra Pasifik",
+      "narration": "Samudra Pasifik adalah samudra terluas di Bumi.",
+      "captions": [
+        "Tahukah kamu? Samudra Pasifik",
+        "Samudra Pasifik adalah samudra terluas di Bumi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-184",
+      "category": "Geografi",
+      "title": "Everest",
+      "narration": "Gunung Everest merupakan puncak tertinggi di atas permukaan laut.",
+      "captions": [
+        "Tahukah kamu? Everest",
+        "Gunung Everest merupakan puncak tertinggi di atas permukaan laut.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-185",
+      "category": "Geografi",
+      "title": "Nil dan Amazon",
+      "narration": "Panjang Nil dan Amazon dapat berbeda menurut metode pengukuran yang digunakan.",
+      "captions": [
+        "Tahukah kamu? Nil dan Amazon",
+        "Panjang Nil dan Amazon dapat berbeda menurut metode pengukuran yang digun...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-186",
+      "category": "Geografi",
+      "title": "Antarktika",
+      "narration": "Antarktika adalah benua paling selatan dan memiliki iklim sangat dingin serta kering.",
+      "captions": [
+        "Tahukah kamu? Antarktika",
+        "Antarktika adalah benua paling selatan dan memiliki iklim sangat dingin s...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-187",
+      "category": "Geografi",
+      "title": "Danau Baikal",
+      "narration": "Danau Baikal di Rusia merupakan danau terdalam di dunia.",
+      "captions": [
+        "Tahukah kamu? Danau Baikal",
+        "Danau Baikal di Rusia merupakan danau terdalam di dunia.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-188",
+      "category": "Geografi",
+      "title": "Sahara",
+      "narration": "Sahara adalah gurun panas terbesar dan berada di Afrika Utara.",
+      "captions": [
+        "Tahukah kamu? Sahara",
+        "Sahara adalah gurun panas terbesar dan berada di Afrika Utara.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-189",
+      "category": "Geografi",
+      "title": "Palung Mariana",
+      "narration": "Palung Mariana memiliki titik terdalam yang diketahui di lautan.",
+      "captions": [
+        "Tahukah kamu? Palung Mariana",
+        "Palung Mariana memiliki titik terdalam yang diketahui di lautan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-190",
+      "category": "Geografi",
+      "title": "Negara terkurung daratan",
+      "narration": "Negara terkurung daratan tidak memiliki garis pantai ke laut terbuka.",
+      "captions": [
+        "Tahukah kamu? Negara terkurung daratan",
+        "Negara terkurung daratan tidak memiliki garis pantai ke laut terbuka.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-191",
+      "category": "Geografi",
+      "title": "Zona waktu",
+      "narration": "Zona waktu membantu menyesuaikan waktu sipil dengan posisi Matahari dan kebutuhan wilayah.",
+      "captions": [
+        "Tahukah kamu? Zona waktu",
+        "Zona waktu membantu menyesuaikan waktu sipil dengan posisi Matahari dan k...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-192",
+      "category": "Geografi",
+      "title": "Iklim khatulistiwa",
+      "narration": "Wilayah dekat khatulistiwa cenderung memiliki variasi suhu tahunan lebih kecil.",
+      "captions": [
+        "Tahukah kamu? Iklim khatulistiwa",
+        "Wilayah dekat khatulistiwa cenderung memiliki variasi suhu tahunan lebih...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-193",
+      "category": "Geografi",
+      "title": "Galapagos",
+      "narration": "Kepulauan Galapagos terkenal dengan keanekaragaman hayati dan sejarah penelitian Darwin.",
+      "captions": [
+        "Tahukah kamu? Galapagos",
+        "Kepulauan Galapagos terkenal dengan keanekaragaman hayati dan sejarah pen...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-194",
+      "category": "Geografi",
+      "title": "Terusan Suez",
+      "narration": "Terusan Suez menghubungkan Laut Tengah dan Laut Merah.",
+      "captions": [
+        "Tahukah kamu? Terusan Suez",
+        "Terusan Suez menghubungkan Laut Tengah dan Laut Merah.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-195",
+      "category": "Geografi",
+      "title": "Terusan Panama",
+      "narration": "Terusan Panama menghubungkan jalur pelayaran Atlantik dan Pasifik.",
+      "captions": [
+        "Tahukah kamu? Terusan Panama",
+        "Terusan Panama menghubungkan jalur pelayaran Atlantik dan Pasifik.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-196",
+      "category": "Geografi",
+      "title": "Himalaya",
+      "narration": "Pegunungan Himalaya terbentuk akibat tumbukan lempeng India dan Eurasia.",
+      "captions": [
+        "Tahukah kamu? Himalaya",
+        "Pegunungan Himalaya terbentuk akibat tumbukan lempeng India dan Eurasia.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-197",
+      "category": "Geografi",
+      "title": "Laut Mati",
+      "narration": "Laut Mati memiliki kadar garam tinggi sehingga orang lebih mudah mengapung.",
+      "captions": [
+        "Tahukah kamu? Laut Mati",
+        "Laut Mati memiliki kadar garam tinggi sehingga orang lebih mudah mengapung.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-198",
+      "category": "Geografi",
+      "title": "Istanbul",
+      "narration": "Istanbul berada di Turki dan terletak di sisi Eropa serta Asia.",
+      "captions": [
+        "Tahukah kamu? Istanbul",
+        "Istanbul berada di Turki dan terletak di sisi Eropa serta Asia.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-199",
+      "category": "Geografi",
+      "title": "Greenland",
+      "narration": "Greenland umumnya dianggap pulau terbesar jika Australia diklasifikasikan sebagai benua.",
+      "captions": [
+        "Tahukah kamu? Greenland",
+        "Greenland umumnya dianggap pulau terbesar jika Australia diklasifikasikan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-200",
+      "category": "Geografi",
+      "title": "Arus laut",
+      "narration": "Arus laut memindahkan panas dan nutrisi serta memengaruhi iklim dan ekosistem.",
+      "captions": [
+        "Tahukah kamu? Arus laut",
+        "Arus laut memindahkan panas dan nutrisi serta memengaruhi iklim dan ekosi...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-201",
+      "category": "Teknologi",
+      "title": "Internet dan web",
+      "narration": "Internet adalah jaringan global; World Wide Web adalah salah satu layanan di atas internet.",
+      "captions": [
+        "Tahukah kamu? Internet dan web",
+        "Internet adalah jaringan global; World Wide Web adalah salah satu layanan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-202",
+      "category": "Teknologi",
+      "title": "GPS",
+      "narration": "GPS menentukan posisi dengan menerima sinyal waktu dari beberapa satelit navigasi.",
+      "captions": [
+        "Tahukah kamu? GPS",
+        "GPS menentukan posisi dengan menerima sinyal waktu dari beberapa satelit...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-203",
+      "category": "Teknologi",
+      "title": "Kode QR",
+      "narration": "Kode QR menyimpan informasi dalam pola kotak yang dapat dipindai kamera.",
+      "captions": [
+        "Tahukah kamu? Kode QR",
+        "Kode QR menyimpan informasi dalam pola kotak yang dapat dipindai kamera.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-204",
+      "category": "Teknologi",
+      "title": "Kompresi data",
+      "narration": "Kompresi lossless mempertahankan data asli, sedangkan lossy membuang sebagian informasi.",
+      "captions": [
+        "Tahukah kamu? Kompresi data",
+        "Kompresi lossless mempertahankan data asli, sedangkan lossy membuang seba...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-205",
+      "category": "Teknologi",
+      "title": "Algoritma",
+      "narration": "Algoritma adalah urutan langkah terdefinisi untuk menyelesaikan tugas.",
+      "captions": [
+        "Tahukah kamu? Algoritma",
+        "Algoritma adalah urutan langkah terdefinisi untuk menyelesaikan tugas.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-206",
+      "category": "Teknologi",
+      "title": "Kecerdasan buatan",
+      "narration": "AI membuat sistem mampu melakukan tugas seperti mengenali pola dan menghasilkan teks.",
+      "captions": [
+        "Tahukah kamu? Kecerdasan buatan",
+        "AI membuat sistem mampu melakukan tugas seperti mengenali pola dan mengha...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-207",
+      "category": "Teknologi",
+      "title": "Pusat data",
+      "narration": "Pusat data menampung server dan jaringan yang menjalankan layanan digital.",
+      "captions": [
+        "Tahukah kamu? Pusat data",
+        "Pusat data menampung server dan jaringan yang menjalankan layanan digital.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-208",
+      "category": "Teknologi",
+      "title": "Baterai",
+      "narration": "Baterai mengubah energi kimia menjadi energi listrik melalui reaksi elektrokimia.",
+      "captions": [
+        "Tahukah kamu? Baterai",
+        "Baterai mengubah energi kimia menjadi energi listrik melalui reaksi elekt...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-209",
+      "category": "Teknologi",
+      "title": "Panel surya",
+      "narration": "Panel surya mengubah cahaya menjadi listrik melalui efek fotovoltaik.",
+      "captions": [
+        "Tahukah kamu? Panel surya",
+        "Panel surya mengubah cahaya menjadi listrik melalui efek fotovoltaik.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-210",
+      "category": "Teknologi",
+      "title": "Serat optik",
+      "narration": "Serat optik mengirimkan informasi sebagai pulsa cahaya.",
+      "captions": [
+        "Tahukah kamu? Serat optik",
+        "Serat optik mengirimkan informasi sebagai pulsa cahaya.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-211",
+      "category": "Teknologi",
+      "title": "Bluetooth",
+      "narration": "Bluetooth menghubungkan perangkat secara nirkabel dalam jarak dekat.",
+      "captions": [
+        "Tahukah kamu? Bluetooth",
+        "Bluetooth menghubungkan perangkat secara nirkabel dalam jarak dekat.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-212",
+      "category": "Teknologi",
+      "title": "Wi-Fi",
+      "narration": "Wi-Fi menggunakan gelombang radio untuk menghubungkan perangkat ke jaringan lokal.",
+      "captions": [
+        "Tahukah kamu? Wi-Fi",
+        "Wi-Fi menggunakan gelombang radio untuk menghubungkan perangkat ke jaring...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-213",
+      "category": "Teknologi",
+      "title": "Kata sandi kuat",
+      "narration": "Kata sandi panjang dan unik lebih sulit ditebak daripada kata sandi pendek yang digunakan ulang.",
+      "captions": [
+        "Tahukah kamu? Kata sandi kuat",
+        "Kata sandi panjang dan unik lebih sulit ditebak daripada kata sandi pende...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-214",
+      "category": "Teknologi",
+      "title": "Autentikasi dua faktor",
+      "narration": "Autentikasi dua faktor menambahkan bukti identitas selain kata sandi.",
+      "captions": [
+        "Tahukah kamu? Autentikasi dua faktor",
+        "Autentikasi dua faktor menambahkan bukti identitas selain kata sandi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-215",
+      "category": "Teknologi",
+      "title": "Backup",
+      "narration": "Backup adalah salinan data terpisah untuk memulihkan informasi jika data utama hilang.",
+      "captions": [
+        "Tahukah kamu? Backup",
+        "Backup adalah salinan data terpisah untuk memulihkan informasi jika data...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-216",
+      "category": "Teknologi",
+      "title": "Open source",
+      "narration": "Perangkat lunak open source menyediakan kode sumber dengan hak penggunaan sesuai lisensinya.",
+      "captions": [
+        "Tahukah kamu? Open source",
+        "Perangkat lunak open source menyediakan kode sumber dengan hak penggunaan...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-217",
+      "category": "Teknologi",
+      "title": "Sistem operasi",
+      "narration": "Sistem operasi mengelola perangkat keras dan menyediakan layanan bagi aplikasi.",
+      "captions": [
+        "Tahukah kamu? Sistem operasi",
+        "Sistem operasi mengelola perangkat keras dan menyediakan layanan bagi apl...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-218",
+      "category": "Teknologi",
+      "title": "Cookie",
+      "narration": "Cookie adalah data kecil yang disimpan browser untuk mengingat sesi atau preferensi situs.",
+      "captions": [
+        "Tahukah kamu? Cookie",
+        "Cookie adalah data kecil yang disimpan browser untuk mengingat sesi atau...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-219",
+      "category": "Teknologi",
+      "title": "Komputasi awan",
+      "narration": "Komputasi awan menyediakan sumber daya komputasi melalui jaringan sesuai kebutuhan.",
+      "captions": [
+        "Tahukah kamu? Komputasi awan",
+        "Komputasi awan menyediakan sumber daya komputasi melalui jaringan sesuai...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-220",
+      "category": "Teknologi",
+      "title": "Sensor kamera",
+      "narration": "Sensor kamera mengubah cahaya menjadi sinyal elektronik untuk membentuk gambar.",
+      "captions": [
+        "Tahukah kamu? Sensor kamera",
+        "Sensor kamera mengubah cahaya menjadi sinyal elektronik untuk membentuk g...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-221",
+      "category": "Ekonomi",
+      "title": "Inflasi",
+      "narration": "Inflasi adalah kenaikan harga barang dan jasa secara umum dan berkelanjutan.",
+      "captions": [
+        "Tahukah kamu? Inflasi",
+        "Inflasi adalah kenaikan harga barang dan jasa secara umum dan berkelanjutan.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-222",
+      "category": "Ekonomi",
+      "title": "Permintaan",
+      "narration": "Dengan faktor lain tetap, kenaikan permintaan dapat mendorong harga barang naik.",
+      "captions": [
+        "Tahukah kamu? Permintaan",
+        "Dengan faktor lain tetap, kenaikan permintaan dapat mendorong harga baran...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-223",
+      "category": "Ekonomi",
+      "title": "Penawaran",
+      "narration": "Penawaran menggambarkan jumlah barang yang bersedia dijual produsen pada berbagai tingkat harga.",
+      "captions": [
+        "Tahukah kamu? Penawaran",
+        "Penawaran menggambarkan jumlah barang yang bersedia dijual produsen pada...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-224",
+      "category": "Ekonomi",
+      "title": "Biaya peluang",
+      "narration": "Biaya peluang adalah nilai alternatif terbaik yang dilepas ketika memilih sesuatu.",
+      "captions": [
+        "Tahukah kamu? Biaya peluang",
+        "Biaya peluang adalah nilai alternatif terbaik yang dilepas ketika memilih...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-225",
+      "category": "Ekonomi",
+      "title": "Bunga majemuk",
+      "narration": "Bunga majemuk dihitung dari pokok dan bunga yang terkumpul sebelumnya.",
+      "captions": [
+        "Tahukah kamu? Bunga majemuk",
+        "Bunga majemuk dihitung dari pokok dan bunga yang terkumpul sebelumnya.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-226",
+      "category": "Ekonomi",
+      "title": "Diversifikasi",
+      "narration": "Diversifikasi menyebarkan sumber daya ke beberapa pilihan untuk mengurangi ketergantungan.",
+      "captions": [
+        "Tahukah kamu? Diversifikasi",
+        "Diversifikasi menyebarkan sumber daya ke beberapa pilihan untuk mengurang...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-227",
+      "category": "Ekonomi",
+      "title": "Kebutuhan dan keinginan",
+      "narration": "Kebutuhan berkaitan dengan hal penting, sedangkan keinginan merupakan pilihan tambahan.",
+      "captions": [
+        "Tahukah kamu? Kebutuhan dan keinginan",
+        "Kebutuhan berkaitan dengan hal penting, sedangkan keinginan merupakan pil...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-228",
+      "category": "Ekonomi",
+      "title": "Anggaran",
+      "narration": "Anggaran membantu membandingkan pemasukan dan pengeluaran.",
+      "captions": [
+        "Tahukah kamu? Anggaran",
+        "Anggaran membantu membandingkan pemasukan dan pengeluaran.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-229",
+      "category": "Ekonomi",
+      "title": "Pajak",
+      "narration": "Pajak adalah kontribusi wajib berdasarkan undang-undang untuk membiayai kebutuhan publik.",
+      "captions": [
+        "Tahukah kamu? Pajak",
+        "Pajak adalah kontribusi wajib berdasarkan undang-undang untuk membiayai k...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-230",
+      "category": "Ekonomi",
+      "title": "PDB",
+      "narration": "PDB mengukur nilai barang dan jasa akhir yang diproduksi di suatu negara.",
+      "captions": [
+        "Tahukah kamu? PDB",
+        "PDB mengukur nilai barang dan jasa akhir yang diproduksi di suatu negara.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-231",
+      "category": "Ekonomi",
+      "title": "Ekspor dan impor",
+      "narration": "Ekspor menjual barang ke luar negeri; impor membeli barang dari luar negeri.",
+      "captions": [
+        "Tahukah kamu? Ekspor dan impor",
+        "Ekspor menjual barang ke luar negeri; impor membeli barang dari luar negeri.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-232",
+      "category": "Ekonomi",
+      "title": "Rantai pasok",
+      "narration": "Rantai pasok mengatur aliran bahan, informasi, dan produk dari pemasok ke konsumen.",
+      "captions": [
+        "Tahukah kamu? Rantai pasok",
+        "Rantai pasok mengatur aliran bahan, informasi, dan produk dari pemasok ke...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-233",
+      "category": "Ekonomi",
+      "title": "Koperasi",
+      "narration": "Koperasi merupakan badan usaha yang beranggotakan orang atau badan hukum koperasi.",
+      "captions": [
+        "Tahukah kamu? Koperasi",
+        "Koperasi merupakan badan usaha yang beranggotakan orang atau badan hukum...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-234",
+      "category": "Ekonomi",
+      "title": "Uang",
+      "narration": "Uang mempermudah pertukaran karena diterima luas sebagai alat pembayaran.",
+      "captions": [
+        "Tahukah kamu? Uang",
+        "Uang mempermudah pertukaran karena diterima luas sebagai alat pembayaran.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-235",
+      "category": "Ekonomi",
+      "title": "Likuiditas",
+      "narration": "Likuiditas menunjukkan kemudahan aset diubah menjadi uang tunai tanpa kehilangan nilai besar.",
+      "captions": [
+        "Tahukah kamu? Likuiditas",
+        "Likuiditas menunjukkan kemudahan aset diubah menjadi uang tunai tanpa keh...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-236",
+      "category": "Ekonomi",
+      "title": "Risiko investasi",
+      "narration": "Potensi imbal hasil lebih tinggi umumnya disertai risiko yang lebih tinggi.",
+      "captions": [
+        "Tahukah kamu? Risiko investasi",
+        "Potensi imbal hasil lebih tinggi umumnya disertai risiko yang lebih tinggi.",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-237",
+      "category": "Ekonomi",
+      "title": "Dana darurat",
+      "narration": "Dana darurat disiapkan untuk kebutuhan tak terduga agar tidak langsung berutang.",
+      "captions": [
+        "Tahukah kamu? Dana darurat",
+        "Dana darurat disiapkan untuk kebutuhan tak terduga agar tidak langsung be...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-238",
+      "category": "Ekonomi",
+      "title": "Kelangkaan",
+      "narration": "Kelangkaan terjadi ketika sumber daya terbatas dibanding kebutuhan dan keinginan.",
+      "captions": [
+        "Tahukah kamu? Kelangkaan",
+        "Kelangkaan terjadi ketika sumber daya terbatas dibanding kebutuhan dan ke...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-239",
+      "category": "Ekonomi",
+      "title": "Produktivitas",
+      "narration": "Produktivitas membandingkan hasil yang diperoleh dengan sumber daya atau waktu yang digunakan.",
+      "captions": [
+        "Tahukah kamu? Produktivitas",
+        "Produktivitas membandingkan hasil yang diperoleh dengan sumber daya atau...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    },
+    {
+      "id": "KN-240",
+      "category": "Ekonomi",
+      "title": "Literasi keuangan",
+      "narration": "Literasi keuangan membantu mengelola uang, memahami risiko, dan membuat keputusan.",
+      "captions": [
+        "Tahukah kamu? Literasi keuangan",
+        "Literasi keuangan membantu mengelola uang, memahami risiko, dan membuat k...",
+        "Inilah pengetahuan di baliknya",
+        "Terus belajar hal baru!"
+      ]
+    }
+  ]
+}
