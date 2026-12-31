@@ -17,6 +17,7 @@ on:
       - "tts_word_timing.py"
       - "svg_renderer.py"
       - "character_frame_renderer.py"
+      - "mp4_validation.py"
       - "build_character_assets.py"
       - "tests/**"
       - "requirements.txt"
