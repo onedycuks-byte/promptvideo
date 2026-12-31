@@ -43,8 +43,9 @@ function createAnimationRuntime(THREE, options = {}) {
         throw new AnimationRuntimeAdapterError(`commands[${i}].animation_index is outside loaded glTF animations`);
       }
       if (!finiteNumber(command.time_seconds) || command.time_seconds < 0 ||
-          !finiteNumber(command.weight) || command.weight < 0 || command.weight > 1) {
-        throw new AnimationRuntimeAdapterError(`commands[${i}] has invalid time_seconds or weight`);
+          !finiteNumber(command.weight) || command.weight < 0 || command.weight > 1 ||
+          (command.hold != null && typeof command.hold !== "boolean")) {
+        throw new AnimationRuntimeAdapterError(`commands[${i}] has invalid time_seconds, weight, or hold flag`);
       }
       if (requested.has(command.animation_index)) {
         throw new AnimationRuntimeAdapterError(`animation index ${command.animation_index} occurs more than once in a frame`);
@@ -84,9 +85,23 @@ function createAnimationRuntime(THREE, options = {}) {
       }
       action.enabled = true;
       action.paused = false;
-      action.time = command.time_seconds;
+      const clipDuration = finiteNumber(animations[index].duration) && animations[index].duration > 0
+        ? animations[index].duration
+        : command.duration_seconds;
+      if (command.hold === true) {
+        if (!finiteNumber(clipDuration) || clipDuration <= 0) {
+          throw new AnimationRuntimeAdapterError(`animation ${index} cannot hold its final pose without a valid clip duration`);
+        }
+        // Avoid exact duration: Three.js Repeat/LoopOnce time wrapping can
+        // otherwise return to the first keyframe at the clip boundary.
+        const epsilon = Math.min(1e-4, clipDuration / 1000);
+        action.time = Math.max(0, Math.min(command.time_seconds, clipDuration - epsilon));
+      } else {
+        action.time = command.time_seconds;
+      }
       action.setEffectiveWeight(command.weight);
       action.play();
+      action.paused = command.hold === true;
     }
 
     // Commands contain absolute timeline time, so update(0) applies the pose
@@ -95,6 +110,9 @@ function createAnimationRuntime(THREE, options = {}) {
     return {
       active_animation_indices: Array.from(requested.keys()),
       active_action_count: actions.size,
+      held_animation_indices: Array.from(requested.entries())
+        .filter(([, command]) => command.hold === true)
+        .map(([index]) => index),
       applied_at_absolute_time: true
     };
   }
