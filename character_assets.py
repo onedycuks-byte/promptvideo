@@ -21,22 +21,22 @@ class AssetLayer:
 
 # Draw order is back-to-front. Pivots and anchors use the normalized 1000x1000 canvas.
 COMMON_LAYERS = (
-    AssetLayer("left_leg_back", "left_leg_back.png", 10, (455, 650), "left_hip"),
-    AssetLayer("right_leg_back", "right_leg_back.png", 11, (545, 650), "right_hip"),
-    AssetLayer("left_arm_back", "left_arm_back.png", 20, (425, 440), "left_shoulder"),
-    AssetLayer("right_arm_back", "right_arm_back.png", 21, (575, 440), "right_shoulder"),
-    AssetLayer("torso", "torso.png", 30, (500, 510), "neck"),
-    AssetLayer("left_arm_front", "left_arm_front.png", 40, (425, 440), "left_shoulder"),
-    AssetLayer("right_arm_front", "right_arm_front.png", 41, (575, 440), "right_shoulder"),
-    AssetLayer("head_base", "head_base.png", 50, (500, 330), "neck"),
-    AssetLayer("ears", "ears.png", 51, (500, 350), "head_center"),
-    AssetLayer("eyes", "eyes.png", 60, (500, 340), "face_center"),
-    AssetLayer("eyebrows", "eyebrows.png", 61, (500, 300), "face_center"),
-    AssetLayer("mouth", "mouth_neutral.png", 62, (500, 390), "mouth_center"),
-    AssetLayer("hair", "hair.png", 70, (500, 250), "head_top"),
-    AssetLayer("shirt_patch", "shirt_patch.png", 80, (480, 590), "torso_center", False),
-    AssetLayer("left_sandal", "left_sandal.png", 90, (420, 850), "left_ankle"),
-    AssetLayer("right_sandal", "right_sandal.png", 91, (580, 850), "right_ankle"),
+    AssetLayer("left_leg_back", "left_leg_back.svg", 10, (455, 650), "left_hip"),
+    AssetLayer("right_leg_back", "right_leg_back.svg", 11, (545, 650), "right_hip"),
+    AssetLayer("left_arm_back", "left_arm_back.svg", 20, (425, 440), "left_shoulder"),
+    AssetLayer("right_arm_back", "right_arm_back.svg", 21, (575, 440), "right_shoulder"),
+    AssetLayer("torso", "torso.svg", 30, (500, 510), "neck"),
+    AssetLayer("left_arm_front", "left_arm_front.svg", 40, (425, 440), "left_shoulder"),
+    AssetLayer("right_arm_front", "right_arm_front.svg", 41, (575, 440), "right_shoulder"),
+    AssetLayer("head_base", "head_base.svg", 50, (500, 330), "neck"),
+    AssetLayer("ears", "ears.svg", 51, (500, 350), "head_center"),
+    AssetLayer("eyes", "eyes.svg", 60, (500, 340), "face_center"),
+    AssetLayer("eyebrows", "eyebrows.svg", 61, (500, 300), "face_center"),
+    AssetLayer("mouth", "mouth_neutral.svg", 62, (500, 390), "mouth_center"),
+    AssetLayer("hair", "hair.svg", 70, (500, 250), "head_top"),
+    AssetLayer("shirt_patch", "shirt_patch.svg", 80, (480, 590), "torso_center", False),
+    AssetLayer("left_sandal", "left_sandal.svg", 90, (420, 850), "left_ankle"),
+    AssetLayer("right_sandal", "right_sandal.svg", 91, (580, 850), "right_ankle"),
 )
 
 
