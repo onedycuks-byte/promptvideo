@@ -1,6 +1,6 @@
 import unittest
 
-from cartoon_effects import cartoon_effect_state, squash_stretch_at
+from cartoon_effects import cartoon_effect_state, squash_stretch_at, camera_shake_at
 
 
 class CartoonEffectsTests(unittest.TestCase):
@@ -32,6 +32,22 @@ class CartoonEffectsTests(unittest.TestCase):
         self.assertFalse(state["speed_lines"])
         self.assertFalse(state["dust_puff"])
         self.assertFalse(state["impact_burst"])
+
+    def test_hybrid_accents_follow_emotion(self):
+        happy = cartoon_effect_state("listening", "happy", 0.2, 0.8)
+        thinking = cartoon_effect_state("thinking", "curious", 0.2, 0.8)
+        concerned = cartoon_effect_state("listening", "concerned", 0.2, 0.8)
+        explaining = cartoon_effect_state("explaining", "concerned", 0.2, 0.8)
+        self.assertTrue(happy["sparkles"])
+        self.assertTrue(thinking["thought_bubble"])
+        self.assertTrue(concerned["sweat_drop"])
+        self.assertTrue(explaining["emphasis_lines"])
+
+    def test_camera_shake_is_small_deterministic_and_only_for_surprise(self):
+        first = camera_shake_at(0.1, "surprised", 0.9)
+        self.assertEqual(first, camera_shake_at(0.1, "surprised", 0.9))
+        self.assertLessEqual(abs(first[0]), 2.0)
+        self.assertEqual((0.0, 0.0), camera_shake_at(0.1, "neutral", 0.9))
 
     def test_negative_time_is_rejected(self):
         with self.assertRaises(ValueError):
