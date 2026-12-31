@@ -47,7 +47,8 @@ def _matrix_string(matrix: Tuple[float, ...]) -> str:
 def compose_character(character_name: str, pose_name: str = "idle",
                       time_seconds: float = 0.0,
                       expression_name: str = "neutral",
-                      motion_intensity: float = 1.0) -> dict:
+                      motion_intensity: float = 1.0,
+                      facial_state: dict | None = None) -> dict:
     """Return ordered asset layers and hierarchical SVG transforms."""
     name = character_name.upper()
     if name not in RIGS:
@@ -105,5 +106,5 @@ def compose_character(character_name: str, pose_name: str = "idle",
             }
             for part_name in parts
         },
-        "face": dict(expression),
+        "face": {**dict(expression), **(facial_state or {})},
     }
