@@ -1,0 +1,148 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nassaurus v24 — Additional Character Import Acceptance</title>
+<style>
+  body{margin:0;background:#101820;color:#edf3f6;font:15px system-ui,sans-serif}
+  header{padding:16px 20px;background:#182630;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  select,button{padding:9px 12px;border-radius:8px;border:1px solid #50616d;background:#263944;color:#fff}
+  #stage{height:min(68vh,720px);min-height:360px}
+  #report{padding:12px 20px;white-space:pre-wrap;font:13px ui-monospace,monospace}
+  .ok{color:#72dda4}.bad{color:#ff9c9c}
+</style>
+<header>
+  <strong>Nassaurus v24 — Character Import</strong>
+  <label>Animation <select id="clip" disabled></select></label>
+  <button id="play" disabled>Play selected clip</button>
+  <span id="status">Loading catalog…</span>
+</header>
+<div id="stage"></div>
+<pre id="report">Waiting for acceptance checks…</pre>
+<script src="./animation_runtime_adapter.js"></script>
+<script src="./skinned_rig_runtime.js"></script>
+<script src="./character_catalog_runtime.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "./node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+
+const status = document.getElementById("status");
+const report = document.getElementById("report");
+const selector = document.getElementById("clip");
+const playButton = document.getElementById("play");
+const lines = [];
+function log(label, value) { lines.push(label + ": " + value); report.textContent = lines.join("\n"); }
+function fail(error) {
+  status.textContent = "Acceptance blocked";
+  status.className = "bad";
+  log("RESULT", "FAIL — " + String(error && error.stack || error));
+  window.__NASSAURUS_CHARACTER_IMPORT__ = {status:"FAIL",error:String(error)};
+}
+try {
+  const response = await fetch("../config/character_catalog.json");
+  if (!response.ok) throw new Error("character_catalog.json returned HTTP " + response.status);
+  const additions = await response.json();
+
+  // Harness-only base catalog. Production must supply its real existing catalog;
+  // this fixture proves that an old default remains unchanged after additive merge.
+  const base = {
+    default_character_id:"legacy_default",
+    characters:[{
+      character_id:"legacy_default",display_name:"Existing default",
+      asset_uri:"",asset_status:"ready",animation_clips:[]
+    }]
+  };
+  const catalog = window.NassaurusCharacterCatalog.mergeAdditiveCharacterCatalog(base, additions);
+  const selected = window.NassaurusCharacterCatalog.resolveSceneCharacter(
+    {character_id:"nassaurus_rigged_v1"}, catalog
+  );
+  if (catalog.default_character_id !== "legacy_default") throw new Error("Existing default was changed");
+  log("CATALOG", "PASS — additive character registered; legacy default preserved");
+  log("ASSET", selected.asset_uri + " (" + selected.asset_status + ")");
+
+  if (selected.asset_status !== "ready") {
+    throw new Error("Binary asset is still pending. Upload and validate " + selected.asset_uri);
+  }
+  const assetUrl = new URL("../../" + selected.asset_uri, location.href);
+  const loader = new GLTFLoader();
+  const gltf = await loader.loadAsync(assetUrl.href);
+  const rig = window.NassaurusSkinnedRigRuntime.inspectSkinnedRig({
+    root:gltf.scene,
+    nodeObjects:gltf.scene.children,
+    mapping:{},
+    requiredBones:[]
+  });
+  const skinned = [];
+  gltf.scene.traverse(object => { if (object.isSkinnedMesh) skinned.push(object); });
+  const boneCount = new Set(skinned.flatMap(mesh => mesh.skeleton.bones)).size;
+  if (!skinned.length || boneCount !== selected.joint_count) {
+    throw new Error("Expected skinned meshes and " + selected.joint_count + " joints; got meshes=" +
+      skinned.length + ", joints=" + boneCount);
+  }
+  if (gltf.animations.length !== selected.animation_clips.length) {
+    throw new Error("Animation count mismatch: expected " + selected.animation_clips.length +
+      ", got " + gltf.animations.length);
+  }
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9db7c7);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x52606a,2));
+  const light = new THREE.DirectionalLight(0xffffff,2.5);
+  light.position.set(4,8,6); scene.add(light);
+  const camera = new THREE.PerspectiveCamera(35,1,0.1,100);
+  camera.position.set(0,2.2,6); camera.lookAt(0,1,0);
+  const renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  document.getElementById("stage").appendChild(renderer.domElement);
+  const resize = () => {
+    const box = document.getElementById("stage").getBoundingClientRect();
+    renderer.setSize(box.width,box.height);
+    camera.aspect = box.width/box.height; camera.updateProjectionMatrix();
+  };
+  resize(); addEventListener("resize",resize);
+  gltf.scene.position.set(0,0,0); scene.add(gltf.scene);
+  const box = new THREE.Box3().setFromObject(gltf.scene);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  gltf.scene.position.sub(center);
+  const scale = 2.4 / Math.max(size.y,0.001);
+  gltf.scene.scale.setScalar(scale);
+  const runtime = window.NassaurusAnimationRuntime.createAnimationRuntime(THREE,{
+    root:gltf.scene,animations:gltf.animations
+  });
+  const clipByName = new Map(gltf.animations.map((clip,index)=>[clip.name,index]));
+  for (const declared of selected.animation_clips) {
+    if (!clipByName.has(declared.name)) throw new Error("Missing animation clip: " + declared.name);
+    const option = document.createElement("option");
+    option.value = String(clipByName.get(declared.name)); option.textContent = declared.name;
+    selector.appendChild(option);
+  }
+  function play(index) {
+    const clip = gltf.animations[index];
+    runtime.applyFrame({valid:true,commands:[{
+      animation_index:index,time_seconds:0,weight:1,duration_seconds:clip.duration
+    }]});
+    runtime.mixer.timeScale = 1;
+  }
+  selector.disabled = false; playButton.disabled = false;
+  playButton.addEventListener("click",()=>play(Number(selector.value)));
+  selector.addEventListener("change",()=>play(Number(selector.value)));
+  play(0);
+  const clock = new THREE.Clock();
+  function frame() { requestAnimationFrame(frame); runtime.mixer.update(clock.getDelta()); renderer.render(scene,camera); }
+  frame();
+  status.textContent = "Structural + animation checks passed";
+  status.className = "ok";
+  log("SKINNED MESHES", skinned.length);
+  log("JOINTS", boneCount);
+  log("ANIMATION CLIPS", gltf.animations.length);
+  log("GLTF LOADER", "PASS");
+  log("ANIMATION MIXER", "PASS — clip selector active");
+  log("VISUAL REVIEW", "Manual review required for all clips");
+  log("RESULT", "PASS — structural/browser checks only");
+  window.__NASSAURUS_CHARACTER_IMPORT__ = {
+    status:"PASS",character_id:selected.character_id,
+    skinned_mesh_count:skinned.length,joint_count:boneCount,
+    animation_count:gltf.animations.length
+  };
+} catch (error) { fail(error); }
+</script>
