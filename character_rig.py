@@ -258,6 +258,8 @@ GESTURE_OFFSETS = {
     "lean_back": {"head": -8, "left_upper_arm": 12,
                   "right_upper_arm": -12},
     "shoulder_bounce": {"left_upper_arm": 20, "right_upper_arm": -20},
+    "walking": {"left_thigh": 28, "right_thigh": -28, "left_shin": -18,
+                "right_shin": 18, "left_upper_arm": -22, "right_upper_arm": 22},
     "subtle_nod": {"head": 5},
 }
 
