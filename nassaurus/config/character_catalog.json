@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "default_character_id": "__KEEP_EXISTING_PROJECT_DEFAULT__",
+  "characters": [
+    {
+      "character_id": "nassaurus_rigged_v1",
+      "display_name": "Nassaurus Rigged — Additional Character",
+      "asset_uri": "characters/nassaurus_rigged_v1/character.glb",
+      "asset_status": "pending_binary_upload",
+      "source": "user_uploaded_glb",
+      "joint_count": 24,
+      "mesh_count": 1,
+      "skin_count": 1,
+      "animation_clips": [
+        {
+          "id": "idle",
+          "name": "Idle",
+          "duration_seconds": 3,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "name": "Walk",
+          "duration_seconds": 1,
+          "loop": true
+        },
+        {
+          "id": "run",
+          "name": "Run",
+          "duration_seconds": 0.66,
+          "loop": true
+        },
+        {
+          "id": "jump",
+          "name": "Jump",
+          "duration_seconds": 1.2,
+          "loop": false
+        },
+        {
+          "id": "wave",
+          "name": "Wave",
+          "duration_seconds": 1.6,
+          "loop": false
+        },
+        {
+          "id": "dance",
+          "name": "Dance",
+          "duration_seconds": 2,
+          "loop": true
+        },
+        {
+          "id": "punch",
+          "name": "Punch",
+          "duration_seconds": 0.9,
+          "loop": false
+        },
+        {
+          "id": "kick",
+          "name": "Kick",
+          "duration_seconds": 1.1,
+          "loop": false
+        },
+        {
+          "id": "crouch_idle",
+          "name": "Crouch idle",
+          "duration_seconds": 2,
+          "loop": true
+        },
+        {
+          "id": "victory",
+          "name": "Victory",
+          "duration_seconds": 1.4,
+          "loop": false
+        },
+        {
+          "id": "zombie_walk",
+          "name": "Zombie walk",
+          "duration_seconds": 1.8,
+          "loop": true
+        },
+        {
+          "id": "fall_down",
+          "name": "Fall down",
+          "duration_seconds": 1.6,
+          "loop": false
+        }
+      ],
+      "rig_notes": {
+        "named_joint_count": 24,
+        "facial_morph_targets": 0,
+        "tail_joint": false,
+        "jaw_joint": false
+      }
+    }
+  ]
+}
