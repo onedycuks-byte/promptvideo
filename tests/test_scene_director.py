@@ -50,6 +50,13 @@ class SceneDirectorTests(unittest.TestCase):
         self.assertGreater(bimo["x"], 0.0)
         self.assertLess(jaka["x"], 0.0)
 
+    def test_camera_crossfades_character_visibility_during_shot_transition(self):
+        state = camera_at(build_shot_plan(DIALOGUE), 1.9)
+        self.assertGreater(state["visibility"]["BIMO"], 0.0)
+        self.assertGreater(state["visibility"]["JAKA"], 0.0)
+        self.assertLessEqual(state["visibility"]["BIMO"], 1.0)
+        self.assertLessEqual(state["visibility"]["JAKA"], 1.0)
+
     def test_invalid_timeline_rejected(self):
         with self.assertRaises(ValueError):
             build_shot_plan(((2, 1, "BIMO", "bad"),))
