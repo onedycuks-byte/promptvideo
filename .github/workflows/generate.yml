@@ -7,6 +7,11 @@ on:
         description: "Nomor video (1-4)"
         required: false
         default: "1"
+      publish_facebook:
+        description: "Publikasikan MP4 ke Facebook Page setelah render"
+        required: true
+        type: boolean
+        default: false
 permissions:
   contents: read
 
@@ -72,6 +77,44 @@ jobs:
 
       - name: Validate MP4 output
         run: python mp4_validation.py output/*.mp4 --width 1080 --height 1920 --min-duration 20
+
+      - name: Publish MP4 to Facebook Page
+        if: ${{ inputs.publish_facebook == true }}
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_API_VERSION: "v27.0"
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${FB_PAGE_ID:-}" ] || [ -z "${FB_PAGE_ACCESS_TOKEN:-}" ]; then
+            echo "FB_PAGE_ID atau FB_PAGE_ACCESS_TOKEN belum dikonfigurasi di GitHub Secrets."
+            exit 1
+          fi
+
+          mapfile -t VIDEOS < <(find output -maxdepth 1 -type f -name '*.mp4' -print | sort)
+          if [ "${#VIDEOS[@]}" -ne 1 ]; then
+            echo "Diharapkan tepat satu MP4, ditemukan ${#VIDEOS[@]}."
+            exit 1
+          fi
+
+          echo "Mengunggah ${VIDEOS[0]} ke Facebook Page..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://graph-video.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/videos" \
+            -F "source=@${VIDEOS[0]};type=video/mp4" \
+            -F "description=Video terbaru dari PromptVideo Auto" \
+            -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
+            -o facebook-publish-response.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("facebook-publish-response.json").read_text())
+          video_id = result.get("id")
+          if not video_id:
+              raise SystemExit("Facebook tidak mengembalikan ID video: " + json.dumps(result))
+          print(f"Facebook menerima video. Video ID: {video_id}")
+          PY
 
       - name: Upload MP4 artifact
         if: always()
