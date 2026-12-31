@@ -333,12 +333,9 @@ async def main():
     # Dialogue subtitles are kept as an SRT sidecar in work/ for editing.
     # The SVG compositor already draws the designed on-screen caption panel;
     # burning the full SRT here duplicates it and can cover the characters.
-    video_filter = (
-        f"scale={W}:{H},"
-        f"zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':"
-        f"y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},"
-        "format=yuv420p"
-    )
+    # Camera framing and transitions are authored per-frame by scene_director;
+    # do not add a second global zoom that fights the planned virtual camera.
+    video_filter = f"scale={W}:{H},format=yuv420p"
     subprocess.run([
         "ffmpeg", "-y", "-framerate", str(animation_fps), "-i", str(FRAMES / "frame_%06d.jpg"),
         "-t", str(duration), "-r", str(FPS), "-vf", video_filter,
