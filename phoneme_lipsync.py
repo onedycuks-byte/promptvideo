@@ -100,6 +100,68 @@ def viseme_at(timeline, elapsed_seconds: float) -> dict:
     }
 
 
+def build_viseme_timeline_from_words(word_timeline: Tuple[dict, ...]) -> Tuple[dict, ...]:
+    """Subdivide actual TTS word intervals into grapheme-based visemes.
+
+    Word start/end values are absolute seconds from Edge TTS. Each word's
+    graphemes are fitted only inside that word's measured interval.
+    """
+    if word_timeline is None:
+        raise TypeError("word_timeline must be an iterable of word dictionaries")
+    result = []
+    previous_start = -1.0
+    for index, word in enumerate(word_timeline):
+        if not isinstance(word, dict):
+            raise TypeError(f"word {index} must be a dictionary")
+        text = word.get("text")
+        start, end = word.get("start"), word.get("end")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"word {index} requires non-empty text")
+        if not isinstance(start, (int, float)) or not isinstance(end, (int, float)):
+            raise ValueError(f"word {index} requires numeric start/end")
+        if not math.isfinite(start) or not math.isfinite(end) or start < 0 or end <= start:
+            raise ValueError(f"word {index} has invalid time range")
+        if start < previous_start:
+            raise ValueError("word timeline must be ordered by start time")
+        previous_start = start
+        tokens = _tokenize(text)
+        if not tokens:
+            continue
+        duration = end - start
+        total_weight = sum(token.weight for token in tokens)
+        cursor = float(start)
+        for token_index, token in enumerate(tokens):
+            token_start = cursor
+            cursor = float(end) if token_index == len(tokens) - 1 else cursor + duration * token.weight / total_weight
+            result.append({
+                **asdict(token),
+                "start": token_start,
+                "end": cursor,
+                "word": text,
+                "speaker": word.get("speaker", ""),
+            })
+    return tuple(result)
+
+
+def viseme_from_word_timeline(word_timeline, time_seconds: float, speaker: str = "") -> dict:
+    """Find the viseme at an absolute timestamp, respecting word gaps and speaker."""
+    if not math.isfinite(time_seconds):
+        raise ValueError("time_seconds must be finite")
+    active = next((
+        item for item in word_timeline
+        if item["start"] <= time_seconds < item["end"]
+        and (not speaker or item.get("speaker", "") == speaker)
+    ), None)
+    if active is None:
+        return {"symbol": "REST", "mouth_shape": "closed", "mouth_open": 0.0}
+    return {
+        "symbol": active["symbol"],
+        "mouth_shape": active["mouth_shape"],
+        "mouth_open": active["mouth_open"],
+        "word": active.get("word", ""),
+    }
+
+
 def viseme_for_text_time(text: str, elapsed_seconds: float, duration_seconds: float) -> dict:
     """Convenience lookup for one point in a dialogue line."""
     return viseme_at(build_viseme_timeline(text, duration_seconds), elapsed_seconds)
