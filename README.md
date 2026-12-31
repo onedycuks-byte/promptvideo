@@ -102,3 +102,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Hasilnya menyediakan state bicara, ekspresi, pose, serta transformasi setiap bagian tubuh untuk kedua karakter.
 - Modul ini hanya menghasilkan data timeline; tidak membuat gambar, audio, atau video.
 - Pengujian otomatis mencakup validasi dialog, pergantian pembicara, jeda, dan komposisi karakter.
+
+
+## Scene Director
+
+- scene_director.py membuat rencana shot dari timeline dialog.
+- Mendukung two-shot, speaker close-up, dan reaction shot untuk Bimo/Jaka.
+- camera_at() menghitung skala dan posisi kamera dengan transisi easing menuju shot berikutnya.
+- Seluruh keluaran berupa metadata; tidak ada proses render gambar, audio, atau video.
+- Pengujian otomatis memeriksa urutan shot, fokus karakter, lookup waktu, dan interpolasi kamera.
