@@ -6,6 +6,7 @@ on:
       - develop/phase-1-video-engine
     paths:
       - ".github/workflows/render-preview-once.yml"
+      - "generate.py"
 
 permissions:
   contents: read
@@ -31,6 +32,8 @@ jobs:
       - name: Render sample video
         env:
           VIDEO_SLOT: "1"
+          VIDEO_TOPIC_INDEX: "0"
+          ANIMATION_FPS: "24"
           VIDEO_WIDTH: "1080"
           VIDEO_HEIGHT: "1920"
           VIDEO_FPS: "24"
