@@ -91,3 +91,20 @@ test("requires Three.js and loaded glTF inputs", () => {
   const { THREE } = fakeThree();
   assert.throws(() => createAnimationRuntime(THREE, { root: {} }), AnimationRuntimeAdapterError);
 });
+
+test("holds a clip on its final sampled pose without wrapping to the first frame", () => {
+  const { THREE, mixers } = fakeThree();
+  const runtime = createAnimationRuntime(THREE, { root: {}, animations: [{ name: "jump", duration: 1.2 }] });
+  const result = runtime.applyFrame(frame([
+    { animation_index: 0, time_seconds: 1.2, weight: 1, duration_seconds: 1.2, hold: true }
+  ]));
+  const action = mixers[0].cache.get(runtime ? { name: "jump", duration: 1.2 } : null);
+  const held = result.held_animation_indices;
+  assert.deepEqual(held, [0]);
+  const actualAction = [...mixers[0].cache.values()][0];
+  assert.equal(actualAction.paused, true);
+  assert.ok(actualAction.time < 1.2);
+  assert.ok(actualAction.time > 1.19);
+  runtime.applyFrame(frame([{ animation_index: 0, time_seconds: 0.2, weight: 1 }]));
+  assert.equal(actualAction.paused, false);
+});
