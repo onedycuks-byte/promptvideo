@@ -5,7 +5,7 @@
       "character_id": "nassaurus_rigged_v1",
       "display_name": "Nassaurus Rigged — Additional Character",
       "asset_uri": "characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb",
-      "asset_status": "pending_binary_validation",
+      "asset_status": "pending_visual_review",
       "source": "user_uploaded_glb",
       "joint_count": 24,
       "mesh_count": 1,
