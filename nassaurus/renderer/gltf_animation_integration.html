@@ -15,8 +15,16 @@ try {
   const animatedNode = root.getObjectByName("AnimatedRoot");
   const x = animatedNode.position.x;
   if (Math.abs(x-0.5)>0.0001) throw new Error("Expected animated node x=0.5, got "+x);
+  const holdResult = runtime.applyFrame({valid:true,commands:[{animation_index:0,time_seconds:1,weight:1,duration_seconds:1,hold:true}]});
+  const heldX = animatedNode.position.x;
+  const heldAction = runtime.mixer.existingAction ? runtime.mixer.existingAction : null;
+  if (Math.abs(heldX-1)>0.001) throw new Error("Expected held final pose x≈1, got "+heldX);
+  if (holdResult.held_animation_indices[0] !== 0) throw new Error("Expected animation 0 to be held");
+  runtime.applyFrame({valid:true,commands:[{animation_index:0,time_seconds:0.25,weight:1,duration_seconds:1}]});
+  const resumedX = animatedNode.position.x;
+  if (Math.abs(resumedX-0.25)>0.001) throw new Error("Expected resumed pose x=0.25, got "+resumedX);
   runtime.dispose();
-  window.__NASSAURUS_GLTF_TEST__ = {status:"PASS",animation_count:gltf.animations.length,clip_name:gltf.animations[0].name,animated_node_x:x,result};
+  window.__NASSAURUS_GLTF_TEST__ = {status:"PASS",animation_count:gltf.animations.length,clip_name:gltf.animations[0].name,animated_node_x:x,held_final_pose_x:heldX,resumed_pose_x:resumedX,result,holdResult};
 } catch (error) {
   window.__NASSAURUS_GLTF_TEST__ = {status:"FAIL",error:String(error && error.stack || error)};
 }
