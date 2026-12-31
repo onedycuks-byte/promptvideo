@@ -237,10 +237,13 @@ async def make_dialogue(title, narration, captions, output_path):
     with concat_path.open("w", encoding="utf-8") as concat:
         for index, (speaker, text, voice) in enumerate(turns, start=1):
             segment = WORK / f"dialogue_{index}.mp3"
-            await edge_tts.Communicate(text, voice=voice, rate="+0%", volume="+0%").save(str(segment))
+            boundaries = await save_tts_segment_with_boundaries(text, voice, segment)
             segment_duration = probe_duration(segment)
             concat.write(f"file '{segment.resolve()}'\n")
             timeline.append((cursor, cursor + segment_duration, speaker, text))
+            word_timeline.extend(normalize_word_boundaries(
+                boundaries, segment_duration, timeline_start=cursor, speaker=speaker
+            ))
             cursor += segment_duration
     with subtitle_path.open("w", encoding="utf-8") as srt:
         for index, (start, end, speaker, text) in enumerate(timeline, start=1):
