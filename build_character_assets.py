@@ -17,13 +17,15 @@ SKIN = "#E0A477"
 def layer_markup(key: str, palette: dict) -> str:
     shirt, shorts, hair = palette["shirt"], palette["shorts"], palette["hair"]
     shapes = {
-        "left_leg_back": f'<path d="M455 635 Q420 740 425 840 L465 850 L485 675Z" fill="{shorts}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
-        "right_leg_back": f'<path d="M545 635 Q580 740 575 840 L535 850 L515 675Z" fill="{shorts}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
-        "left_arm_back": f'<path d="M425 440 Q350 455 305 565 L345 590 Q400 525 455 510Z" fill="{SKIN}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
-        "right_arm_back": f'<path d="M575 440 Q650 455 695 565 L655 590 Q600 525 545 510Z" fill="{SKIN}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
+        "left_leg_back": f'<path d="M455 635 Q430 690 450 755 L490 755 Q485 690 485 675Z" fill="{shorts}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
+        "right_leg_back": f'<path d="M545 635 Q570 690 550 755 L510 755 Q515 690 515 675Z" fill="{shorts}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
+        "left_shin": f'<path d="M450 750 Q430 800 425 850 L465 858 Q480 810 490 750Z" fill="{shorts}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
+        "right_shin": f'<path d="M550 750 Q570 800 575 850 L535 858 Q520 810 510 750Z" fill="{shorts}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
+        "left_arm_back": f'<path d="M425 440 Q380 455 350 505 L375 530 Q410 495 455 475Z" fill="{SKIN}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
+        "right_arm_back": f'<path d="M575 440 Q620 455 650 505 L625 530 Q590 495 545 475Z" fill="{SKIN}" stroke="{INK}" stroke-width="15" stroke-linejoin="round"/>',
         "torso": f'<path d="M425 425 Q500 390 575 425 L615 650 Q500 690 385 650Z" fill="{shirt}" stroke="{INK}" stroke-width="18" stroke-linejoin="round"/>',
-        "left_arm_front": f'<path d="M425 445 Q360 490 335 600" fill="none" stroke="{SKIN}" stroke-width="38" stroke-linecap="round"/><path d="M425 445 Q360 490 335 600" fill="none" stroke="{INK}" stroke-width="15" stroke-linecap="round"/>',
-        "right_arm_front": f'<path d="M575 445 Q640 490 665 600" fill="none" stroke="{SKIN}" stroke-width="38" stroke-linecap="round"/><path d="M575 445 Q640 490 665 600" fill="none" stroke="{INK}" stroke-width="15" stroke-linecap="round"/>',
+        "left_arm_front": f'<path d="M350 505 Q330 550 335 600" fill="none" stroke="{SKIN}" stroke-width="38" stroke-linecap="round"/><path d="M350 505 Q330 550 335 600" fill="none" stroke="{INK}" stroke-width="15" stroke-linecap="round"/><ellipse cx="333" cy="615" rx="25" ry="30" fill="{SKIN}" stroke="{INK}" stroke-width="12"/><path d="M315 603 L303 585 M328 600 L322 578 M342 601 L345 580" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round"/>',
+        "right_arm_front": f'<path d="M650 505 Q670 550 665 600" fill="none" stroke="{SKIN}" stroke-width="38" stroke-linecap="round"/><path d="M650 505 Q670 550 665 600" fill="none" stroke="{INK}" stroke-width="15" stroke-linecap="round"/><ellipse cx="667" cy="615" rx="25" ry="30" fill="{SKIN}" stroke="{INK}" stroke-width="12"/><path d="M685 603 L697 585 M672 600 L678 578 M658 601 L655 580" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round"/>',
         "head_base": f'<ellipse cx="500" cy="330" rx="155" ry="165" fill="{SKIN}" stroke="{INK}" stroke-width="18"/>',
         "ears": f'<circle cx="348" cy="355" r="32" fill="{SKIN}" stroke="{INK}" stroke-width="12"/><circle cx="652" cy="355" r="32" fill="{SKIN}" stroke="{INK}" stroke-width="12"/>',
         "eyes": f'<ellipse cx="445" cy="335" rx="18" ry="25" fill="{INK}"/><ellipse cx="555" cy="335" rx="18" ry="25" fill="{INK}"/>',
