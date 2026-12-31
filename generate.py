@@ -10,6 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import edge_tts
 from tts_word_timing import normalize_word_boundaries
+from character_frame_renderer import build_frame_svg, render_frame_png
 
 # Render settings can be overridden with environment variables.
 W = int(os.getenv("VIDEO_WIDTH", "1080"))
