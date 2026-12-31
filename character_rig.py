@@ -112,6 +112,22 @@ POSE_LIBRARY: Dict[str, PoseClip] = {
         Keyframe(1.5, {"head": -2, "left_upper_arm": 48, "left_forearm": -28,
                        "right_upper_arm": -48, "right_forearm": 28}),
     )),
+    "thinking": PoseClip("thinking", 2.0, (
+        Keyframe(0.0, {"head": 12, "left_upper_arm": 12, "left_forearm": -18,
+                       "right_upper_arm": -38, "right_forearm": -62}),
+        Keyframe(1.0, {"head": 18, "left_upper_arm": 14, "left_forearm": -22,
+                       "right_upper_arm": -42, "right_forearm": -68}),
+        Keyframe(2.0, {"head": 12, "left_upper_arm": 12, "left_forearm": -18,
+                       "right_upper_arm": -38, "right_forearm": -62}),
+    )),
+    "laughing": PoseClip("laughing", 0.8, (
+        Keyframe(0.0, {"head": -4, "left_upper_arm": 18, "right_upper_arm": -18,
+                       "left_forearm": -12, "right_forearm": 12}),
+        Keyframe(0.4, {"head": 5, "left_upper_arm": 25, "right_upper_arm": -25,
+                       "left_forearm": -20, "right_forearm": 20}),
+        Keyframe(0.8, {"head": -4, "left_upper_arm": 18, "right_upper_arm": -18,
+                       "left_forearm": -12, "right_forearm": 12}),
+    )),
     "walking": PoseClip("walking", 1.0, (
         Keyframe(0.0, {"head": 0, "left_thigh": 28, "right_thigh": -28,
                        "left_shin": -18, "right_shin": 18, "left_upper_arm": -22,
