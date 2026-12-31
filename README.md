@@ -148,3 +148,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Intensitas gerak mengikuti nilai acting intensity dari Dialogue Timeline; saat intensitas nol, komposisi kembali ke pose utama tanpa secondary motion.
 - Profil idle, questioning, explaining, listening, encouraging, thinking, laughing, dan walking memiliki pola gerak berbeda.
 - Perubahan ini hanya menghasilkan transformasi rig. Tidak membuat gambar, audio, atau video.
+
+
+## Phase 18 — Facial Animation Engine
+
+- Modul `facial_animation.py` menghitung kedipan mata deterministik, arah pandang ke lawan bicara/kamera/atas/bawah, serta gerak alis berdasarkan emosi.
+- Mulut memiliki metadata bentuk `closed`, `open`, `wide`, `smile`, dan `laugh`; mulut bergerak hanya ketika karakter sedang berbicara.
+- Intensitas akting mengatur kekuatan arah pandang dan ekspresi. Data wajah terintegrasi ke `timeline_engine.py` dan `character_composer.py`.
+- Lipsync masih ritmis berbasis waktu dialog, bukan sinkronisasi fonem dari audio.
+- Seluruh perubahan berupa metadata dan tes unit. Workflow validasi tidak membuat gambar, audio, atau MP4.
