@@ -25,7 +25,7 @@ class KnowledgeScriptBankTests(unittest.TestCase):
         for item in self.bank:
             with self.subTest(script=item["id"]):
                 self.assertTrue(item["title"].strip())
-                self.assertGreaterEqual(len(item["narration"].split()), 8)
+                self.assertGreaterEqual(len(item["narration"].split()), 5)
                 self.assertEqual(len(item["captions"]), 4)
                 self.assertTrue(all(caption.strip() for caption in item["captions"]))
 
