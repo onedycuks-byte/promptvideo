@@ -41,9 +41,15 @@ def compile_clip_registry(data: dict[str, Any]) -> dict[str, Any]:
         tags = clip.get("tags", [])
         if not isinstance(tags, list) or any(not isinstance(t, str) or not t.strip() for t in tags):
             raise ClipRegistryError(f"{cid}: tags must be a list of non-empty strings")
+        animation_clip_id = clip.get("animation_clip_id")
+        if animation_clip_id is not None and (
+            not isinstance(animation_clip_id, str) or not animation_clip_id.strip()
+        ):
+            raise ClipRegistryError(f"{cid}: animation_clip_id must be a non-empty string when supplied")
         entries[(actor, action)] = {"id": cid, "character_id": actor, "action": action,
                                     "asset_ref": asset, "duration_seconds": duration,
-                                    "loop": loop, "tags": list(tags)}
+                                    "loop": loop, "tags": list(tags),
+                                    "animation_clip_id": animation_clip_id}
     fallback = data.get("fallbacks", {})
     if not isinstance(fallback, dict):
         raise ClipRegistryError("fallbacks must be an object")
