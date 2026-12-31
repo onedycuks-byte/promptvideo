@@ -91,6 +91,7 @@ def frame_at(
                 pose_name=pose,
                 time_seconds=time_seconds,
                 expression_name=expression,
+                motion_intensity=acting.intensity,
             ),
         }
     return TimelineFrame(float(time_seconds), frame_number, composed)
