@@ -39,7 +39,7 @@ def audit_character_assets(root: str | Path) -> dict[str, Any]:
             "character_id": character_id,
             "asset_kind_declared": "2d_svg_layers",
             "layer_count": len(layer_results),
-            "required_layers_present": len(layer_results) - len(required_missing),
+            "required_layers_present": sum(1 for x in layer_results if x["required"] and x["exists"]),
             "required_layers_missing": required_missing,
             "model_files": model_files,
             "status": "READY_2D" if not required_missing else "MISSING_2D_ASSETS",
