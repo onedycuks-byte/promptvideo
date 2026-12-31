@@ -49,6 +49,8 @@ def render_svg(
     time_seconds: float = 0.0,
     expression_name: str = "neutral",
     asset_root: Optional[Path] = None,
+    motion_intensity: float = 1.0,
+    facial_state: Optional[dict] = None,
 ) -> str:
     """Return a complete SVG character composition from generated layer files.
 
@@ -77,6 +79,29 @@ def render_svg(
         if not path.is_file():
             if layer.get("required", True):
                 raise FileNotFoundError(f"required character layer not found: {path}")
+            continue
+
+        if layer["key"] == "mouth":
+            face = composition["face"]
+            mouth = ET.SubElement(root, _tag("g"), {
+                "id": "mouth",
+                "data-mouth-shape": str(face.get("mouth_shape", "closed")),
+                "data-mouth-open": f'{float(face.get("mouth_open", 0.0)):.3f}',
+            })
+            opening = max(0.0, min(1.0, float(face.get("mouth_open", 0.0))))
+            if opening > 0.08:
+                ET.SubElement(mouth, _tag("ellipse"), {
+                    "cx": "500", "cy": "410",
+                    "rx": str(18 + 20 * opening),
+                    "ry": str(5 + 28 * opening),
+                    "fill": "#692A2B", "stroke": "#372B26", "stroke-width": "9",
+                })
+            else:
+                ET.SubElement(mouth, _tag("path"), {
+                    "d": "M455 405 Q500 440 545 405",
+                    "fill": "none", "stroke": "#783D39",
+                    "stroke-width": "13", "stroke-linecap": "round",
+                })
             continue
 
         source_root = ET.parse(path).getroot()
