@@ -153,7 +153,7 @@ def build_frame_svg(
             time_seconds, pose,
             intensity=pose_data["composition"].get("motion_intensity", 1.0),
         )
-        shake_x, shake_y = camera_shake_at(time_seconds, expression, pose_data["composition"].get("motion_intensity", 1.0)) if name == speaker else (0.0, 0.0)
+        shake_x, shake_y = camera_shake_at(time_seconds - active[0], expression, pose_data["composition"].get("motion_intensity", 1.0)) if name == speaker else (0.0, 0.0)
         translate_x = centers[name] - 500 * scale + camera.get("x", 0.0) * width + shake_x
         translate_y = 650 + camera.get("y", 0.0) * height + 1000 * scale * (1.0 - squash_y) + shake_y
         wrapper = _add(root, "g", {
