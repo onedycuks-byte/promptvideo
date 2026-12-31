@@ -130,7 +130,7 @@ def render_svg(
             })
             opening = max(0.0, min(1.0, float(face.get("mouth_open", 0.0))))
             shape = str(face.get("mouth_shape", "closed")).casefold()
-            if shape in ("closed", "smile") or opening <= 0.04:
+            if shape == "closed" or opening <= 0.04:
                 curve = "M455 405 Q500 440 545 405" if shape == "smile" else "M462 414 Q500 420 538 414"
                 ET.SubElement(mouth, _tag("path"), {
                     "d": curve, "fill": "none", "stroke": "#783D39",
@@ -144,6 +144,7 @@ def render_svg(
                     "open": (20 + 18 * opening, 8 + 27 * opening),
                     "round": (12 + 15 * opening, 14 + 24 * opening),
                     "teeth": (25 + 15 * opening, 5 + 12 * opening),
+                    "smile": (24 + 14 * opening, 3 + 9 * opening),
                     "slightly_open": (22 + 12 * opening, 4 + 8 * opening),
                     "laugh": (28 + 18 * opening, 12 + 23 * opening),
                 }
