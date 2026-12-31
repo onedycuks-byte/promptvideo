@@ -27,6 +27,19 @@ class CharacterComposerTests(unittest.TestCase):
             listening["parts"]["head"]["transform"],
         )
 
+    def test_primary_pose_blends_in_with_motion_intensity(self):
+        idle = compose_character("BIMO", "idle", 0.6, motion_intensity=1.0)
+        faded = compose_character("BIMO", "explaining", 0.6, motion_intensity=0.0)
+        active = compose_character("BIMO", "explaining", 0.6, motion_intensity=1.0)
+        self.assertEqual(
+            faded["parts"]["left_upper_arm"]["transform"],
+            idle["parts"]["left_upper_arm"]["transform"],
+        )
+        self.assertNotEqual(
+            active["parts"]["left_upper_arm"]["transform"],
+            faded["parts"]["left_upper_arm"]["transform"],
+        )
+
     def test_expression_is_separate_from_pose(self):
         neutral = compose_character("BIMO", "idle", expression_name="neutral")
         happy = compose_character("BIMO", "idle", expression_name="happy")
