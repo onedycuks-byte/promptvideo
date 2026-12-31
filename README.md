@@ -66,3 +66,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Pose menggunakan keyframe sudut sendi yang dapat diinterpolasi dan di-loop.
 - Preset ekspresi mencakup neutral, curious, concerned, surprised, encouraging, sad, dan happy.
 - Semua ini masih berupa blueprint data dan fungsi matematika; belum dihubungkan ke renderer dan tidak menghasilkan gambar atau video.
+
+
+## Character Asset Manifest
+
+- `character_assets.py` menetapkan daftar layer PNG transparan yang dibutuhkan untuk Bimo dan Jaka, termasuk urutan gambar dari belakang ke depan.
+- Setiap layer memiliki titik pivot dan nama anchor untuk penyambungan ke rig.
+- Kepala, mata, alis, mulut, rambut, badan, lengan, kaki, dan sandal direncanakan sebagai layer terpisah.
+- Folder aset dipisahkan per karakter; warna baju Bimo dan Jaka dikunci melalui palet masing-masing.
+- Manifest divalidasi otomatis. File PNG final belum dibuat dan renderer belum diubah.
