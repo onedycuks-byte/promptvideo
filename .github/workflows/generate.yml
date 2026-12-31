@@ -1,6 +1,12 @@
 name: PromptVideo Auto
 
 on:
+  schedule:
+    # Empat kali sehari: 07.00, 12.00, 16.00, 20.00 WIB (UTC 00, 05, 09, 13)
+    - cron: "0 0 * * *"
+    - cron: "0 5 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch:
     inputs:
       slot:
@@ -8,21 +14,22 @@ on:
         required: false
         default: "1"
       publish_facebook:
-        description: "Publikasikan MP4 ke Facebook Page setelah render"
+        description: "Publikasikan ke Facebook Reels dan Page setelah render"
         required: true
         type: boolean
         default: false
+
 permissions:
   contents: read
 
 concurrency:
-  group: promptvideo-render-${{ github.ref }}
+  group: promptvideo-render-${{ github.ref }}-${{ github.event.schedule || inputs.slot || 'scheduled' }}
   cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,11 +60,14 @@ jobs:
           else
             HOUR=$(date -u +%H)
             case "$HOUR" in
-              23) VALUE=1 ;;
+              00) VALUE=1 ;;
               05) VALUE=2 ;;
               09) VALUE=3 ;;
-              12) VALUE=4 ;;
-              *) VALUE=1 ;;
+              13) VALUE=4 ;;
+              *)
+                echo "Jadwal UTC tidak dikenali: $HOUR"
+                exit 1
+                ;;
             esac
           fi
           if ! [[ "$VALUE" =~ ^[1-4]$ ]]; then
@@ -81,8 +91,8 @@ jobs:
       - name: Validate MP4 output
         run: python mp4_validation.py output/*.mp4 --width 1080 --height 1920 --min-duration 20
 
-      - name: Publish MP4 to Facebook Page
-        if: ${{ inputs.publish_facebook == true }}
+      - name: Publish MP4 to Facebook Reels and Page
+        if: ${{ github.event_name == 'schedule' || inputs.publish_facebook == true }}
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
@@ -100,23 +110,84 @@ jobs:
             echo "Diharapkan tepat satu MP4, ditemukan ${#VIDEOS[@]}."
             exit 1
           fi
+          VIDEO="${VIDEOS[0]}"
+          FILE_SIZE=$(stat -c%s "$VIDEO")
+          TITLE="PromptVideo - $(basename "$VIDEO" .mp4)"
 
-          echo "Mengunggah ${VIDEOS[0]} ke Facebook Page..."
+          echo "Memulai unggahan Facebook Reels..."
           curl --fail-with-body --silent --show-error \
-            -X POST "https://graph-video.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/videos" \
-            -F "source=@${VIDEOS[0]};type=video/mp4" \
-            -F "description=Video terbaru dari PromptVideo Auto" \
+            -X POST "https://graph.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/video_reels" \
+            -F "upload_phase=start" \
             -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
-            -o facebook-publish-response.json
+            -o facebook-reel-start.json
+
+          REEL_ID=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("facebook-reel-start.json").read_text())
+          video_id = data.get("video_id")
+          if not video_id:
+              raise SystemExit("Meta tidak mengembalikan video_id: " + json.dumps(data))
+          print(video_id)
+          PY
+          )
+
+          echo "Mengunggah file Reel (ID: $REEL_ID)..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://rupload.facebook.com/video-upload/${REEL_ID}" \
+            -H "Authorization: OAuth ${FB_PAGE_ACCESS_TOKEN}" \
+            -H "offset: 0" \
+            -H "file_size: ${FILE_SIZE}" \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary "@${VIDEO}" \
+            -o facebook-reel-upload.json
 
           python - <<'PY'
           import json
           from pathlib import Path
-          result = json.loads(Path("facebook-publish-response.json").read_text())
-          video_id = result.get("id")
+          data = json.loads(Path("facebook-reel-upload.json").read_text())
+          if data.get("success") is False:
+              raise SystemExit("Unggah file Reel gagal: " + json.dumps(data))
+          print("File Reel berhasil dikirim ke Meta.")
+          PY
+
+          echo "Menerbitkan Reel..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://graph.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/video_reels" \
+            -F "upload_phase=finish" \
+            -F "video_id=${REEL_ID}" \
+            -F "video_state=PUBLISHED" \
+            -F "title=${TITLE}" \
+            -F "description=Video terbaru dari PromptVideo Auto #Reels" \
+            -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
+            -o facebook-reel-publish.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("facebook-reel-publish.json").read_text())
+          if data.get("success") is not True:
+              raise SystemExit("Meta belum mengonfirmasi publikasi Reel: " + json.dumps(data))
+          print("Meta menerima permintaan publikasi Reel.")
+          PY
+
+          echo "Mengunggah salinan video ke Facebook Page..."
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://graph-video.facebook.com/${FB_API_VERSION}/${FB_PAGE_ID}/videos" \
+            -F "source=@${VIDEO};type=video/mp4" \
+            -F "title=${TITLE}" \
+            -F "description=Video terbaru dari PromptVideo Auto" \
+            -F "access_token=${FB_PAGE_ACCESS_TOKEN}" \
+            -o facebook-page-publish.json
+
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("facebook-page-publish.json").read_text())
+          video_id = data.get("id")
           if not video_id:
-              raise SystemExit("Facebook tidak mengembalikan ID video: " + json.dumps(result))
-          print(f"Facebook menerima video. Video ID: {video_id}")
+              raise SystemExit("Facebook Page tidak mengembalikan ID video: " + json.dumps(data))
+          print(f"Facebook Page menerima video. Video ID: {video_id}")
           PY
 
       - name: Upload MP4 artifact
