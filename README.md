@@ -1,24 +1,47 @@
 # PromptVideo-Auto
 
-Generator video edukasi vertikal otomatis berbasis Python, Edge TTS, Pillow, dan FFmpeg.
+Generator video vertikal otomatis berbasis Python, Edge TTS, Pillow, dan FFmpeg.
 
-## Fitur
-- Target durasi 20 detik, resolusi 720x1280, 24 FPS.
-- Narasi bahasa Indonesia (default: id-ID-ArdiNeural).
-- Teks besar dengan kontras tinggi.
-- Empat scene ilustrasi 2D sederhana.
-- Musik latar sintetis buatan skrip.
-- Hasil MP4 tersedia sebagai GitHub Actions Artifact selama 1 hari.
+## Mesin render saat ini
+- Output default 1080x1920 (9:16), 24 FPS.
+- Durasi target 30 detik; video otomatis diperpanjang bila narasi lebih panjang agar ucapan tidak terpotong.
+- Empat scene ilustrasi 2D dengan judul dan caption.
+- Narasi bahasa Indonesia (default: `id-ID-ArdiNeural`).
+- Musik latar sintetis dengan volume lebih rendah dari narasi.
+- MP4 memakai H.264, AAC, dan `faststart` agar lebih mudah diputar/diunggah.
+- Artifact GitHub Actions disimpan selama 7 hari.
 
-## Jadwal
+## Jadwal otomatis
 Workflow dijadwalkan pukul 06.00, 12.00, 16.00, dan 19.00 WIB.
-GitHub Actions memakai UTC; jadwal dapat sedikit terlambat.
+GitHub Actions memakai UTC; waktu mulai aktual dapat sedikit terlambat.
 
 ## Menjalankan manual
-Buka tab **Actions** → **PromptVideo Auto** → **Run workflow**.
-Pilih slot 1 sampai 4. Setelah selesai, unduh artifact bernama `promptvideo-...`.
+1. Buka tab **Actions** → **PromptVideo Auto** → **Run workflow**.
+2. Pilih slot 1 sampai 4.
+3. Setelah selesai, unduh artifact `promptvideo-...`.
 
-## Catatan
-- Ini generator awal untuk uji kualitas, bukan sistem auto-publish.
-- Edge TTS memerlukan koneksi internet saat proses render.
-- Durasi audio/narasi dan hasil render perlu diuji melalui run pertama.
+## Pengaturan melalui environment
+| Variabel | Default | Keterangan |
+|---|---:|---|
+| `VIDEO_WIDTH` | 1080 | Lebar video |
+| `VIDEO_HEIGHT` | 1920 | Tinggi video |
+| `VIDEO_FPS` | 24 | Frame per detik |
+| `VIDEO_DURATION` | 30 | Durasi target dalam detik |
+| `VIDEO_SLOT` | 1 | Pilihan materi slot 1–4 |
+| `TTS_VOICE` | id-ID-ArdiNeural | Suara Edge TTS |
+
+## Integrasi YouTube
+Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tidak valid, langkah upload dilaporkan gagal tetapi artifact MP4 tetap disimpan untuk diunduh dan diperiksa. Status unggahan saat ini masih private untuk pengujian.
+
+## Batasan yang diketahui
+- Scene masih berupa ilustrasi statis, belum animasi karakter.
+- Materi masih berasal dari daftar topik tetap di `generate.py`.
+- Belum ada dashboard, penyimpanan permanen, Facebook Page, atau TikTok.
+- Edge TTS memerlukan koneksi internet saat render.
+
+## Pengembangan berikutnya
+1. Uji kualitas output 1080x1920 dan sinkronisasi audio.
+2. Bangun aset karakter tetap dan sistem pose/ekspresi.
+3. Tambahkan generator naskah dialog dua tokoh.
+4. Tambahkan gerakan, subtitle, efek suara, dan transisi.
+5. Perkuat publikasi dan penyimpanan video.
