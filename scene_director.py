@@ -84,7 +84,7 @@ def camera_at(shots: Sequence[Shot], time_seconds: float) -> dict:
     """Return a smoothed camera state, interpolating toward the next shot."""
     current = shot_at(shots, time_seconds)
     if current is None:
-        return {"kind": "two_shot", "focus": "BOTH", "scale": 1.0, "x": 0.0, "y": 0.0}
+        return {"kind": "two_shot", "focus": "BOTH", "scale": 1.0, "x": 0.0, "y": 0.0, "visibility": {"BIMO": 1.0, "JAKA": 1.0}}
     next_shot = next((item for item in shots if item.start >= current.end), None)
     # Ease the final 15% of a shot toward the next composition to avoid abrupt cuts.
     blend_start = current.end - max(0.12, (current.end - current.start) * 0.15)
@@ -93,12 +93,25 @@ def camera_at(shots: Sequence[Shot], time_seconds: float) -> dict:
         progress = min(1.0, (time_seconds - blend_start) / (current.end - blend_start))
         amount = progress * progress * (3.0 - 2.0 * progress)
     target = next_shot or current
+    current_visibility = {
+        "BIMO": 1.0 if current.focus in ("BIMO", "BOTH") else 0.0,
+        "JAKA": 1.0 if current.focus in ("JAKA", "BOTH") else 0.0,
+    }
+    target_visibility = {
+        "BIMO": 1.0 if target.focus in ("BIMO", "BOTH") else 0.0,
+        "JAKA": 1.0 if target.focus in ("JAKA", "BOTH") else 0.0,
+    }
+    visibility = {
+        name: current_visibility[name] + (target_visibility[name] - current_visibility[name]) * amount
+        for name in ("BIMO", "JAKA")
+    }
     return {
         "kind": current.kind,
         "focus": current.focus,
         "scale": current.camera_scale + (target.camera_scale - current.camera_scale) * amount,
         "x": current.camera_x + (target.camera_x - current.camera_x) * amount,
         "y": current.camera_y + (target.camera_y - current.camera_y) * amount,
+        "visibility": visibility,
         "transition_progress": amount,
     }
 
