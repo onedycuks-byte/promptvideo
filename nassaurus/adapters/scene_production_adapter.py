@@ -37,22 +37,28 @@ def _build_animation_segments(
     scene_duration = scene_end - scene_start
     resolved = []
     for clip_id in requested:
-        if not isinstance(clip_id, str) or clip_id not in clip_by_id:
+        if not isinstance(clip_id, str):
             raise SceneProductionAdapterError(
-                f"{scene.get('id')}: animation {clip_id!r} has no compatible GLTF clip"
+                f"{scene.get('id')}: animation IDs must be strings"
             )
         catalog_clip = catalog_by_id.get(clip_id)
+        compatible_clip = clip_by_id.get(clip_id)
         if catalog_clip is None:
             raise SceneProductionAdapterError(
                 f"{scene.get('id')}: animation {clip_id!r} is absent from character catalog"
             )
+        if compatible_clip is None:
+            raise SceneProductionAdapterError(
+                f"{scene.get('id')}: animation {clip_id!r} has no compatible GLTF clip"
+            )
         duration = _positive_number(
-            clip_by_id[clip_id].get("duration_seconds"),
+            compatible_clip.get("duration_seconds"),
             f"{scene.get('id')}.{clip_id}.duration_seconds",
         )
         resolved.append({
             "clip_id": clip_id,
-            "animation_index": clip_by_id[clip_id]["animation_index"],
+            "runtime_clip_id": compatible_clip["animation_clip_id"],
+            "animation_index": compatible_clip["animation_index"],
             "clip_duration_seconds": duration,
             "loop": bool(catalog_clip.get("loop", False)),
         })
@@ -89,7 +95,7 @@ def _build_animation_segments(
         snapshot = {
             "current_state": item["clip_id"],
             "layers": [{
-                "clip_id": item["clip_id"],
+                "clip_id": item["runtime_clip_id"],
                 "state": item["clip_id"],
                 "role": "current",
                 "time_seconds": 0.0,
@@ -100,6 +106,7 @@ def _build_animation_segments(
         binding = compile_runtime_bindings(compatibility_report, snapshot)
         segments.append({
             "clip_id": item["clip_id"],
+            "gltf_animation_clip_id": item["runtime_clip_id"],
             "animation_index": item["animation_index"],
             "start_seconds": round(cursor, 6),
             "end_seconds": round(cursor + occupied, 6),
@@ -146,14 +153,32 @@ def compile_scene_production(
         item.get("id"): item for item in catalog_clips
         if isinstance(item, dict) and isinstance(item.get("id"), str)
     }
-    clip_by_id = {}
-    for clip in compatibility_report.get("clips", []):
+    # Catalog IDs are stable lowercase IDs; glTF/registry names may preserve
+    # display casing. Resolve by either ID or display name, case-insensitively.
+    report_by_name = {}
+    for clip in compatibility_report["clips"]:
         if not isinstance(clip, dict) or clip.get("valid") is not True:
             continue
-        clip_id = clip.get("animation_clip_id")
-        if clip_id in clip_by_id:
-            raise SceneProductionAdapterError(f"duplicate compatible GLTF clip: {clip_id}")
-        clip_by_id[clip_id] = clip
+        runtime_id = clip.get("animation_clip_id")
+        if not isinstance(runtime_id, str) or not runtime_id.strip():
+            continue
+        key = runtime_id.casefold()
+        if key in report_by_name:
+            raise SceneProductionAdapterError(f"duplicate compatible GLTF clip name: {runtime_id}")
+        report_by_name[key] = clip
+
+    clip_by_id = {}
+    for catalog_id, catalog_clip in catalog_by_id.items():
+        candidates = [catalog_id, catalog_clip.get("name")]
+        matches = [report_by_name[value.casefold()] for value in candidates
+                   if isinstance(value, str) and value.casefold() in report_by_name]
+        unique = {item["animation_clip_id"]: item for item in matches}
+        if len(unique) > 1:
+            raise SceneProductionAdapterError(
+                f"ambiguous GLTF clip mapping for catalog animation {catalog_id}"
+            )
+        if unique:
+            clip_by_id[catalog_id] = next(iter(unique.values()))
 
     scenes = sorted(brief["scenes"], key=lambda item: item.get("start_seconds", -1))
     compiled_scenes = []
