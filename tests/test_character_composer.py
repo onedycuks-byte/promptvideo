@@ -28,7 +28,7 @@ class CharacterComposerTests(unittest.TestCase):
         )
 
     def test_primary_pose_blends_in_with_motion_intensity(self):
-        idle = compose_character("BIMO", "idle", 0.6, motion_intensity=1.0)
+        idle = compose_character("BIMO", "idle", 0.6, motion_intensity=0.0)
         faded = compose_character("BIMO", "explaining", 0.6, motion_intensity=0.0)
         active = compose_character("BIMO", "explaining", 0.6, motion_intensity=1.0)
         self.assertEqual(
