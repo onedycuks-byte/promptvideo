@@ -37,6 +37,10 @@ def cartoon_effect_state(pose, expression, time_seconds, intensity=1.0):
     dust_window = phase < 0.24 or 0.5 <= phase < 0.74
     surprised_pulse = max(0.0, math.sin(math.pi * min(1.0, phase / 0.22))) if phase < 0.22 else 0.0
     return {
+        "sparkles": expression in ("happy", "encouraging") and intensity > 0.12,
+        "thought_bubble": pose == "thinking" or expression == "curious",
+        "sweat_drop": expression in ("concerned", "sad") and intensity > 0.35,
+        "emphasis_lines": pose in ("explaining", "encouraging", "questioning") and intensity > 0.45,
         "speed_lines": pose == "walking" and intensity > 0.05,
         "speed_strength": round(0.22 + 0.48 * walking_pulse * intensity, 3),
         "dust_puff": pose == "walking" and dust_window and intensity > 0.05,
@@ -44,3 +48,18 @@ def cartoon_effect_state(pose, expression, time_seconds, intensity=1.0):
         "impact_burst": expression == "surprised" and surprised_pulse > 0.0 and intensity > 0.05,
         "impact_strength": round(surprised_pulse * intensity, 3),
     }
+
+
+
+def camera_shake_at(time_seconds, expression="neutral", intensity=0.0):
+    """Return a restrained deterministic impact shake for surprise reactions."""
+    if time_seconds < 0:
+        raise ValueError("time_seconds must be non-negative")
+    strength = _clamp(float(intensity), 0.0, 1.0)
+    if str(expression).casefold() != "surprised" or strength <= 0.0:
+        return 0.0, 0.0
+    phase = float(time_seconds) * 2.0 * math.pi * 8.0
+    envelope = math.exp(-((float(time_seconds) % 0.42) / 0.18) * 2.0)
+    amplitude = 2.2 * strength * envelope
+    return (round(math.sin(phase) * amplitude, 3),
+            round(math.cos(phase * 0.83) * amplitude * 0.65, 3))
