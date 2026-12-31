@@ -32,6 +32,13 @@ class SceneDirectorTests(unittest.TestCase):
         self.assertGreaterEqual(state["scale"], 1.0)
         self.assertLessEqual(state["transition_progress"], 1.0)
 
+    def test_closeup_camera_offsets_center_the_selected_character(self):
+        shots = build_shot_plan(DIALOGUE)
+        bimo = camera_at(shots, 1.0)
+        jaka = camera_at(shots, 3.0)
+        self.assertGreater(bimo["x"], 0.0)
+        self.assertLess(jaka["x"], 0.0)
+
     def test_invalid_timeline_rejected(self):
         with self.assertRaises(ValueError):
             build_shot_plan(((2, 1, "BIMO", "bad"),))
