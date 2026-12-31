@@ -60,11 +60,21 @@ def build_morph_target_binding(manifest: Any, gltf_document: Any,
         else:
             candidates = names_to_indices.get(requested, set())
         if len(candidates) != 1:
-            errors.append(f"{name}: morph target {requested!r} resolves to {len(candidates)} indices")
+            if require_all or len(candidates) > 1:
+                errors.append(f"{name}: morph target {requested!r} resolves to {len(candidates)} indices")
             continue
         index = next(iter(candidates))
         if index < 0:
             errors.append(f"{name}: morph target index must be non-negative")
+            continue
+        available_counts = {
+            len(primitive.get("targets", []))
+            for mesh in gltf_document.get("meshes", [])
+            for primitive in mesh.get("primitives", [])
+            if primitive.get("targets")
+        }
+        if available_counts and any(index >= count for count in available_counts):
+            errors.append(f"{name}: morph target index {index} is outside one or more mesh target ranges")
             continue
         mapping[name] = index
 
