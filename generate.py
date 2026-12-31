@@ -59,7 +59,7 @@ def wrap_text(draw, text, selected_font, max_width):
     return lines
 
 
-def draw_person(d, cx, head_y, shirt, shorts, pose, name):
+def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blink=False):
     """Draw a recurring big-head, small-body cartoon friend."""
     ink = (55, 43, 38)
     skin = (224, 164, 119)
@@ -72,9 +72,16 @@ def draw_person(d, cx, head_y, shirt, shorts, pose, name):
               fill=skin, outline=ink, width=9)
     d.pieslice((cx-head_r-5, head_y-head_r-18, cx+head_r+5, head_y+35),
                180, 355, fill=(57, 43, 34))
-    d.ellipse((cx-47, head_y-8, cx-25, head_y+17), fill=ink)
-    d.ellipse((cx+25, head_y-8, cx+47, head_y+17), fill=ink)
-    d.arc((cx-43, head_y+28, cx+43, head_y+91), 8, 170, fill=(120, 55, 48), width=7)
+    if blink:
+        d.line((cx-49, head_y+5, cx-23, head_y+5), fill=ink, width=8)
+        d.line((cx+23, head_y+5, cx+49, head_y+5), fill=ink, width=8)
+    else:
+        d.ellipse((cx-47, head_y-8, cx-25, head_y+17), fill=ink)
+        d.ellipse((cx+25, head_y-8, cx+47, head_y+17), fill=ink)
+    if mouth_open:
+        d.ellipse((cx-25, head_y+39, cx+25, head_y+78), fill=(105, 42, 43), outline=ink, width=5)
+    else:
+        d.arc((cx-43, head_y+28, cx+43, head_y+91), 8, 170, fill=(120, 55, 48), width=7)
     d.ellipse((cx-78, head_y+34, cx-48, head_y+55), fill=(235, 135, 123))
     d.ellipse((cx+48, head_y+34, cx+78, head_y+55), fill=(235, 135, 123))
 
@@ -110,7 +117,7 @@ def draw_person(d, cx, head_y, shirt, shorts, pose, name):
     d.text((cx, body_bottom+125), name, font=font(27, True), fill=(65, 68, 65), anchor="mm")
 
 
-def draw_scene(index, title, caption):
+def draw_scene(index, title, caption, speaker=None, mouth_open=False, frame_no=0):
     color = PALETTES[index % len(PALETTES)]
     im = Image.new("RGB", (W, H), (241, 247, 244))
     d = ImageDraw.Draw(im)
@@ -129,8 +136,11 @@ def draw_scene(index, title, caption):
     # Recurring duo: Bimo (green) and Jaka (ochre), with small bodies and large heads.
     d.ellipse((90, 625, W-90, 1450), fill=(226, 235, 228))
     d.ellipse((145, 1260, W-145, 1455), fill=(211, 224, 214))
-    draw_person(d, W//2-190, 900, (73, 119, 91), (92, 77, 61), index, "BIMO")
-    draw_person(d, W//2+190, 900, (190, 139, 65), (83, 76, 68), index+1, "JAKA")
+    blink = (frame_no % 83) in (0, 1)
+    draw_person(d, W//2-190, 900, (73, 119, 91), (92, 77, 61), index, "BIMO",
+                mouth_open=(speaker == "BIMO" and mouth_open), blink=blink)
+    draw_person(d, W//2+190, 900, (190, 139, 65), (83, 76, 68), index+1, "JAKA",
+                mouth_open=(speaker == "JAKA" and mouth_open), blink=(frame_no % 97) in (0, 1))
 
     # Caption panel.
     panel = (58, 1510, W - 58, 1810)
@@ -193,7 +203,7 @@ async def make_dialogue(title, narration, captions, output_path):
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_path),
         "-c:a", "libmp3lame", "-q:a", "3", str(output_path),
     ], check=True)
-    return cursor, subtitle_path, bimo_voice, jaka_voice
+    return cursor, subtitle_path, bimo_voice, jaka_voice, timeline
 
 def make_music(path, duration):
     rate = 44100
@@ -224,21 +234,24 @@ async def main():
     title, narration, captions = TOPICS[topic_index]
 
     dialogue_path = WORK / "dialogue.mp3"
-    dialogue_duration, subtitle_path, bimo_voice, jaka_voice = await make_dialogue(
+    dialogue_duration, subtitle_path, bimo_voice, jaka_voice, timeline = await make_dialogue(
         title, narration, captions, dialogue_path
     )
     duration = max(TARGET_DURATION, math.ceil(dialogue_duration + 2))
     scene_duration = duration / SCENE_COUNT
 
-    for index, caption in enumerate(captions):
-        draw_scene(index, title, caption)
-
-    concat_file = WORK / "scenes.txt"
-    with concat_file.open("w", encoding="utf-8") as handle:
-        for index in range(SCENE_COUNT):
-            handle.write(f"file '{(FRAMES / f'scene{index + 1}.jpg').resolve()}'\n")
-            handle.write(f"duration {scene_duration:.3f}\n")
-        handle.write(f"file '{(FRAMES / f'scene{SCENE_COUNT}.jpg').resolve()}'\n")
+    # Render a 12-fps image sequence with mouth motion synchronized to TTS turns.
+    animation_fps = 12
+    frame_count = int(math.ceil(duration * animation_fps))
+    for frame_no in range(frame_count):
+        t = frame_no / animation_fps
+        scene_index = min(SCENE_COUNT - 1, int(t / scene_duration))
+        speaker = next((sp for start, finish, sp, _ in timeline if start <= t < finish), None)
+        mouth_open = speaker is not None and math.sin(2 * math.pi * 4.2 * t) > -0.15
+        draw_scene(scene_index, title, captions[scene_index], speaker, mouth_open, frame_no)
+        scene_image = Image.open(FRAMES / f"scene{scene_index + 1}.jpg")
+        scene_image.save(FRAMES / f"frame_{frame_no:06d}.jpg", quality=82, optimize=True)
+        scene_image.close()
 
     visual_path = WORK / "visual.mp4"
     subtitle_filter = (
@@ -253,7 +266,7 @@ async def main():
         f"{subtitle_filter},format=yuv420p"
     )
     subprocess.run([
-        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+        "ffmpeg", "-y", "-framerate", str(animation_fps), "-i", str(FRAMES / "frame_%06d.jpg"),
         "-t", str(duration), "-r", str(FPS), "-vf", video_filter,
         "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-movflags", "+faststart",
         str(visual_path),
