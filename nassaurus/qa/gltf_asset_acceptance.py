@@ -45,7 +45,6 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 "warnings": inspection.get("warnings", []),
                 "resource_audit": resources,
                 "buffer_view_audit": buffer_views,
-                "buffer_view_audit": buffer_views,
             })
         except (OSError, UnicodeDecodeError, json.JSONDecodeError, GltfInspectionError) as exc:
             results.append({
@@ -56,6 +55,7 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
                 "errors": [str(exc)],
                 "warnings": [],
                 "resource_audit": resources,
+                "buffer_view_audit": buffer_views,
             })
     return {
         "schema_version": 1,
@@ -72,6 +72,6 @@ def inspect_character_models(root: str | Path) -> dict[str, Any]:
         "limitations": [
             "A valid JSON/container structure does not prove buffer payload integrity or browser playback.",
             "This stage does not perform bone, morph, clip, deformation, or visual-quality acceptance.",
-            "GLTF external resource paths are checked locally, but buffer/image payloads are not decoded.",
+            "Standalone glTF resource paths and bufferView declared ranges are checked; GLB bufferView ranges are not yet covered.",
         ],
     }
