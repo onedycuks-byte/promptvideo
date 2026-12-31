@@ -56,7 +56,7 @@ def render_svg(
     Missing required layers raise FileNotFoundError; optional layers are skipped.
     """
     name = character_name.upper()
-    composition = compose_character(name, pose_name, time_seconds, expression_name)
+    composition = compose_character(name, pose_name, time_seconds, expression_name, motion_intensity, facial_state)
     manifest = asset_manifest(name)
     root_dir = Path(asset_root) if asset_root is not None else Path("assets/characters")
 
