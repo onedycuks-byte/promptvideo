@@ -1,1 +1,0 @@
-"""Shared Nassaurus integration contracts."""
