@@ -104,3 +104,12 @@ jobs:
       - name: Validate uploaded GLB checksum and browser animation playback
         if: ${{ hashFiles('characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb') != '' }}
         run: python nassaurus/qa/test_uploaded_character_asset.py
+
+      - name: Upload uploaded-character visual review images
+        if: ${{ hashFiles('characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: nassaurus-character-visual-review
+          path: artifacts/nassaurus-character-review/*.png
+          if-no-files-found: error
+          retention-days: 14
