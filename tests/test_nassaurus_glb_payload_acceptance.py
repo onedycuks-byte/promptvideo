@@ -29,9 +29,10 @@ class GlbPayloadAcceptanceTests(unittest.TestCase):
         self.assertEqual(report["padding_bytes"], 0)
 
     def test_one_to_three_padding_bytes_allowed(self):
-        for length in (1, 2, 3):
-            with self.subTest(length=length):
-                report = inspect_glb_payload(make_glb(self.doc(4), b"abcd" + b"x" * length))
+        for padding in (1, 2, 3):
+            with self.subTest(padding=padding):
+                declared = 8 - padding
+                report = inspect_glb_payload(make_glb(self.doc(declared), b"abcdefgh"))
                 self.assertTrue(report["valid"], report["errors"])
                 self.assertEqual(report["padding_bytes"], length)
 
