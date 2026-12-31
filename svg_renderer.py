@@ -85,6 +85,9 @@ def render_svg(
             face = composition["face"]
             mouth = ET.SubElement(root, _tag("g"), {
                 "id": "mouth",
+                "data-z-index": str(layer["z_index"]),
+                "data-rig-part": "head",
+                "transform": composition["parts"]["head"]["transform"],
                 "data-mouth-shape": str(face.get("mouth_shape", "closed")),
                 "data-mouth-open": f'{float(face.get("mouth_open", 0.0)):.3f}',
             })
