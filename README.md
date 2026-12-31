@@ -93,3 +93,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Mendukung ekspresi wajah terpisah: `neutral`, `curious`, `concerned`, `surprised`, `encouraging`, `sad`, dan `happy`.
 - Hasilnya berupa data komposisi: urutan layer, pivot, palet, serta transformasi SVG untuk tiap bagian.
 - Modul ini belum menggabungkan aset menjadi gambar final dan belum terhubung ke proses render video.
+
+
+## Dialogue Timeline Engine
+
+- `timeline_engine.py` memvalidasi urutan giliran dialog, rentang waktu, nama pembicara, dan teks.
+- Fungsi `frame_at()` menggabungkan state animasi Bimo/Jaka dengan Character Composer pada timestamp dan FPS tertentu.
+- Hasilnya menyediakan state bicara, ekspresi, pose, serta transformasi setiap bagian tubuh untuk kedua karakter.
+- Modul ini hanya menghasilkan data timeline; tidak membuat gambar, audio, atau video.
+- Pengujian otomatis mencakup validasi dialog, pergantian pembicara, jeda, dan komposisi karakter.
