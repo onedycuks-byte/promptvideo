@@ -27,11 +27,16 @@ def inspect_mp4(path):
 
     streams = metadata.get("streams", [])
     video = next((item for item in streams if item.get("codec_type") == "video"), None)
-    audio = next((item for item in streams if item.get("codec_type") == "audio"), None)
+    audio_streams = [item for item in streams if item.get("codec_type") == "audio"]
     if video is None:
         raise ValueError("MP4 has no video stream")
-    if audio is None:
+    if not audio_streams:
         raise ValueError("MP4 has no audio stream")
+    if len(audio_streams) != 1:
+        raise ValueError(
+            f"expected exactly one audio stream (dialogue only), found {len(audio_streams)}"
+        )
+    audio = audio_streams[0]
     if video.get("codec_name") != "h264":
         raise ValueError(f"expected H.264 video, got {video.get('codec_name')}")
     if audio.get("codec_name") != "aac":
