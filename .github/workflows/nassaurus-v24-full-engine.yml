@@ -6,6 +6,7 @@ on:
     paths:
       - "nassaurus/renderer/nassaurus-v24-full-engine-port.zip"
       - "nassaurus/qa/contact_sheet.py"
+      - "nassaurus/qa/inspect_v24_camera.py"
       - ".github/workflows/nassaurus-v24-full-engine.yml"
 
 permissions:
@@ -25,6 +26,9 @@ jobs:
           unzip -o nassaurus/renderer/nassaurus-v24-full-engine-port.zip -d .
           test -s nassaurus/renderer/v24/engine.js
           test "$(sha256sum nassaurus/renderer/v24/engine.js | cut -d' ' -f1)" = "072d3c9e1a7dd8e72d54e9b04d6849067d7b3bc209e6fc1ce30b6a726a83b101"
+
+      - name: Inspect original v24 camera control points
+        run: python nassaurus/qa/inspect_v24_camera.py nassaurus/renderer/v24/engine.js --context 4
 
       - name: Set up Node
         uses: actions/setup-node@v4
