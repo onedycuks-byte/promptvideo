@@ -39,6 +39,9 @@ class TimelineEngineTests(unittest.TestCase):
             frame.characters["JAKA"]["composition"]["motion_intensity"],
             frame.characters["JAKA"]["acting"].intensity,
         )
+        self.assertIn("eye_open", frame.characters["JAKA"]["facial"])
+        self.assertEqual(frame.characters["JAKA"]["composition"]["face"]["mouth_shape"], frame.characters["JAKA"]["facial"]["mouth_shape"])
+        self.assertGreater(frame.characters["JAKA"]["facial"]["mouth_open"], 0.0)
 
     def test_pause_keeps_both_characters_non_speaking(self):
         frame = frame_at(DIALOGUE, 9.5)
