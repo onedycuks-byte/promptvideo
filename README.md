@@ -7,7 +7,8 @@ Generator video vertikal otomatis berbasis Python, Edge TTS, Pillow, dan FFmpeg.
 - Durasi target 30 detik; video otomatis diperpanjang bila narasi lebih panjang agar ucapan tidak terpotong.
 - Empat scene ilustrasi 2D dengan dua sahabat kartun berulang (kepala besar, tubuh kecil), pakaian lusuh, variasi pose, judul, dan caption.
 - Gerak kamera halus (zoom perlahan) agar scene tidak terasa seperti slideshow yang benar-benar diam.
-- Narasi bahasa Indonesia (default: `id-ID-ArdiNeural`).
+- Dialog empat giliran antara Bimo dan Jaka, dengan dua suara Edge TTS berbeda (Bimo: `id-ID-ArdiNeural`, Jaka: `id-ID-GadisNeural`).
+- Subtitle dialog otomatis dibuat dan dibakar ke dalam video mengikuti durasi tiap giliran bicara.
 - Musik latar sintetis dengan volume lebih rendah dari narasi.
 - MP4 memakai H.264, AAC, dan `faststart` agar lebih mudah diputar/diunggah.
 - Artifact GitHub Actions disimpan selama 7 hari.
@@ -29,13 +30,13 @@ GitHub Actions memakai UTC; waktu mulai aktual dapat sedikit terlambat.
 | `VIDEO_FPS` | 24 | Frame per detik |
 | `VIDEO_DURATION` | 30 | Durasi target dalam detik |
 | `VIDEO_SLOT` | 1 | Pilihan materi slot 1–4 |
-| `TTS_VOICE` | id-ID-ArdiNeural | Suara Edge TTS |
+| `TTS_VOICE` | id-ID-ArdiNeural | Suara cadangan Edge TTS untuk Bimo |\n| `TTS_VOICE_BIMO` | id-ID-ArdiNeural | Suara tokoh Bimo |\n| `TTS_VOICE_JAKA` | id-ID-GadisNeural | Suara tokoh Jaka |
 
 ## Integrasi YouTube
 Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tidak valid, langkah upload dilaporkan gagal tetapi artifact MP4 tetap disimpan untuk diunduh dan diperiksa. Status unggahan saat ini masih private untuk pengujian.
 
 ## Batasan yang diketahui
-- Pose karakter berganti antar-scene dan kamera bergerak halus; gerak tubuh/lipsync per frame belum tersedia.
+- Dialog dan subtitle sudah sinkron berdasarkan durasi audio; gerak tubuh/lipsync per frame belum tersedia.
 - Materi masih berasal dari daftar topik tetap di `generate.py`.
 - Belum ada dashboard, penyimpanan permanen, Facebook Page, atau TikTok.
 - Edge TTS memerlukan koneksi internet saat render.
