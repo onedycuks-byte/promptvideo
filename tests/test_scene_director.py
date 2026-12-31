@@ -33,14 +33,20 @@ class SceneDirectorTests(unittest.TestCase):
         self.assertLessEqual(state["transition_progress"], 1.0)
 
     def test_closeup_camera_offsets_center_the_selected_character(self):
-        dialogue = (
+        bimo_dialogue = (
             (0.0, 1.0, "JAKA", "Pembuka"),
             (1.0, 2.0, "BIMO", "Giliran Bimo"),
-            (2.0, 3.0, "JAKA", "Giliran Jaka"),
+            (2.0, 3.0, "JAKA", "Reaksi"),
+            (3.0, 4.0, "BIMO", "Penutup"),
         )
-        shots = build_shot_plan(dialogue)
-        bimo = camera_at(shots, 1.5)
-        jaka = camera_at(shots, 2.5)
+        jaka_dialogue = (
+            (0.0, 1.0, "BIMO", "Pembuka"),
+            (1.0, 2.0, "JAKA", "Giliran Jaka"),
+            (2.0, 3.0, "BIMO", "Reaksi"),
+            (3.0, 4.0, "JAKA", "Penutup"),
+        )
+        bimo = camera_at(build_shot_plan(bimo_dialogue), 1.5)
+        jaka = camera_at(build_shot_plan(jaka_dialogue), 1.5)
         self.assertGreater(bimo["x"], 0.0)
         self.assertLess(jaka["x"], 0.0)
 
