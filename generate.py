@@ -294,19 +294,43 @@ async def main():
     duration = max(TARGET_DURATION, math.ceil(dialogue_duration + 2))
     scene_duration = duration / SCENE_COUNT
 
-    # Render a 12-fps image sequence with mouth motion synchronized to TTS turns.
-    animation_fps = 12
-    frame_count = int(math.ceil(duration * animation_fps))
-    for frame_no in range(frame_count):
+    # Render the actual SVG character compositor frame-by-frame. The legacy
+    # Pillow renderer remains available only as an explicit emergency fallback.
+    animation_fps = int(os.getenv("ANIMATION_FPS", "12"))
+    use_svg_renderer = os.getenv("USE_SVG_CHARACTER_RENDERER", "1").strip().lower() not in ("0", "false", "no")
+    with word_timing_path.open("r", encoding="utf-8") as timing_file:
+        word_timeline = json.load(timing_file)
+
+    for frame_no in range(frame_count := int(math.ceil(duration * animation_fps))):
         t = frame_no / animation_fps
         scene_index = min(SCENE_COUNT - 1, int(t / scene_duration))
-        active_turn = next((i for i, (start, finish, _, _) in enumerate(timeline) if start <= t < finish), -1)
-        speaker = timeline[active_turn][2] if active_turn >= 0 else None
-        mouth_open = speaker is not None and math.sin(2 * math.pi * 4.2 * t) > -0.15
-        draw_scene(scene_index, title, captions[scene_index], speaker, mouth_open, frame_no, active_turn)
-        scene_image = Image.open(FRAMES / f"scene{scene_index + 1}.jpg")
-        scene_image.save(FRAMES / f"frame_{frame_no:06d}.jpg", quality=82, optimize=True)
-        scene_image.close()
+        if use_svg_renderer:
+            svg_text = build_frame_svg(
+                timeline=timeline,
+                time_seconds=t,
+                title=title,
+                caption=captions[scene_index],
+                frame_number=frame_no,
+                width=W,
+                height=H,
+                word_timeline=word_timeline,
+            )
+            png_path = FRAMES / f"frame_{frame_no:06d}.png"
+            jpg_path = FRAMES / f"frame_{frame_no:06d}.jpg"
+            render_frame_png(svg_text, png_path)
+            with Image.open(png_path) as rendered:
+                rendered.convert("RGB").save(jpg_path, quality=92, optimize=True)
+            png_path.unlink(missing_ok=True)
+        else:
+            active_turn = next((i for i, (start, finish, _, _) in enumerate(timeline) if start <= t < finish), -1)
+            speaker = timeline[active_turn][2] if active_turn >= 0 else None
+            mouth_open = speaker is not None and math.sin(2 * math.pi * 4.2 * t) > -0.15
+            draw_scene(scene_index, title, captions[scene_index], speaker, mouth_open, frame_no, active_turn)
+            with Image.open(FRAMES / f"scene{scene_index + 1}.jpg") as scene_image:
+                scene_image.save(FRAMES / f"frame_{frame_no:06d}.jpg", quality=82, optimize=True)
+
+        if frame_no % animation_fps == 0:
+            print(f"Rendered {frame_no + 1}/{frame_count} frames ({t:.1f}s)", flush=True)
 
     visual_path = WORK / "visual.mp4"
     subtitle_filter = (
