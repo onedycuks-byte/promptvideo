@@ -68,5 +68,22 @@ class CharacterCatalogTests(unittest.TestCase):
             )
 
 
+    def test_non_finite_animation_durations_are_rejected(self):
+        for duration in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(duration=duration):
+                entry = character("invalid_duration")
+                entry["animation_clips"][0]["duration_seconds"] = duration
+                with self.assertRaisesRegex(CharacterCatalogError, "duration_seconds"):
+                    merge_character_catalog([], [entry], "invalid_duration")
+
+    def test_unsafe_asset_paths_are_rejected(self):
+        for asset_uri in ("../outside.glb", "characters\\\\escape.glb", "/absolute.glb", "bad\\x00path.glb"):
+            with self.subTest(asset_uri=asset_uri):
+                entry = character("unsafe_path")
+                entry["asset_uri"] = asset_uri
+                with self.assertRaisesRegex(CharacterCatalogError, "asset_uri"):
+                    merge_character_catalog([], [entry], "unsafe_path")
+
+
 if __name__ == "__main__":
     unittest.main()
