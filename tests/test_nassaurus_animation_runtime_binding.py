@@ -42,4 +42,34 @@ class AnimationRuntimeBindingTests(unittest.TestCase):
         d = snapshot(); d["layers"][0]["weight"] = 0
         self.assertEqual(compile_runtime_bindings(report(), d)["commands"][0]["weight"], 0.0)
 
+
+    def test_non_finite_state_weight_and_time_are_rejected(self):
+        for field, value in (("weight", float("nan")), ("weight", float("inf")),
+                             ("time_seconds", float("nan")), ("time_seconds", float("inf"))):
+            with self.subTest(field=field, value=value):
+                data = snapshot()
+                data["layers"][0][field] = value
+                with self.assertRaises(AnimationRuntimeBindingError):
+                    compile_runtime_bindings(report(), data)
+
+    def test_transition_progress_must_be_finite_and_bounded(self):
+        for value in (float("nan"), float("inf"), -0.1, 1.1):
+            with self.subTest(value=value):
+                data = snapshot()
+                data["transition_progress"] = value
+                with self.assertRaisesRegex(AnimationRuntimeBindingError, "transition_progress"):
+                    compile_runtime_bindings(report(), data)
+
+    def test_explicit_layer_contract_is_validated(self):
+        invalid_layers = [
+            [{"id": "upper", "clip_id": "walk", "mode": "unknown"}],
+            [{"id": "upper", "clip_id": "walk", "priority": True}],
+            [{"id": "upper", "clip_id": "walk", "mask": ["arm.L", " "]}],
+            [{"id": "upper", "clip_id": "walk", "weight": float("nan")}],
+        ]
+        for layers in invalid_layers:
+            with self.subTest(layers=layers):
+                with self.assertRaises(AnimationRuntimeBindingError):
+                    compile_runtime_bindings(report(), snapshot(), layers=layers)
+
 if __name__ == "__main__": unittest.main()
