@@ -347,7 +347,7 @@ async def main():
     # Copyright-conscious default: no generated music bed or third-party soundtrack.
     # Keep the two-speaker dialogue as the sole audio stream.
     date = now.strftime("%Y%m%d")
-    safe_title = title.lower().replace(" ", "-")
+    safe_title = "-".join("".join(ch.lower() if ch.isalnum() else " " for ch in title).split())
     output_path = OUT / f"{date}-slot{slot + 1}-{safe_title}.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-i", str(visual_path), "-i", str(dialogue_path),
