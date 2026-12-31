@@ -381,3 +381,5 @@ async def main():
 if __name__ == "__main__":
     WORK.mkdir(exist_ok=True)
     asyncio.run(main())
+
+# Preview renderer keeps animation frames at the final output FPS.
