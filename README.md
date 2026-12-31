@@ -56,3 +56,13 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - State juga menyediakan isyarat gerak badan, gestur, arah kepala, kedipan, dan mulut untuk karakter yang sedang berbicara.
 - Pengujian unit berjalan tanpa membuat audio, gambar, atau MP4. Workflow validasi kode saat ini sengaja tidak menjalankan proses render sampai tahap pengembangan animasi siap.
 - Sinkronisasi mulut masih berupa gerak ritmis berdasarkan waktu dialog, bukan lipsync fonem.
+
+
+## Character Rig Blueprint
+
+- `character_rig.py` mendefinisikan kerangka karakter 2D berbasis bagian terpisah: kepala, badan, lengan atas/bawah, paha, betis, alis, dan mulut.
+- Bimo dan Jaka memakai struktur rig yang sama, tetapi palet pakaian berbeda agar identitas visual konsisten.
+- Library pose awal: idle, questioning, explaining, listening, encouraging, dan walking.
+- Pose menggunakan keyframe sudut sendi yang dapat diinterpolasi dan di-loop.
+- Preset ekspresi mencakup neutral, curious, concerned, surprised, encouraging, sad, dan happy.
+- Semua ini masih berupa blueprint data dan fungsi matematika; belum dihubungkan ke renderer dan tidak menghasilkan gambar atau video.
