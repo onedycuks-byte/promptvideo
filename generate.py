@@ -59,7 +59,7 @@ def wrap_text(draw, text, selected_font, max_width):
     return lines
 
 
-def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blink=False, motion=0.0):
+def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blink=False, motion=0.0, expression="neutral"): 
     """Draw a recurring big-head, small-body cartoon friend."""
     ink = (55, 43, 38)
     skin = (224, 164, 119)
@@ -72,14 +72,34 @@ def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blin
               fill=skin, outline=ink, width=9)
     d.pieslice((cx-head_r-5, head_y-head_r-18, cx+head_r+5, head_y+35),
                180, 355, fill=(57, 43, 34))
+    eye_top = head_y - (17 if expression == "surprised" else 8)
+    eye_bottom = head_y + (24 if expression == "surprised" else 17)
     if blink:
         d.line((cx-49, head_y+5, cx-23, head_y+5), fill=ink, width=8)
         d.line((cx+23, head_y+5, cx+49, head_y+5), fill=ink, width=8)
     else:
-        d.ellipse((cx-47, head_y-8, cx-25, head_y+17), fill=ink)
-        d.ellipse((cx+25, head_y-8, cx+47, head_y+17), fill=ink)
+        d.ellipse((cx-47, eye_top, cx-25, eye_bottom), fill=ink)
+        d.ellipse((cx+25, eye_top, cx+47, eye_bottom), fill=ink)
+    if expression == "curious":
+        d.line((cx-57, head_y-30, cx-20, head_y-42), fill=ink, width=8)
+        d.line((cx+20, head_y-42, cx+57, head_y-30), fill=ink, width=8)
+    elif expression == "surprised":
+        d.arc((cx-58, head_y-58, cx-17, head_y-22), 190, 350, fill=ink, width=8)
+        d.arc((cx+17, head_y-58, cx+58, head_y-22), 190, 350, fill=ink, width=8)
+    elif expression == "encouraging":
+        d.arc((cx-58, head_y-34, cx-17, head_y-5), 190, 350, fill=ink, width=7)
+        d.arc((cx+17, head_y-34, cx+58, head_y-5), 190, 350, fill=ink, width=7)
+    elif expression == "concerned":
+        d.line((cx-57, head_y-20, cx-20, head_y-35), fill=ink, width=8)
+        d.line((cx+20, head_y-35, cx+57, head_y-20), fill=ink, width=8)
     if mouth_open:
         d.ellipse((cx-25, head_y+39, cx+25, head_y+78), fill=(105, 42, 43), outline=ink, width=5)
+    elif expression == "surprised":
+        d.ellipse((cx-19, head_y+43, cx+19, head_y+78), fill=(105, 42, 43), outline=ink, width=5)
+    elif expression == "concerned":
+        d.arc((cx-43, head_y+58, cx+43, head_y+105), 195, 345, fill=(120, 55, 48), width=7)
+    elif expression == "encouraging":
+        d.arc((cx-48, head_y+20, cx+48, head_y+94), 5, 175, fill=(120, 55, 48), width=9)
     else:
         d.arc((cx-43, head_y+28, cx+43, head_y+91), 8, 170, fill=(120, 55, 48), width=7)
     d.ellipse((cx-78, head_y+34, cx-48, head_y+55), fill=(235, 135, 123))
@@ -118,7 +138,7 @@ def draw_person(d, cx, head_y, shirt, shorts, pose, name, mouth_open=False, blin
     d.text((cx, body_bottom+125), name, font=font(27, True), fill=(65, 68, 65), anchor="mm")
 
 
-def draw_scene(index, title, caption, speaker=None, mouth_open=False, frame_no=0):
+def draw_scene(index, title, caption, speaker=None, mouth_open=False, frame_no=0, turn_index=-1):
     color = PALETTES[index % len(PALETTES)]
     im = Image.new("RGB", (W, H), (241, 247, 244))
     d = ImageDraw.Draw(im)
@@ -143,10 +163,14 @@ def draw_scene(index, title, caption, speaker=None, mouth_open=False, frame_no=0
     jaka_motion = phase if speaker == "JAKA" else phase * 0.28
     bimo_bob = int((5 if speaker == "BIMO" else 2) * math.sin(frame_no * 0.22))
     jaka_bob = int((5 if speaker == "JAKA" else 2) * math.sin(frame_no * 0.22 + 1.2))
+    expressions = {0: "curious", 1: "concerned", 2: "surprised", 3: "encouraging"}
+    active_expression = expressions.get(turn_index, "neutral")
+    bimo_expression = active_expression if turn_index in (0, 2) else ("concerned" if speaker == "JAKA" else "neutral")
+    jaka_expression = active_expression if turn_index in (1, 3) else ("encouraging" if speaker == "BIMO" else "neutral")
     draw_person(d, W//2-190, 900 + bimo_bob, (73, 119, 91), (92, 77, 61), index, "BIMO",
-                mouth_open=(speaker == "BIMO" and mouth_open), blink=blink, motion=bimo_motion)
+                mouth_open=(speaker == "BIMO" and mouth_open), blink=blink, motion=bimo_motion, expression=bimo_expression)
     draw_person(d, W//2+190, 900 + jaka_bob, (190, 139, 65), (83, 76, 68), index+1, "JAKA",
-                mouth_open=(speaker == "JAKA" and mouth_open), blink=(frame_no % 97) in (0, 1), motion=jaka_motion)
+                mouth_open=(speaker == "JAKA" and mouth_open), blink=(frame_no % 97) in (0, 1), motion=jaka_motion, expression=jaka_expression)
 
     # Caption panel.
     panel = (58, 1510, W - 58, 1810)
@@ -252,9 +276,10 @@ async def main():
     for frame_no in range(frame_count):
         t = frame_no / animation_fps
         scene_index = min(SCENE_COUNT - 1, int(t / scene_duration))
-        speaker = next((sp for start, finish, sp, _ in timeline if start <= t < finish), None)
+        active_turn = next((i for i, (start, finish, _, _) in enumerate(timeline) if start <= t < finish), -1)
+        speaker = timeline[active_turn][2] if active_turn >= 0 else None
         mouth_open = speaker is not None and math.sin(2 * math.pi * 4.2 * t) > -0.15
-        draw_scene(scene_index, title, captions[scene_index], speaker, mouth_open, frame_no)
+        draw_scene(scene_index, title, captions[scene_index], speaker, mouth_open, frame_no, active_turn)
         scene_image = Image.open(FRAMES / f"scene{scene_index + 1}.jpg")
         scene_image.save(FRAMES / f"frame_{frame_no:06d}.jpg", quality=82, optimize=True)
         scene_image.close()
