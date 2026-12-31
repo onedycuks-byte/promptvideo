@@ -239,6 +239,8 @@ def refine_pose(
     if amplitudes is None:
         raise KeyError(f"unknown motion profile: {pose_name}")
     result = dict(pose)
+    if strength == 0.0:
+        return result
     cycle = 1.0 if pose_name == "walking" else 2.4
     for index, (joint, amplitude) in enumerate(amplitudes.items()):
         phase = index * 0.72
