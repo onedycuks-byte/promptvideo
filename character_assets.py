@@ -23,6 +23,8 @@ class AssetLayer:
 COMMON_LAYERS = (
     AssetLayer("left_leg_back", "left_leg_back.svg", 10, (455, 650), "left_hip"),
     AssetLayer("right_leg_back", "right_leg_back.svg", 11, (545, 650), "right_hip"),
+    AssetLayer("left_shin", "left_shin.svg", 12, (450, 755), "left_knee"),
+    AssetLayer("right_shin", "right_shin.svg", 13, (550, 755), "right_knee"),
     AssetLayer("left_arm_back", "left_arm_back.svg", 20, (425, 440), "left_shoulder"),
     AssetLayer("right_arm_back", "right_arm_back.svg", 21, (575, 440), "right_shoulder"),
     AssetLayer("torso", "torso.svg", 30, (500, 510), "neck"),
