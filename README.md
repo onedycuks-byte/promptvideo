@@ -111,3 +111,13 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - camera_at() menghitung skala dan posisi kamera dengan transisi easing menuju shot berikutnya.
 - Seluruh keluaran berupa metadata; tidak ada proses render gambar, audio, atau video.
 - Pengujian otomatis memeriksa urutan shot, fokus karakter, lookup waktu, dan interpolasi kamera.
+
+
+## Emotion & Acting Engine
+
+- `acting_engine.py` membaca isyarat sederhana pada dialog bahasa Indonesia/Inggris untuk mengenali tawa, sedih, terkejut, berpikir, menyemangati, menjelaskan, dan bertanya.
+- Setiap giliran dialog menghasilkan arahan akting terpisah untuk pembicara dan pendengar: emosi, pose, gestur, arah pandang, serta intensitas.
+- Gestur mencakup telapak tangan bertanya/terbuka, sapuan tangan saat menjelaskan, sentuhan dagu, reaksi mundur, dan pantulan bahu saat tertawa.
+- Intensitas gerak masuk dan keluar secara bertahap agar pergantian akting tidak terasa mendadak.
+- Klasifikasi berbasis kata kunci adalah fondasi awal, bukan pemahaman emosi otomatis yang sempurna.
+- Seluruhnya berupa metadata dan unit test; workflow validasi tidak membuat gambar, audio, atau MP4.
