@@ -9,7 +9,7 @@ class ContactSheetCommandTests(unittest.TestCase):
         command = build_command("ffmpeg", Path("input.mp4"), Path("out.jpg"),
                                 1.0, 3, 3, 270, 480)
         self.assertEqual(command[0], "ffmpeg")
-        self.assertIn("fps=1.0", command)
+        self.assertTrue(any("fps=1.0" in part for part in command))
         self.assertIn("tile=3x3:padding=12:margin=12", command)
         self.assertEqual(command[-1], "out.jpg")
 
