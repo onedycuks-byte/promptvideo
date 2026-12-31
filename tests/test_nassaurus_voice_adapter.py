@@ -34,10 +34,10 @@ class VoiceMappingTests(unittest.TestCase):
         self.assertEqual(resolve_voice("JAKA", mapping=self.mapping, environ=env),
                          ("JAKA", "id-ID-VoiceB"))
 
-    def test_jaka_uses_existing_generic_fallback_if_specific_missing(self):
+    def test_jaka_keeps_existing_default_if_specific_missing(self):
         self.assertEqual(resolve_voice("JAKA", mapping=self.mapping,
                                        environ={"TTS_VOICE": "id-ID-Generic"}),
-                         ("JAKA", "id-ID-Generic"))
+                         ("JAKA", "id-ID-GadisNeural"))
 
     def test_unknown_character_is_rejected(self):
         with self.assertRaises(VoiceAdapterError):
