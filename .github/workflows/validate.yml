@@ -22,6 +22,8 @@ on:
       - "character_rig.py"
       - "build_character_assets.py"
       - "character_assets.py"
+      - "character_composer.py"
+      - "timeline_engine.py"
       - "tests/**"
       - "requirements.txt"
       - ".github/workflows/**"
