@@ -75,3 +75,12 @@ Upload masih menggunakan secret `YOUTUBE_OAUTH_JSON`. Jika konfigurasi OAuth tid
 - Kepala, mata, alis, mulut, rambut, badan, lengan, kaki, dan sandal direncanakan sebagai layer terpisah.
 - Folder aset dipisahkan per karakter; warna baju Bimo dan Jaka dikunci melalui palet masing-masing.
 - Manifest divalidasi otomatis. File PNG final belum dibuat dan renderer belum diubah.
+
+
+## SVG Character Asset Builder
+
+- `build_character_assets.py` membangun setiap bagian karakter menjadi file SVG transparan berukuran 1000×1000.
+- Layer dibuat terpisah sehingga mata, alis, mulut, kepala, badan, lengan, kaki, dan sandal dapat diolah secara independen.
+- Bimo dan Jaka menggunakan bentuk dasar konsisten, tetapi warna baju mengikuti palet karakter masing-masing.
+- Jalankan `python build_character_assets.py --character all` untuk membuat aset di `assets/characters/bimo` dan `assets/characters/jaka`.
+- Pengujian memeriksa struktur SVG tanpa membuat video. Aset belum dihubungkan ke renderer utama.
