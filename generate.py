@@ -1,5 +1,6 @@
 import asyncio
 import datetime as dt
+import json
 import math
 import os
 import subprocess
@@ -8,6 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 import edge_tts
+from tts_word_timing import normalize_word_boundaries
 
 # Render settings can be overridden with environment variables.
 W = int(os.getenv("VIDEO_WIDTH", "1080"))
@@ -205,6 +207,19 @@ def srt_timestamp(seconds):
     return f"{hours:02}:{minutes:02}:{seconds:02},{milliseconds:03}"
 
 
+async def save_tts_segment_with_boundaries(text, voice, output_path):
+    """Save one Edge TTS segment and collect its real word-boundary events."""
+    communicate = edge_tts.Communicate(text, voice=voice, rate="+0%", volume="+0%")
+    boundaries = []
+    with open(output_path, "wb") as audio_file:
+        async for message in communicate.stream():
+            if message.get("type") == "audio":
+                audio_file.write(message["data"])
+            elif message.get("type") == "WordBoundary":
+                boundaries.append(message)
+    return boundaries
+
+
 async def make_dialogue(title, narration, captions, output_path):
     bimo_voice = os.getenv("TTS_VOICE_BIMO", os.getenv("TTS_VOICE", "id-ID-ArdiNeural"))
     jaka_voice = os.getenv("TTS_VOICE_JAKA", "id-ID-GadisNeural")
@@ -217,6 +232,7 @@ async def make_dialogue(title, narration, captions, output_path):
     concat_path = WORK / "dialogue.txt"
     subtitle_path = WORK / "subtitles.srt"
     timeline = []
+    word_timeline = []
     cursor = 0.0
     with concat_path.open("w", encoding="utf-8") as concat:
         for index, (speaker, text, voice) in enumerate(turns, start=1):
@@ -229,11 +245,15 @@ async def make_dialogue(title, narration, captions, output_path):
     with subtitle_path.open("w", encoding="utf-8") as srt:
         for index, (start, end, speaker, text) in enumerate(timeline, start=1):
             srt.write(f"{index}\n{srt_timestamp(start)} --> {srt_timestamp(end)}\n{speaker}: {text}\n\n")
+    word_timing_path = WORK / "word_timing.json"
+    with word_timing_path.open("w", encoding="utf-8") as timing_file:
+        json.dump(word_timeline, timing_file, ensure_ascii=False, indent=2)
+
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_path),
         "-c:a", "libmp3lame", "-q:a", "3", str(output_path),
     ], check=True)
-    return cursor, subtitle_path, bimo_voice, jaka_voice, timeline
+    return cursor, subtitle_path, bimo_voice, jaka_voice, timeline, word_timing_path
 
 def make_music(path, duration):
     rate = 44100
@@ -264,7 +284,7 @@ async def main():
     title, narration, captions = TOPICS[topic_index]
 
     dialogue_path = WORK / "dialogue.mp3"
-    dialogue_duration, subtitle_path, bimo_voice, jaka_voice, timeline = await make_dialogue(
+    dialogue_duration, subtitle_path, bimo_voice, jaka_voice, timeline, word_timing_path = await make_dialogue(
         title, narration, captions, dialogue_path
     )
     duration = max(TARGET_DURATION, math.ceil(dialogue_duration + 2))
@@ -320,6 +340,7 @@ async def main():
     print(f"Topic: {title} | Bimo: {bimo_voice} | Jaka: {jaka_voice}")
     print(f"Resolution: {W}x{H} | FPS: {FPS} | Duration: {duration}s")
     print(f"Dialogue duration: {dialogue_duration:.2f}s | Subtitles: {subtitle_path}")
+    print(f"Word timing metadata: {word_timing_path}")
 
 
 if __name__ == "__main__":
