@@ -59,39 +59,85 @@ def wrap_text(draw, text, selected_font, max_width):
     return lines
 
 
+def draw_person(d, cx, head_y, shirt, shorts, pose, name):
+    """Draw a recurring big-head, small-body cartoon friend."""
+    ink = (55, 43, 38)
+    skin = (224, 164, 119)
+    head_r = 116
+    body_top = head_y + 104
+    body_bottom = body_top + 205
+
+    # Tiny, slightly oversized head and messy hair.
+    d.ellipse((cx-head_r, head_y-head_r, cx+head_r, head_y+head_r),
+              fill=skin, outline=ink, width=9)
+    d.pieslice((cx-head_r-5, head_y-head_r-18, cx+head_r+5, head_y+35),
+               180, 355, fill=(57, 43, 34))
+    d.ellipse((cx-47, head_y-8, cx-25, head_y+17), fill=ink)
+    d.ellipse((cx+25, head_y-8, cx+47, head_y+17), fill=ink)
+    d.arc((cx-43, head_y+28, cx+43, head_y+91), 8, 170, fill=(120, 55, 48), width=7)
+    d.ellipse((cx-78, head_y+34, cx-48, head_y+55), fill=(235, 135, 123))
+    d.ellipse((cx+48, head_y+34, cx+78, head_y+55), fill=(235, 135, 123))
+
+    # Small, worn shirt with visible patches.
+    d.rounded_rectangle((cx-76, body_top, cx+76, body_bottom),
+                        radius=34, fill=shirt, outline=ink, width=8)
+    d.polygon([(cx-75, body_top+155), (cx-20, body_top+145),
+               (cx-12, body_top+178), (cx-66, body_top+190)],
+              fill=(211, 190, 143), outline=ink)
+    d.line((cx+18, body_top+38, cx+47, body_top+75), fill=(235, 225, 190), width=7)
+
+    # Short legs and mismatched sandals.
+    d.line((cx-38, body_bottom-2, cx-48, body_bottom+93), fill=(65, 54, 47), width=22)
+    d.line((cx+38, body_bottom-2, cx+50, body_bottom+93), fill=(65, 54, 47), width=22)
+    d.line((cx-48, body_bottom+92, cx-77, body_bottom+98), fill=(120, 75, 48), width=17)
+    d.line((cx+50, body_bottom+92, cx+80, body_bottom+98), fill=(120, 75, 48), width=17)
+
+    # Arms change pose from scene to scene.
+    arm_y = body_top + 55
+    if pose % 4 == 0:  # explaining
+        d.line((cx-65, arm_y, cx-135, arm_y-55), fill=skin, width=27)
+        d.line((cx+65, arm_y, cx+120, arm_y+65), fill=skin, width=27)
+    elif pose % 4 == 1:  # thinking
+        d.line((cx-65, arm_y, cx-112, arm_y+80), fill=skin, width=27)
+        d.line((cx+65, arm_y, cx+90, head_y+48), fill=skin, width=27)
+    elif pose % 4 == 2:  # encouraging
+        d.line((cx-65, arm_y, cx-130, arm_y-65), fill=skin, width=27)
+        d.line((cx+65, arm_y, cx+135, arm_y-70), fill=skin, width=27)
+    else:  # listening
+        d.line((cx-65, arm_y, cx-105, arm_y+80), fill=skin, width=27)
+        d.line((cx+65, arm_y, cx+115, arm_y+80), fill=skin, width=27)
+
+    d.text((cx, body_bottom+125), name, font=font(27, True), fill=(65, 68, 65), anchor="mm")
+
+
 def draw_scene(index, title, caption):
     color = PALETTES[index % len(PALETTES)]
     im = Image.new("RGB", (W, H), (241, 247, 244))
     d = ImageDraw.Draw(im)
 
     # Header and title card.
-    d.rectangle((0, 0, W, 470), fill=color)
+    d.rectangle((0, 0, W, 440), fill=color)
     d.ellipse((W - 360, -180, W + 120, 300), fill=tuple(min(255, v + 22) for v in color))
-    d.text((72, 82), "PENGETAHUAN SEDERHANA", font=font(34, True), fill="white")
-    title_font = font(66, True)
+    d.text((72, 70), "DUA SAHABAT • CERITA MOTIVASI", font=font(31, True), fill="white")
+    title_font = font(65, True)
     title_lines = wrap_text(d, title, title_font, W - 150)
-    title_y = 190
+    title_y = 170
     for line in title_lines[:2]:
         d.text((72, title_y), line, font=title_font, fill="white")
-        title_y += 86
+        title_y += 83
 
-    # Friendly illustrated character.
-    cx, cy = W // 2, 900
-    d.ellipse((cx - 190, cy - 220, cx + 190, cy + 160), fill=(245, 190, 145), outline=(70, 55, 48), width=10)
-    d.pieslice((cx - 200, cy - 245, cx + 200, cy + 130), 180, 360, fill=(55, 43, 35))
-    d.ellipse((cx - 78, cy - 40, cx - 40, cy - 2), fill=(35, 35, 35))
-    d.ellipse((cx + 40, cy - 40, cx + 78, cy - 2), fill=(35, 35, 35))
-    d.arc((cx - 65, cy + 18, cx + 65, cy + 115), 10, 170, fill=(120, 55, 48), width=9)
-    d.rounded_rectangle((cx - 245, cy + 145, cx + 245, cy + 600), radius=120, fill=color, outline=(50, 55, 55), width=9)
-    d.line((cx - 190, cy + 245, cx - 330, cy + 390), fill=(245, 190, 145), width=55)
-    d.line((cx + 190, cy + 245, cx + 330, cy + 390), fill=(245, 190, 145), width=55)
+    # Recurring duo: Bimo (green) and Jaka (ochre), with small bodies and large heads.
+    d.ellipse((90, 625, W-90, 1450), fill=(226, 235, 228))
+    d.ellipse((145, 1260, W-145, 1455), fill=(211, 224, 214))
+    draw_person(d, W//2-190, 900, (73, 119, 91), (92, 77, 61), index, "BIMO")
+    draw_person(d, W//2+190, 900, (190, 139, 65), (83, 76, 68), index+1, "JAKA")
 
     # Caption panel.
     panel = (58, 1510, W - 58, 1810)
     d.rounded_rectangle(panel, radius=42, fill="white", outline=color, width=8)
-    caption_font = font(58, True)
+    caption_font = font(51, True)
     lines = wrap_text(d, caption, caption_font, W - 190)
-    line_height = 78
+    line_height = 68
     y = panel[1] + (panel[3] - panel[1] - min(len(lines), 3) * line_height) // 2
     for line in lines[:3]:
         box = d.textbbox((0, 0), line, font=caption_font)
@@ -101,7 +147,6 @@ def draw_scene(index, title, caption):
 
     d.text((70, 1850), "Belajar  •  Bertumbuh  •  Berbuat baik", font=font(28), fill=(75, 90, 85))
     im.save(FRAMES / f"scene{index + 1}.jpg", quality=94, optimize=True)
-
 
 def probe_duration(path):
     result = subprocess.run(
