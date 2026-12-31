@@ -65,5 +65,23 @@ class SvgRendererTests(unittest.TestCase):
             self.assertEqual(keys, set(LAYER_PARTS))
 
 
+    def test_eye_openness_animates_and_can_be_overridden(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root_dir = Path(temp)
+            build_character("BIMO", root_dir)
+            open_root = ET.fromstring(render_svg("BIMO", time_seconds=0.0, asset_root=root_dir))
+            closed_root = ET.fromstring(render_svg("BIMO", time_seconds=0.09, asset_root=root_dir))
+            forced_root = ET.fromstring(render_svg(
+                "BIMO", time_seconds=0.0, asset_root=root_dir,
+                facial_state={"eye_open": 0.25},
+            ))
+            get_eye = lambda root: next(node for node in root if node.attrib.get("id") == "eyes")
+            open_eye, closed_eye, forced_eye = map(get_eye, (open_root, closed_root, forced_root))
+            self.assertEqual(open_eye.attrib["data-eye-open"], "1.000")
+            self.assertEqual(closed_eye.attrib["data-eye-open"], "0.000")
+            self.assertEqual(forced_eye.attrib["data-eye-open"], "0.250")
+            self.assertIn("scale(1 0.0000)", closed_eye[0].attrib["transform"])
+
+
 if __name__ == "__main__":
     unittest.main()
