@@ -1,0 +1,41 @@
+import unittest
+
+from scene_director import build_shot_plan, camera_at, shot_at, validate_shot_plan
+
+
+DIALOGUE = (
+    (0.0, 2.0, "BIMO", "Bagaimana memulainya?"),
+    (2.0, 5.5, "JAKA", "Mulailah dari langkah kecil."),
+    (5.5, 7.0, "BIMO", "Jadi jangan menyerah?"),
+    (7.0, 9.0, "JAKA", "Betul, teruslah mencoba."),
+)
+
+
+class SceneDirectorTests(unittest.TestCase):
+    def test_builds_valid_shots_for_each_turn(self):
+        shots = build_shot_plan(DIALOGUE)
+        self.assertEqual(len(shots), len(DIALOGUE))
+        self.assertEqual(validate_shot_plan(shots), ())
+        self.assertEqual(shots[0].kind, "two_shot")
+        self.assertEqual(shots[1].kind, "speaker_closeup")
+        self.assertEqual(shots[2].kind, "reaction")
+        self.assertEqual(shots[-1].focus, "BOTH")
+
+    def test_shot_lookup_and_gaps(self):
+        shots = build_shot_plan(DIALOGUE)
+        self.assertEqual(shot_at(shots, 2.5).focus, "JAKA")
+        self.assertIsNone(shot_at(shots, 9.5))
+
+    def test_camera_returns_smooth_transition_values(self):
+        shots = build_shot_plan(DIALOGUE)
+        state = camera_at(shots, 4.9)
+        self.assertGreaterEqual(state["scale"], 1.0)
+        self.assertLessEqual(state["transition_progress"], 1.0)
+
+    def test_invalid_timeline_rejected(self):
+        with self.assertRaises(ValueError):
+            build_shot_plan(((2, 1, "BIMO", "bad"),))
+
+
+if __name__ == "__main__":
+    unittest.main()
