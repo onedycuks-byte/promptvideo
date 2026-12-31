@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,6 +18,7 @@ EXPECTED_CLIPS = [
     "Idle", "Walk", "Run", "Jump", "Wave", "Dance",
     "Punch", "Kick", "Crouch idle", "Victory", "Zombie walk", "Fall down",
 ]
+VISUAL_OUTPUT = ROOT / "artifacts/nassaurus-character-review"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -83,6 +85,22 @@ def main() -> None:
                 }""",
                 {"base": base, "expectedClips": EXPECTED_CLIPS},
             )
+            # Capture the actual character-import harness once per animation.
+            # These are QA review images, not production renders.
+            review_page = browser.new_page(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
+            review_page.goto(base + "/nassaurus/renderer/character_import_integration.html", wait_until="networkidle")
+            review_page.wait_for_function(
+                "() => document.querySelector('#clip') && !document.querySelector('#clip').disabled && window.__NASSAURUS_CHARACTER_IMPORT__?.status === 'PASS'",
+                timeout=60000,
+            )
+            VISUAL_OUTPUT.mkdir(parents=True, exist_ok=True)
+            review_page.screenshot(path=str(VISUAL_OUTPUT / "00-character-overview.png"), full_page=True)
+            for clip_name in EXPECTED_CLIPS:
+                review_page.locator("#clip").select_option(label=clip_name)
+                review_page.wait_for_timeout(650)
+                safe_name = re.sub(r"[^a-z0-9]+", "-", clip_name.lower()).strip("-")
+                review_page.screenshot(path=str(VISUAL_OUTPUT / f"{safe_name}.png"), full_page=True)
+            print("VISUAL REVIEW ARTIFACTS:", len(EXPECTED_CLIPS) + 1, "PNG files at", VISUAL_OUTPUT)
             browser.close()
     finally:
         server.shutdown()
