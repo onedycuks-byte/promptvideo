@@ -53,6 +53,18 @@ class SvgRendererTests(unittest.TestCase):
             self.assertGreater(float(wide_ellipse.attrib["rx"]), float(round_ellipse.attrib["rx"]))
             self.assertNotEqual(wide_ellipse.attrib["ry"], round_ellipse.attrib["ry"])
 
+    def test_smile_viseme_is_rendered_as_a_moving_mouth_not_a_static_line(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root_dir = Path(temp)
+            build_character("BIMO", root_dir)
+            root = ET.fromstring(render_svg(
+                "BIMO", asset_root=root_dir,
+                facial_state={"mouth_shape": "smile", "mouth_open": 0.7},
+            ))
+            mouth = next(node for node in root if node.attrib.get("id") == "mouth")
+            ellipse = next(node for node in mouth if node.tag == f"{{{SVG_NS}}}ellipse")
+            self.assertGreater(float(ellipse.attrib["ry"]), 0.0)
+
     def test_missing_required_asset_has_clear_error(self):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(FileNotFoundError, "required character layer"):
