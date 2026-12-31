@@ -20,8 +20,8 @@ jobs:
 
       - name: Extract original v24 engine bundle
         run: |
-          test -s nassaurus/renderer/v24-source-bundle.zip
-          unzip -o nassaurus/renderer/v24-source-bundle.zip -d .
+          test -s nassaurus/renderer/nassaurus-v24-full-engine-port.zip
+          unzip -o nassaurus/renderer/nassaurus-v24-full-engine-port.zip -d .
           test -s nassaurus/renderer/v24/engine.js
           test "$(sha256sum nassaurus/renderer/v24/engine.js | cut -d' ' -f1)" = "072d3c9e1a7dd8e72d54e9b04d6849067d7b3bc209e6fc1ce30b6a726a83b101"
 
