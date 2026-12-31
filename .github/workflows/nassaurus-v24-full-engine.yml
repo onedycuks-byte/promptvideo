@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "nassaurus/renderer/v24-source-bundle.zip"
+      - "nassaurus/renderer/nassaurus-v24-full-engine-port.zip"
       - ".github/workflows/nassaurus-v24-full-engine.yml"
 
 permissions:
