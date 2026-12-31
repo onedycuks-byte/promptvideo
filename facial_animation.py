@@ -55,6 +55,7 @@ def build_facial_state(
     gaze_target="BOTH",
     intensity=1.0,
     text="",
+    mouth_override=None,
 ):
     """Return normalized face controls for one character at one timestamp."""
     name = character.upper()
@@ -96,6 +97,9 @@ def build_facial_state(
         mouth_open = _clamp((0.12 + 0.78 * pulse) * strength)
         mouth_shape = "wide" if expression == "surprised" else "smile" if expression in ("happy", "encouraging") else "open"
 
+    if mouth_override is not None:
+        mouth_shape = mouth_override.get("mouth_shape", mouth_shape)
+        mouth_open = _clamp(mouth_override.get("mouth_open", mouth_open)) * strength
     head_turn = max(-1.0, min(1.0, gaze[0] * 2.0 * strength))
     return asdict(FacialState(
         eye_open=1.0 - blink,
