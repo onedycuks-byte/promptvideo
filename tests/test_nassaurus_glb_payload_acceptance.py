@@ -34,7 +34,7 @@ class GlbPayloadAcceptanceTests(unittest.TestCase):
                 declared = 8 - padding
                 report = inspect_glb_payload(make_glb(self.doc(declared), b"abcdefgh"))
                 self.assertTrue(report["valid"], report["errors"])
-                self.assertEqual(report["padding_bytes"], length)
+                self.assertEqual(report["padding_bytes"], padding)
 
     def test_bin_shorter_than_declared_buffer_fails(self):
         report = inspect_glb_payload(make_glb(self.doc(8), b"abcd"))
