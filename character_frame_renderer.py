@@ -12,6 +12,7 @@ from build_character_assets import build_character
 from character_assets import asset_manifest
 from svg_renderer import render_svg
 from timeline_engine import frame_at, validate_timeline
+from cartoon_effects import cartoon_effect_state, squash_stretch_at
 
 NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", NS)
@@ -144,19 +145,62 @@ def build_frame_svg(
             pose_data["composition"]["motion_intensity"], pose_data["facial"]
         ))
         visibility = camera.get("visibility", {}).get(name, 1.0 if camera["focus"] == "BOTH" or camera["focus"] == name else 0.0)
+        effects = cartoon_effect_state(
+            pose, expression, time_seconds,
+            intensity=pose_data["composition"].get("motion_intensity", 1.0),
+        )
+        squash_x, squash_y = squash_stretch_at(
+            time_seconds, pose,
+            intensity=pose_data["composition"].get("motion_intensity", 1.0),
+        )
+        translate_x = centers[name] - 500 * scale + camera.get("x", 0.0) * width
+        translate_y = 650 + camera.get("y", 0.0) * height + 1000 * scale * (1.0 - squash_y)
         wrapper = _add(root, "g", {
             "id": name.lower(),
             "opacity": f"{visibility:.3f}",
-            "transform": f"translate({centers[name] - 500 * scale + camera.get('x', 0.0) * width:.2f} {650 + camera.get('y', 0.0) * height:.2f}) scale({scale:.4f})",
+            "transform": f"translate({translate_x:.2f} {translate_y:.2f}) scale({scale * squash_x:.4f} {scale * squash_y:.4f})",
             "data-speaking": "true" if name == speaker else "false",
             "data-camera-visible": "true" if visibility >= 0.999 else "false",
             "data-viseme": (pose_data.get("viseme") or {}).get("symbol", "REST"),
             "data-mouth-shape": pose_data["facial"]["mouth_shape"],
             "data-mouth-open": f"{pose_data['facial']['mouth_open']:.3f}",
+            "data-cartoon-squash-x": f"{squash_x:.4f}",
+            "data-cartoon-squash-y": f"{squash_y:.4f}",
         })
         for child in list(character_svg):
             if child.tag != _tag("title"):
                 wrapper.append(child)
+
+    # Cartoon accents are drawn above the character layer and below captions.
+    for name in ("BIMO", "JAKA"):
+        pose_data = state.characters[name]
+        pose = pose_data["composition"]["pose"]
+        expression = pose_data["composition"]["expression"]
+        effects = cartoon_effect_state(
+            pose, expression, time_seconds,
+            intensity=pose_data["composition"].get("motion_intensity", 1.0),
+        )
+        visibility = camera.get("visibility", {}).get(name, 1.0 if camera["focus"] == "BOTH" or camera["focus"] == name else 0.0)
+        if visibility <= 0.05:
+            continue
+        cx = centers[name] + camera.get("x", 0.0) * width
+        foot_y = 650 + camera.get("y", 0.0) * height + 920 * scale
+        if effects["speed_lines"]:
+            lines = _add(root, "g", {"id": f"{name.lower()}-speed-lines", "opacity": f"{visibility * effects['speed_strength']:.3f}", "fill": "none", "stroke": "#FFFFFF", "stroke-width": "13", "stroke-linecap": "round"})
+            for offset in (-110, -55, 0):
+                _add(lines, "path", {"d": f"M{cx - 210 + offset:.1f} {foot_y - 210 + offset * 0.12:.1f} l-72 24"})
+        if effects["dust_puff"]:
+            dust = _add(root, "g", {"id": f"{name.lower()}-dust-puff", "opacity": f"{visibility * effects['dust_strength']:.3f}", "fill": "#D6C8A8", "stroke": "#A99672", "stroke-width": "5"})
+            for dx, dy, rx, ry in ((-70, 0, 34, 20), (-30, -18, 28, 22), (12, -4, 38, 24)):
+                _add(dust, "ellipse", {"cx": f"{cx + dx:.1f}", "cy": f"{foot_y + dy:.1f}", "rx": str(rx), "ry": str(ry)})
+        if effects["impact_burst"]:
+            burst = _add(root, "g", {"id": f"{name.lower()}-impact-burst", "opacity": f"{visibility * effects['impact_strength']:.3f}", "fill": "#FFD45C", "stroke": "#E58B32", "stroke-width": "8", "stroke-linejoin": "round"})
+            points = []
+            for index in range(16):
+                angle = math.pi * 2 * index / 16
+                radius = 76 if index % 2 == 0 else 35
+                points.append(f"{cx + math.cos(angle) * radius:.1f},{foot_y - 420 + math.sin(angle) * radius:.1f}")
+            _add(burst, "polygon", {"points": " ".join(points)})
 
     _add(root, "rect", {
         "x": "58", "y": "1510", "width": str(width - 116), "height": "300",
