@@ -6,7 +6,7 @@ import math
 from typing import Dict, Tuple
 
 from character_rig import (
-    BIMO_RIG, JAKA_RIG, POSE_LIBRARY, EXPRESSIONS, pose_at, refine_pose, validate_rig,
+    BIMO_RIG, JAKA_RIG, POSE_LIBRARY, EXPRESSIONS, pose_at, refine_pose, apply_gesture, validate_rig,
 )
 from character_assets import asset_manifest
 
@@ -48,7 +48,8 @@ def compose_character(character_name: str, pose_name: str = "idle",
                       time_seconds: float = 0.0,
                       expression_name: str = "neutral",
                       motion_intensity: float = 1.0,
-                      facial_state: dict | None = None) -> dict:
+                      facial_state: dict | None = None,
+                      gesture: str = "idle") -> dict:
     """Return ordered asset layers and hierarchical SVG transforms."""
     name = character_name.upper()
     if name not in RIGS:
@@ -65,6 +66,7 @@ def compose_character(character_name: str, pose_name: str = "idle",
 
     pose = pose_at(POSE_LIBRARY[pose_name], time_seconds)
     pose = refine_pose(pose, time_seconds, pose_name, motion_intensity)
+    pose = apply_gesture(pose, gesture, time_seconds, motion_intensity)
     expression = EXPRESSIONS[expression_name]
     parts = {part.name: part for part in rig.parts}
     world: Dict[str, Tuple[float, ...]] = {}
@@ -92,6 +94,7 @@ def compose_character(character_name: str, pose_name: str = "idle",
     return {
         "character": name,
         "pose": pose_name,
+        "gesture": gesture,
         "expression": expression_name,
         "time_seconds": float(time_seconds),
         "motion_intensity": max(0.0, min(1.0, float(motion_intensity))),
