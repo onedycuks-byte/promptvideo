@@ -59,5 +59,18 @@ class TimelineEngineTests(unittest.TestCase):
             frame_at(DIALOGUE, -1)
 
 
+    def test_frame_uses_absolute_tts_word_timing_when_provided(self):
+        words = (
+            {"text": "Mulai", "start": 2.1, "end": 2.6, "speaker": "JAKA"},
+            {"text": "kecil", "start": 3.0, "end": 3.5, "speaker": "JAKA"},
+        )
+        speaking = frame_at(DIALOGUE, 2.2, word_timeline=words)
+        pause = frame_at(DIALOGUE, 2.8, word_timeline=words)
+        self.assertEqual(speaking.characters["JAKA"]["viseme"]["word"], "Mulai")
+        self.assertEqual(pause.characters["JAKA"]["viseme"]["mouth_shape"], "closed")
+        self.assertEqual(pause.characters["JAKA"]["viseme"]["mouth_open"], 0.0)
+        self.assertIsNone(speaking.characters["BIMO"]["viseme"])
+
+
 if __name__ == "__main__":
     unittest.main()
