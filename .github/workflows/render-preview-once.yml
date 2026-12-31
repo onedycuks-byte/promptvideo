@@ -1,4 +1,5 @@
 name: PromptVideo One-time Preview Render
+# Safe audio-regression preview: dialogue-only MP4, no publishing step.
 
 on:
   push:
