@@ -1,0 +1,82 @@
+name: PromptVideo Render Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "generate.py"
+      - "requirements.txt"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m py_compile generate.py upload_youtube.py
+
+      - name: Render test video
+        env:
+          VIDEO_SLOT: "1"
+          VIDEO_WIDTH: "1080"
+          VIDEO_HEIGHT: "1920"
+          VIDEO_FPS: "24"
+          VIDEO_DURATION: "30"
+          TTS_VOICE: id-ID-ArdiNeural
+        run: python generate.py
+
+      - name: Verify MP4 dimensions, duration, and audio
+        shell: bash
+        run: |
+          VIDEO=$(find output -maxdepth 1 -type f -name '*.mp4' | head -n 1)
+          test -n "$VIDEO"
+          python - "$VIDEO" <<'PY'
+          import json
+          import subprocess
+          import sys
+
+          video = sys.argv[1]
+          raw = subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_streams", "-show_format",
+              "-of", "json", video
+          ], text=True)
+          data = json.loads(raw)
+          streams = data["streams"]
+          video_stream = next(s for s in streams if s["codec_type"] == "video")
+          audio_stream = next(s for s in streams if s["codec_type"] == "audio")
+          duration = float(data["format"]["duration"])
+          assert video_stream["width"] == 1080, video_stream
+          assert video_stream["height"] == 1920, video_stream
+          assert audio_stream["codec_name"] == "aac", audio_stream
+          assert duration >= 30, duration
+          print(f"PASS: {video} | 1080x1920 | {duration:.2f}s | audio={audio_stream['codec_name']}")
+          PY
+
+      - name: Upload validation video
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptvideo-validation
+          path: output/*.mp4
+          retention-days: 3
