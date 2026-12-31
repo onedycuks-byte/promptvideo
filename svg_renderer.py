@@ -100,19 +100,35 @@ def render_svg(
                 "data-mouth-open": f'{float(face.get("mouth_open", 0.0)):.3f}',
             })
             opening = max(0.0, min(1.0, float(face.get("mouth_open", 0.0))))
-            if opening > 0.08:
-                ET.SubElement(mouth, _tag("ellipse"), {
-                    "cx": "500", "cy": "410",
-                    "rx": str(18 + 20 * opening),
-                    "ry": str(5 + 28 * opening),
-                    "fill": "#692A2B", "stroke": "#372B26", "stroke-width": "9",
-                })
-            else:
+            shape = str(face.get("mouth_shape", "closed")).casefold()
+            if shape in ("closed", "smile") or opening <= 0.04:
+                curve = "M455 405 Q500 440 545 405" if shape == "smile" else "M462 414 Q500 420 538 414"
                 ET.SubElement(mouth, _tag("path"), {
-                    "d": "M455 405 Q500 440 545 405",
-                    "fill": "none", "stroke": "#783D39",
+                    "d": curve, "fill": "none", "stroke": "#783D39",
                     "stroke-width": "13", "stroke-linecap": "round",
                 })
+            else:
+                # Preserve the actual viseme family in the artwork rather than
+                # reducing every spoken sound to the same oval mouth.
+                dimensions = {
+                    "wide": (24 + 25 * opening, 5 + 24 * opening),
+                    "open": (20 + 18 * opening, 8 + 27 * opening),
+                    "round": (12 + 15 * opening, 14 + 24 * opening),
+                    "teeth": (25 + 15 * opening, 5 + 12 * opening),
+                    "slightly_open": (22 + 12 * opening, 4 + 8 * opening),
+                    "laugh": (28 + 18 * opening, 12 + 23 * opening),
+                }
+                rx, ry = dimensions.get(shape, dimensions["open"])
+                ET.SubElement(mouth, _tag("ellipse"), {
+                    "cx": "500", "cy": "410",
+                    "rx": f"{rx:.2f}", "ry": f"{ry:.2f}",
+                    "fill": "#692A2B", "stroke": "#372B26", "stroke-width": "9",
+                })
+                if shape in ("teeth", "laugh"):
+                    ET.SubElement(mouth, _tag("path"), {
+                        "d": f"M{500-rx+5:.2f} 405 Q500 {405-ry*.25:.2f} {500+rx-5:.2f} 405 L{500+rx-5:.2f} 412 Q500 412 {500-rx+5:.2f} 412 Z",
+                        "fill": "#FFF8E8", "stroke": "none",
+                    })
             continue
 
         source_root = _load_svg_root(str(path.resolve()))
