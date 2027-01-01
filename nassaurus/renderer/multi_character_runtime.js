@@ -176,13 +176,86 @@ function createMultiCharacterRuntime(THREE, options = {}) {
     };
   }
 
+  function applyPlacements(placements) {
+    ensureActive();
+    if (!Array.isArray(placements)) {
+      throw new MultiCharacterRuntimeError("placements must be an array");
+    }
+    const seen = new Set();
+    const prepared = placements.map((item, index) => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) {
+        throw new MultiCharacterRuntimeError("placement[" + index + "] must be an object");
+      }
+      const actorId = item.actor_id;
+      if (typeof actorId !== "string" || !actors.has(actorId)) {
+        throw new MultiCharacterRuntimeError("placement references unknown actor: " + actorId);
+      }
+      if (seen.has(actorId)) {
+        throw new MultiCharacterRuntimeError("placement actor ids must be unique per batch");
+      }
+      seen.add(actorId);
+      function vector(value, field) {
+        if (value == null) return null;
+        if (!Array.isArray(value) || value.length !== 3 ||
+            value.some(v => typeof v !== "number" || !Number.isFinite(v))) {
+          throw new MultiCharacterRuntimeError(field + " must contain three finite numbers");
+        }
+        return value.slice();
+      }
+      const position = vector(item.position, "position");
+      const rotation = vector(item.rotation, "rotation");
+      const target = item.look_at_actor_id == null ? null : item.look_at_actor_id;
+      if (target !== null && (typeof target !== "string" || target === actorId || !actors.has(target))) {
+        throw new MultiCharacterRuntimeError("look_at_actor_id must reference another loaded actor");
+      }
+      if (!position && !rotation && !target) {
+        throw new MultiCharacterRuntimeError("placement must define position, rotation or facing target");
+      }
+      const root = actors.get(actorId).root;
+      if (position && (!root.position || typeof root.position.set !== "function")) {
+        throw new MultiCharacterRuntimeError("actor root does not support position.set");
+      }
+      if (rotation && (!root.rotation || typeof root.rotation.set !== "function")) {
+        throw new MultiCharacterRuntimeError("actor root does not support rotation.set");
+      }
+      if (target && typeof root.lookAt !== "function") {
+        throw new MultiCharacterRuntimeError("actor root does not support lookAt");
+      }
+      return { actorId, root, position, rotation, target };
+    });
+    for (const item of prepared) {
+      if (item.position) item.root.position.set(...item.position);
+      if (item.rotation) item.root.rotation.set(...item.rotation);
+    }
+    for (const item of prepared) {
+      if (item.target) item.root.lookAt(actors.get(item.target).root.position);
+    }
+    return { applied_actor_count: prepared.length };
+  }
+
+  function getActorTransform(actorId) {
+    const record = actors.get(actorId);
+    if (!record) return null;
+    const position = record.root.position;
+    const rotation = record.root.rotation;
+    const lookAt = record.root.lookAt;
+    return {
+      actor_id: actorId,
+      position: position ? [position.x, position.y, position.z] : null,
+      rotation: rotation ? [rotation.x, rotation.y, rotation.z] : null,
+      look_at_actor_id: lookAt && lookAt.lookedAtActorId ? lookAt.lookedAtActorId : null,
+      look_at_position: lookAt && lookAt.lookedAt
+        ? [lookAt.lookedAt.x, lookAt.lookedAt.y, lookAt.lookedAt.z] : null
+    };
+  }
+
   function dispose() {
     if (disposed) return;
     for (const actorId of Array.from(actors.keys())) removeActor(actorId);
     disposed = true;
   }
 
-  return { addActor, play, update, removeActor, getActor, dispose };
+  return { addActor, play, update, removeActor, getActor, applyPlacements, getActorTransform, dispose };
 }
 
 const NassaurusMultiCharacterRuntime = {
