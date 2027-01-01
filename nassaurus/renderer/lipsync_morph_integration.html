@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Stage 6T: live absolute-time viseme events applied to GLTFLoader morph targets. -->
+<script src="./lipsync_runtime_adapter.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import { GLTFLoader } from "./node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+function fixture(){
+ const chunks=[],views=[];let length=0;
+ function add(a){while(length%4){chunks.push(new Uint8Array([0]));length++;}
+  const b=new Uint8Array(a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)),o=length;
+  chunks.push(b);length+=b.byteLength;views.push({buffer:0,byteOffset:o,byteLength:b.byteLength});return views.length-1;}
+ const pos=add(new Float32Array([0,0,0,0,1,0,1,0,0]));
+ const jaw=add(new Float32Array([0,0,0,0,0.3,0,0,0.3,0]));
+ const close=add(new Float32Array([0,0,0,0,-0.1,0,0,-0.1,0]));
+ const idx=add(new Uint16Array([0,1,2]));
+ const bin=new Uint8Array(length);let cursor=0;for(const c of chunks){bin.set(c,cursor);cursor+=c.byteLength;}
+ let s="";for(let i=0;i<bin.length;i+=0x8000)s+=String.fromCharCode(...bin.subarray(i,i+0x8000));
+ return {asset:{version:"2.0",generator:"Nassaurus Stage 6T lipsync fixture"},scene:0,scenes:[{nodes:[0]},
+ ],nodes:[{name:"RianFace",mesh:0}],meshes:[{name:"Face",weights:[0,0],extras:{targetNames:["JawOpen","LipClose"]},
+ primitives:[{attributes:{POSITION:0},indices:3,targets:[{POSITION:1},{POSITION:2}]}]}],
+ buffers:[{byteLength:bin.length,uri:"data:application/octet-stream;base64,"+btoa(s)}],bufferViews:views,
+ accessors:[
+ {bufferView:pos,componentType:5126,count:3,type:"VEC3",min:[0,0,0],max:[1,1,0]},
+ {bufferView:jaw,componentType:5126,count:3,type:"VEC3"},
+ {bufferView:close,componentType:5126,count:3,type:"VEC3"},
+ {bufferView:idx,componentType:5123,count:3,type:"SCALAR",min:[0],max:[2]}
+ ]};
+}
+try{
+ const gltf=await new Promise((resolve,reject)=>new GLTFLoader().parse(fixture(),"",resolve,reject));
+ const mesh=gltf.scene.getObjectByName("RianFace");
+ if(!mesh||!mesh.isMesh)throw new Error("GLTFLoader did not create RianFace");
+ if(mesh.morphTargetDictionary?.JawOpen!==0||mesh.morphTargetDictionary?.LipClose!==1)
+  throw new Error("Expected JawOpen and LipClose morph targets");
+ const runtime=window.NassaurusLipSyncRuntime.createLipSyncRuntime(mesh,{
+  speaker:"Bimo",
+  timeline:[
+   {symbol:"A",start:0,end:1,mouth_open:0.8,speaker:"Bimo"},
+   {symbol:"MBP",start:1,end:2,mouth_open:0,speaker:"Bimo"}
+  ],
+  mapping:{
+   A:{JawOpen:1},
+   MBP:{JawOpen:0,LipClose:{mode:"absolute",value:1}}
+  }
+ });
+ const a=runtime.applyAt(0.5),aJaw=mesh.morphTargetInfluences[0],aClose=mesh.morphTargetInfluences[1];
+ const mbp=runtime.applyAt(1.5),mbpJaw=mesh.morphTargetInfluences[0],mbpClose=mesh.morphTargetInfluences[1];
+ const rest=runtime.applyAt(2.1),restJaw=mesh.morphTargetInfluences[0],restClose=mesh.morphTargetInfluences[1];
+ if(Math.abs(aJaw-0.8)>0.001||Math.abs(aClose)>0.001)throw new Error("A viseme mismatch: "+JSON.stringify(mesh.morphTargetInfluences));
+ if(Math.abs(mbpJaw)>0.001||Math.abs(mbpClose-1)>0.001)throw new Error("MBP closure mismatch: "+JSON.stringify(mesh.morphTargetInfluences));
+ if(rest.active||Math.abs(restJaw)>0.001||Math.abs(restClose)>0.001)throw new Error("REST state did not reset controlled morphs");
+ runtime.dispose();
+ window.__NASSAURUS_LIPSYNC_TEST__={status:"PASS",speaker:"Bimo",morph_targets:mesh.morphTargetDictionary,
+  A:{mouth_open:a.mouth_open,jaw_open:aJaw,lip_close:aClose},
+  MBP:{mouth_open:mbp.mouth_open,jaw_open:mbpJaw,lip_close:mbpClose},
+  REST:{active:rest.active,jaw_open:restJaw,lip_close:restClose}};
+}catch(e){window.__NASSAURUS_LIPSYNC_TEST__={status:"FAIL",error:String(e&&e.stack||e)};}
+</script>

@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Stage 6P live skinning fixture; exercised by the experimental renderer workflow. -->
+<script src="./animation_runtime_adapter.js"></script>
+<script src="./skinned_rig_runtime.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "./node_modules/three/build/three.module.js";
+import { GLTFLoader } from "./node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+
+function makeFixture() {
+  const chunks = [];
+  let length = 0;
+  const views = [];
+  function append(typed) {
+    while (length % 4) { chunks.push(new Uint8Array([0])); length += 1; }
+    const bytes = new Uint8Array(typed.buffer.slice(typed.byteOffset, typed.byteOffset + typed.byteLength));
+    const offset = length;
+    chunks.push(bytes);
+    length += bytes.byteLength;
+    views.push({ buffer: 0, byteOffset: offset, byteLength: bytes.byteLength });
+    return views.length - 1;
+  }
+  const positions = append(new Float32Array([0,0,0, 0,1,0, 0,0,1]));
+  const joints = append(new Uint8Array([0,0,0,0, 1,0,0,0, 1,0,0,0]));
+  const weights = append(new Float32Array([1,0,0,0, 1,0,0,0, 1,0,0,0]));
+  const indices = append(new Uint16Array([0,1,2]));
+  const identity = [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+  const inverseBind = append(new Float32Array([...identity, ...identity]));
+  const times = append(new Float32Array([0,1]));
+  const translations = append(new Float32Array([0,0,0, 1,0,0]));
+  const binary = new Uint8Array(length);
+  let cursor = 0;
+  for (const chunk of chunks) { binary.set(chunk, cursor); cursor += chunk.byteLength; }
+  let binaryString = "";
+  for (let i=0; i<binary.length; i+=0x8000) binaryString += String.fromCharCode(...binary.subarray(i, i+0x8000));
+  const uri = "data:application/octet-stream;base64," + btoa(binaryString);
+  const accessors = [
+    {bufferView:positions,componentType:5126,count:3,type:"VEC3",min:[0,0,0],max:[0,1,1]},
+    {bufferView:joints,componentType:5121,count:3,type:"VEC4"},
+    {bufferView:weights,componentType:5126,count:3,type:"VEC4"},
+    {bufferView:indices,componentType:5123,count:3,type:"SCALAR",min:[0],max:[2]},
+    {bufferView:inverseBind,componentType:5126,count:2,type:"MAT4"},
+    {bufferView:times,componentType:5126,count:2,type:"SCALAR",min:[0],max:[1]},
+    {bufferView:translations,componentType:5126,count:2,type:"VEC3",min:[0,0,0],max:[1,0,0]}
+  ];
+  return {
+    asset:{version:"2.0",generator:"Nassaurus Stage 6P two-bone skinning fixture"},
+    scene:0,scenes:[{nodes:[0,2]}],
+    nodes:[{name:"RootBone",children:[1]},{name:"ChildBone"},{name:"SkinnedCharacter",mesh:0,skin:0}],
+    meshes:[{name:"TriangleSkin",primitives:[{attributes:{POSITION:0,JOINTS_0:1,WEIGHTS_0:2},indices:3}]}],
+    skins:[{name:"TwoBoneRig",inverseBindMatrices:4,skeleton:0,joints:[0,1]}],
+    buffers:[{byteLength:binary.length,uri}],bufferViews:views,accessors,
+    animations:[{name:"MoveChildBone",samplers:[{input:5,output:6,interpolation:"LINEAR"}],channels:[{sampler:0,target:{node:1,path:"translation"}}]}]
+  };
+}
+
+try {
+  const loader = new GLTFLoader();
+  const gltf = await new Promise((resolve,reject)=>loader.parse(makeFixture(),"",resolve,reject));
+  const root = gltf.scene;
+  root.updateMatrixWorld(true);
+  const rootBone = root.getObjectByName("RootBone");
+  const childBone = root.getObjectByName("ChildBone");
+  const mesh = root.getObjectByName("SkinnedCharacter");
+  if (!rootBone || !childBone || !mesh || !mesh.isSkinnedMesh) throw new Error("GLTFLoader did not create expected two-bone skinned mesh");
+  const rig = window.NassaurusSkinnedRigRuntime.inspectSkinnedRig({
+    root, nodeObjects:[rootBone,childBone], mapping:{root:0,child:1}, requiredBones:["root","child"]
+  });
+  if (!rig.valid) throw new Error("Live rig validation failed: "+rig.errors.join("; "));
+  mesh.skeleton.update();
+  const position = mesh.geometry.attributes.position;
+  const rootBefore = mesh.applyBoneTransform(0, new THREE.Vector3().fromBufferAttribute(position,0));
+  const childBefore = mesh.applyBoneTransform(1, new THREE.Vector3().fromBufferAttribute(position,1));
+  const runtime = window.NassaurusAnimationRuntime.createAnimationRuntime(THREE,{root,animations:gltf.animations});
+  runtime.applyFrame({valid:true,commands:[{animation_index:0,time_seconds:0.5,weight:1,duration_seconds:1}]});
+  root.updateMatrixWorld(true);
+  mesh.skeleton.update();
+  const rootAfter = mesh.applyBoneTransform(0, new THREE.Vector3().fromBufferAttribute(position,0));
+  const childAfter = mesh.applyBoneTransform(1, new THREE.Vector3().fromBufferAttribute(position,1));
+  const rootDelta = rootAfter.x-rootBefore.x;
+  const childDelta = childAfter.x-childBefore.x;
+  if (Math.abs(rootDelta)>0.001) throw new Error("Root-weighted vertex moved unexpectedly: "+rootDelta);
+  if (Math.abs(childDelta-0.5)>0.001) throw new Error("Expected child-weighted vertex to deform by +0.5 on X, got "+childDelta);
+  runtime.dispose();
+  window.__NASSAURUS_SKINNED_TEST__ = {
+    status:"PASS",animation:gltf.animations[0].name,skinned_mesh_count:rig.skinned_mesh_count,
+    skeleton_count:rig.skeleton_count,bone_count:rig.total_skeleton_bones,mapping:rig.mapping,
+    root_vertex_delta_x:rootDelta,child_vertex_delta_x:childDelta
+  };
+} catch (error) {
+  window.__NASSAURUS_SKINNED_TEST__ = {status:"FAIL",error:String(error && error.stack || error)};
+}
+</script>

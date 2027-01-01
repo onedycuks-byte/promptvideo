@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Stage 6Q live facial morph fixture; exercised by experimental renderer workflow. -->
+<script src="./animation_runtime_adapter.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "./node_modules/three/build/three.module.js";
+import { GLTFLoader } from "./node_modules/three/examples/jsm/loaders/GLTFLoader.js";
+
+function makeFixture() {
+  const chunks=[]; const views=[]; let length=0;
+  function append(typed) {
+    while(length%4){chunks.push(new Uint8Array([0]));length++;}
+    const bytes=new Uint8Array(typed.buffer.slice(typed.byteOffset,typed.byteOffset+typed.byteLength));
+    const offset=length; chunks.push(bytes); length+=bytes.byteLength;
+    views.push({buffer:0,byteOffset:offset,byteLength:bytes.byteLength});
+    return views.length-1;
+  }
+  const positions=append(new Float32Array([0,0,0, 0,1,0, 1,0,0]));
+  const jawDelta=append(new Float32Array([0,0,0, 0,0.5,0, 0,0.5,0]));
+  const indices=append(new Uint16Array([0,1,2]));
+  const times=append(new Float32Array([0,1]));
+  const weights=append(new Float32Array([0,1]));
+  const binary=new Uint8Array(length); let cursor=0;
+  for(const chunk of chunks){binary.set(chunk,cursor);cursor+=chunk.byteLength;}
+  let encoded="";
+  for(let i=0;i<binary.length;i+=0x8000) encoded+=String.fromCharCode(...binary.subarray(i,i+0x8000));
+  const uri="data:application/octet-stream;base64,"+btoa(encoded);
+  return {
+    asset:{version:"2.0",generator:"Nassaurus Stage 6Q facial morph fixture"},
+    scene:0,scenes:[{nodes:[0]}],
+    nodes:[{name:"RianHead",mesh:0}],
+    meshes:[{name:"RianFace",weights:[0],extras:{targetNames:["JawOpen"]},
+      primitives:[{attributes:{POSITION:0},indices:2,targets:[{POSITION:1}]}]}],
+    buffers:[{byteLength:binary.length,uri}],bufferViews:views,
+    accessors:[
+      {bufferView:positions,componentType:5126,count:3,type:"VEC3",min:[0,0,0],max:[1,1,0]},
+      {bufferView:jawDelta,componentType:5126,count:3,type:"VEC3"},
+      {bufferView:indices,componentType:5123,count:3,type:"SCALAR",min:[0],max:[2]},
+      {bufferView:times,componentType:5126,count:2,type:"SCALAR",min:[0],max:[1]},
+      {bufferView:weights,componentType:5126,count:2,type:"SCALAR",min:[0],max:[1]}
+    ],
+    animations:[{name:"JawOpen",samplers:[{input:3,output:4,interpolation:"LINEAR"}],
+      channels:[{sampler:0,target:{node:0,path:"weights"}}]}]
+  };
+}
+try {
+  const loader=new GLTFLoader();
+  const gltf=await new Promise((resolve,reject)=>loader.parse(makeFixture(),"",resolve,reject));
+  const mesh=gltf.scene.getObjectByName("RianHead");
+  if(!mesh || !mesh.isMesh) throw new Error("GLTFLoader did not create the expected facial mesh");
+  if(!Array.isArray(mesh.morphTargetInfluences) || mesh.morphTargetInfluences.length!==1)
+    throw new Error("Expected exactly one live morph target influence");
+  if(mesh.morphTargetDictionary?.JawOpen!==0)
+    throw new Error("GLTFLoader did not preserve the JawOpen morph target name");
+  const before=mesh.morphTargetInfluences[0];
+  const runtime=window.NassaurusAnimationRuntime.createAnimationRuntime(THREE,{root:gltf.scene,animations:gltf.animations});
+  runtime.applyFrame({valid:true,commands:[{animation_index:0,time_seconds:0.5,weight:1,duration_seconds:1}]});
+  gltf.scene.updateMatrixWorld(true);
+  const after=mesh.morphTargetInfluences[0];
+  if(Math.abs(before)>0.001) throw new Error("Expected initial morph influence 0, got "+before);
+  if(Math.abs(after-0.5)>0.001) throw new Error("Expected JawOpen morph influence 0.5 at t=0.5, got "+after);
+  runtime.dispose();
+  window.__NASSAURUS_MORPH_TEST__={status:"PASS",animation:gltf.animations[0].name,
+    morph_target:"JawOpen",morph_target_index:mesh.morphTargetDictionary.JawOpen,
+    influence_before:before,influence_after:after};
+} catch(error) {
+  window.__NASSAURUS_MORPH_TEST__={status:"FAIL",error:String(error && error.stack || error)};
+}
+</script>

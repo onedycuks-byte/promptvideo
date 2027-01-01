@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "provider": "edge_tts",
+  "characters": {
+    "BIMO": {
+      "promptvideo_speaker": "BIMO",
+      "voice_env": "TTS_VOICE_BIMO",
+      "fallback_env": "TTS_VOICE",
+      "default_voice": "id-ID-ArdiNeural"
+    },
+    "JAKA": {
+      "promptvideo_speaker": "JAKA",
+      "voice_env": "TTS_VOICE_JAKA",
+      "default_voice": "id-ID-GadisNeural"
+    },
+    "NARRATOR": {
+      "promptvideo_speaker": "NARRATOR",
+      "voice_env": "TTS_VOICE_NARRATOR",
+      "fallback_env": "TTS_VOICE",
+      "default_voice": "id-ID-ArdiNeural"
+    },
+    "NASSAURUS": {
+      "promptvideo_speaker": "NASSAURUS",
+      "voice_env": "TTS_VOICE_NASSAURUS",
+      "fallback_env": "TTS_VOICE",
+      "default_voice": "id-ID-ArdiNeural"
+    }
+  },
+  "timing": {
+    "source": "edge_tts_word_boundary",
+    "units": "seconds",
+    "estimated_visemes_allowed": false
+  },
+  "background_music": false
+}

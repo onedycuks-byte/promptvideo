@@ -1,0 +1,47 @@
+name: Nassaurus — Render New GLB Character MP4
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/nassaurus-stage1-foundation
+    paths:
+      - "nassaurus/renderer/render_nassaurus_glb.py"
+      - "characters/nassaurus_rigged_v1/**"
+      - ".github/workflows/nassaurus-glb-mp4.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-new-character:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: nassaurus/renderer/package.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install Three.js
+        working-directory: nassaurus/renderer
+        run: npm install --no-audit --no-fund
+      - name: Install browser and Indonesian neural TTS
+        run: |
+          python -m pip install playwright==1.49.1 edge-tts==7.2.2
+          python -m playwright install --with-deps chromium
+      - name: Render 30-second MP4 with uploaded Nassaurus GLB and ArdiNeural voice
+        run: python nassaurus/renderer/render_nassaurus_glb.py
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: nassaurus-halo-aku-datang-mp4
+          path: artifacts/nassaurus-halo-aku-datang.mp4
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,59 @@
+name: Nassaurus v24 Renderer Preview (Experimental)
+
+# Rendering is intentionally manual while the engine and adapters are still
+# under development. This prevents PR/push updates from generating MP4 files.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: nassaurus/renderer/package.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install Three.js
+        working-directory: nassaurus/renderer
+        run: npm install --no-audit --no-fund
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Test real GLTF animation through Three.js AnimationMixer
+        working-directory: nassaurus/renderer
+        run: python test_gltf_animation_integration.py
+      - name: Test real skinned GLTF rig and vertex deformation
+        working-directory: nassaurus/renderer
+        run: python test_skinned_rig_integration.py
+      - name: Test live glTF facial morph animation through Three.js AnimationMixer
+        working-directory: nassaurus/renderer
+        run: python test_morph_animation_integration.py
+      - name: Test combined character skeletal and facial runtime
+        working-directory: nassaurus/renderer
+        run: python test_combined_character_runtime.py
+      - name: Test live absolute-time lip-sync morph playback
+        working-directory: nassaurus/renderer
+        run: python test_lipsync_morph_integration.py
+      - name: Check Three.js
+        working-directory: nassaurus/renderer
+        run: node -e "const T=require('three'); if(!T.WebGLRenderer) process.exit(1); console.log('Three.js revision',T.REVISION)"
+      - name: Render silent three-shot MP4
+        working-directory: nassaurus/renderer
+        run: python render_preview.py fixtures/rian_three_shot.json ../../artifacts/nassaurus-v24-preview.mp4 --silent-preview
+      - name: Upload MP4 preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: nassaurus-v24-renderer-preview
+          path: artifacts/nassaurus-v24-preview.mp4
+          if-no-files-found: error
+          retention-days: 14
