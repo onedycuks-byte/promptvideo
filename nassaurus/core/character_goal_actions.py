@@ -151,6 +151,7 @@ def plan_goal_driven_actions(
             "goal_motivation": motivation,
             "target_actor_id": option.target_actor_id,
             "metadata": deepcopy(dict(option.metadata)),
+            "prerequisite_action_ids": list(option.prerequisite_action_ids),
         } for rank, (eligible, score, _, option, reasons, goal_status, motivation)
             in enumerate(ranked, start=1)]
 
