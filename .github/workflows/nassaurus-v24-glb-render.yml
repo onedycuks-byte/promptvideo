@@ -1,0 +1,132 @@
+name: Nassaurus v24 — Uploaded GLB Character Render
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/nassaurus-v24-glb-character
+    paths:
+      - ".github/workflows/nassaurus-v24-glb-render.yml"
+      - "nassaurus/renderer/v24/**"
+      - "characters/nassaurus_rigged_v1/**"
+
+permissions:
+  contents: read
+
+jobs:
+  render-uploaded-character-in-v24:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: nassaurus/renderer/v24/package.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Extract original v24 engine bundle
+        run: |
+          unzip -o nassaurus/renderer/nassaurus-v24-full-engine-port.zip -d .
+          test -s nassaurus/renderer/v24/engine.js
+          test -s nassaurus/renderer/v24/render_v24_silent.py
+      - name: Install renderer dependencies
+        working-directory: nassaurus/renderer/v24
+        run: |
+          npm install --package-lock-only --ignore-scripts
+          npm ci
+          npm run build:engine
+      - name: Install Chromium and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Build 30-second v24 fixture using the uploaded GLB
+        run: |
+          mkdir -p artifacts
+          python - <<'PY'
+          import json, pathlib
+          asset = "characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb"
+          data = {
+            "tokoh": {
+              "rian": {
+                "nama": "Nassaurus",
+                "kulit": "#d49568",
+                "model": "koko",
+                "baju": "#f4f6f0",
+                "aksen": "#2f8f6f",
+                "bawahan": "#38506b",
+                "peci": "#22262e",
+                "wajah": {"mata": 1.12, "mulut": 0},
+                "model3d": {
+                  "url": asset,
+                  "height": 3.45,
+                  "animation_map": {
+                    "diam": "Idle",
+                    "jalan": "Walk",
+                    "lambai": "Wave",
+                    "lompat": "Jump",
+                    "menang": "Victory"
+                  }
+                }
+              }
+            },
+            "adegan": [
+              {
+                "lokasi": "kampung", "waktu": "sore", "tujuan": "masjid",
+                "jarakTujuan": -28, "durasi": 6, "kamera": "ikuti_depan",
+                "aktor": [{"id":"rian","aksi":"diam","dari":[0,2],"ke":[0,2],
+                  "action_timeline":[{"waktu":2,"aksi":"lambai","transisi":0.3}]}],
+                "teks": [{"mulai":0.3,"selesai":5.8,"siapa":"Nassaurus","isi":"Halo, teman-teman! Kenalkan, aku Nassaurus!"}]
+              },
+              {
+                "lokasi": "kampung", "waktu": "sore", "tujuan": "masjid",
+                "jarakTujuan": -28, "durasi": 7, "kamera": "ikuti_depan",
+                "aktor": [{"id":"rian","aksi":"jalan","dari":[0,5],"ke":[0,-1]}],
+                "teks": [{"mulai":0.3,"selesai":6.8,"siapa":"Nassaurus","isi":"Aku datang untuk menemani kalian dengan cerita-cerita seru!"}]
+              },
+              {
+                "lokasi": "kampung", "waktu": "sore", "tujuan": "masjid",
+                "jarakTujuan": -22, "durasi": 8, "kamera": "reveal",
+                "aktor": [{"id":"rian","aksi":"lompat","dari":[0,0],"ke":[0,-1]}],
+                "teks": [{"mulai":0.3,"selesai":7.8,"siapa":"Nassaurus","isi":"Siap-siap ya! Banyak hal baru yang bisa kita pelajari!"}]
+              },
+              {
+                "lokasi": "kampung", "waktu": "sore", "tujuan": "masjid",
+                "jarakTujuan": -20, "durasi": 9, "kamera": "ikuti_depan",
+                "aktor": [{"id":"rian","aksi":"menang","dari":[0,0],"ke":[0,0]}],
+                "teks": [{"mulai":0.3,"selesai":8.8,"siapa":"Nassaurus","isi":"Yuk, ikuti petualanganku! Sampai bertemu lagi!"}]
+              }
+            ]
+          }
+          pathlib.Path("artifacts/nassaurus-glb-v24-fixture.json").write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          PY
+          python - <<'PY'
+          import hashlib, pathlib
+          p=pathlib.Path("characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb")
+          expected="5a6d7c5b84e8432b3e99c0944b95fb9153383f5fc77349a5ea7ee983ad637e03"
+          actual=hashlib.sha256(p.read_bytes()).hexdigest()
+          if actual != expected: raise SystemExit(f"GLB checksum mismatch: {actual}")
+          print("Uploaded GLB checksum verified:", actual)
+          PY
+      - name: Render uploaded Nassaurus through original v24 engine
+        run: |
+          python nassaurus/renderer/v24/render_v24_silent.py artifacts/nassaurus-glb-v24-fixture.json artifacts/nassaurus-glb-v24.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 artifacts/nassaurus-glb-v24.mp4
+      - name: Create visual contact sheet
+        run: |
+          python nassaurus/qa/contact_sheet.py artifacts/nassaurus-glb-v24.mp4 artifacts/nassaurus-glb-v24-contact-sheet.jpg --fps 1 --columns 3 --rows 4
+      - name: Upload new-character v24 render
+        uses: actions/upload-artifact@v4
+        with:
+          name: nassaurus-glb-v24-mp4-review
+          path: |
+            artifacts/nassaurus-glb-v24.mp4
+            artifacts/nassaurus-glb-v24-contact-sheet.jpg
+            artifacts/nassaurus-glb-v24-fixture.json
+          if-no-files-found: error
+          retention-days: 14
