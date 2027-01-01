@@ -8,6 +8,7 @@ on:
       - "nassaurus/core/**"
       - "nassaurus/renderer/multi_character_runtime.js"
       - "tests/js/multi_character_runtime.test.js"
+      - "tests/js/character_placement_runtime.test.js"
       - "tests/test_nassaurus_*.py"
       - ".github/workflows/nassaurus-studio-validation.yml"
   workflow_dispatch:
@@ -27,8 +28,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Validate multi-character runtime contract
-        run: node --test tests/js/multi_character_runtime.test.js
+        run: node --test tests/js/multi_character_runtime.test.js tests/js/character_placement_runtime.test.js
       - name: Compile Nassaurus core modules
         run: python -m compileall -q nassaurus/core
       - name: Run Nassaurus planning tests
-        run: python -m unittest tests.test_nassaurus_interaction_studio tests.test_nassaurus_prop_scene tests.test_nassaurus_emotion_director tests.test_nassaurus_dialogue_director tests.test_nassaurus_scene_director tests.test_nassaurus_camera_director tests.test_nassaurus_motion_orchestrator tests.test_nassaurus_character_animation_adapter tests.test_nassaurus_acting_director tests.test_nassaurus_keyframe_timeline -v
+        run: python -m unittest tests.test_nassaurus_interaction_studio tests.test_nassaurus_prop_scene tests.test_nassaurus_emotion_director tests.test_nassaurus_dialogue_director tests.test_nassaurus_scene_director tests.test_nassaurus_camera_director tests.test_nassaurus_motion_orchestrator tests.test_nassaurus_character_animation_adapter tests.test_nassaurus_character_placement tests.test_nassaurus_acting_director tests.test_nassaurus_keyframe_timeline -v
