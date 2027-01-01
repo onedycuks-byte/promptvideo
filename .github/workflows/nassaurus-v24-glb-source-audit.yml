@@ -1,0 +1,42 @@
+name: Nassaurus v24 GLB Integration Source Audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/nassaurus-v24-glb-character
+    paths:
+      - ".github/workflows/nassaurus-v24-glb-source-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  extract-source-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract original v24 engine bundle
+        run: |
+          mkdir -p audit
+          unzip -o nassaurus/renderer/nassaurus-v24-full-engine-port.zip -d extracted
+          test -s extracted/scripts/engine.js
+          test -s extracted/scripts/model_loader_bridge.js
+          cp extracted/scripts/engine.js audit/engine.js
+          cp extracted/scripts/model_loader_bridge.js audit/model_loader_bridge.js
+          cp extracted/scripts/gltf-loader-entry.js audit/gltf-loader-entry.js
+          cp extracted/assets/rian_full_engine.json audit/rian_full_engine.json
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("audit/rian_full_engine.json")
+          data=json.loads(p.read_text())
+          print(json.dumps(data, indent=2)[:30000])
+          PY
+      - name: Upload v24 source contract for adapter implementation
+        uses: actions/upload-artifact@v4
+        with:
+          name: nassaurus-v24-glb-source-contract
+          path: audit/
+          if-no-files-found: error
+          retention-days: 7
