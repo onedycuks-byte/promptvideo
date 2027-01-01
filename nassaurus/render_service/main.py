@@ -172,7 +172,7 @@ def build_review_story(glb_uri: str) -> dict:
 app = Workflows()
 
 
-@app.task(name="render_nassaurus_v24_review", timeout_seconds=3600, plan="4c-16g")
+@app.task(name="render_nassaurus_v24_review", timeout_seconds=3600, plan="flex")
 def render_nassaurus_v24_review(ctx: TaskContext) -> dict:
     """Render the review MP4 and publish it as a prerelease asset."""
     token = os.getenv("GITHUB_TOKEN", "").strip()
