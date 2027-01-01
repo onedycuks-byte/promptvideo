@@ -25,6 +25,8 @@ jobs:
           cp nassaurus/renderer/v24/engine.js audit/engine.js
           cp nassaurus/renderer/v24/model_loader_bridge.js audit/model_loader_bridge.js
           cp nassaurus/renderer/v24/gltf-loader-entry.js audit/gltf-loader-entry.js
+          cp nassaurus/renderer/v24/render_v24_silent.py audit/render_v24_silent.py
+          cp nassaurus/renderer/v24/package.json audit/package.json
           find assets -maxdepth 2 -type f -name '*.json' -print
           python - <<'PY'
           import json, pathlib
