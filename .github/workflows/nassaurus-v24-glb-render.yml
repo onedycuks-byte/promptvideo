@@ -30,6 +30,10 @@ jobs:
           unzip -o nassaurus/renderer/nassaurus-v24-full-engine-port.zip -d .
           test -s nassaurus/renderer/v24/engine.js
           test -s nassaurus/renderer/v24/render_v24_silent.py
+          # The original v24 renderer has a hard-coded 480s guard. GLB skinning + 1080x1920 capture can exceed it on hosted runners.
+          # Extend only this render watchdog; keep the original v24 engine and rendering path unchanged.
+          sed -i 's/> 480: raise TimeoutError("render exceeded 480 seconds")/> 1500: raise TimeoutError("render exceeded 1500 seconds")/' nassaurus/renderer/v24/render_v24_silent.py
+          grep -n 'render exceeded' nassaurus/renderer/v24/render_v24_silent.py
       - name: Install renderer dependencies
         working-directory: nassaurus/renderer/v24
         run: |
