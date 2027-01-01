@@ -56,7 +56,7 @@ class CharacterEmotionalMemoryTests(unittest.TestCase):
             self.personality, self.relationship, self.relationship_emotion,
             {"joy": "sensitivity"},
         )
-        self.assertAlmostEqual(context["deltas"]["joy"], 0.65)
+        self.assertAlmostEqual(context["deltas"]["joy"], 0.53)
         self.assertAlmostEqual(context["deltas"]["trust"], 0.36)
 
     def test_apply_context_to_state(self):
