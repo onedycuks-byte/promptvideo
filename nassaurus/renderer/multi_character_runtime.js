@@ -249,8 +249,8 @@ function createMultiCharacterRuntime(THREE, options = {}) {
       position: position ? [position.x, position.y, position.z] : null,
       rotation: rotation ? [rotation.x, rotation.y, rotation.z] : null,
       look_at_actor_id: record.root.__nassaurusLookAtActorId || null,
-      look_at_position: lookAt && lookAt.lookedAt
-        ? [lookAt.lookedAt.x, lookAt.lookedAt.y, lookAt.lookedAt.z] : null
+      look_at_position: record.root.lookedAt
+        ? [record.root.lookedAt.x, record.root.lookedAt.y, record.root.lookedAt.z] : null
     };
   }
 
