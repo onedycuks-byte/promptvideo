@@ -78,7 +78,7 @@ def compile_prop_scene(plan: dict[str, Any]) -> dict[str, Any]:
                 raise PropScenePlanError(f"{eid}: attach requires a known actor_id")
             normalized["actor_id"] = owner
         events.append(normalized)
-    events.sort(key=lambda e: (e["at"], e["id"]))
+    events.sort(key=lambda e: e["at"])  # stable: preserve authoring order for simultaneous events
     return {"actors": list(actors), "props": list(props.values()), "events": events,
             "duration": max((e["at"] for e in events), default=0.0)}
 
