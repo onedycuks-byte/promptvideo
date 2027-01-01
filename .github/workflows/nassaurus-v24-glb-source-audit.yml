@@ -1,4 +1,4 @@
-name: Nassaurus v24 GLB Integration Source Audit
+name: Nassaurus v24 GLB Integration Source Audit (source contract)
 
 on:
   workflow_dispatch:
