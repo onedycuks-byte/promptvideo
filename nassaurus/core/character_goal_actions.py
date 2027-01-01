@@ -5,6 +5,7 @@ context. The planner emits declarative intents only; it never executes them.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 from math import isfinite
 from typing import Any, Mapping, Sequence
@@ -56,7 +57,7 @@ class GoalActionOption:
             _text(self.target_actor_id, "target_actor_id")
         if not isinstance(self.metadata, Mapping):
             raise ValueError("metadata must be a mapping")
-        object.__setattr__(self, "metadata", dict(self.metadata))
+        object.__setattr__(self, "metadata", deepcopy(dict(self.metadata)))
 
 
 def plan_goal_driven_actions(
@@ -149,7 +150,7 @@ def plan_goal_driven_actions(
             "goal_status": goal_status,
             "goal_motivation": motivation,
             "target_actor_id": option.target_actor_id,
-            "metadata": dict(option.metadata),
+            "metadata": deepcopy(dict(option.metadata)),
         } for rank, (eligible, score, _, option, reasons, goal_status, motivation)
             in enumerate(ranked, start=1)]
 
@@ -169,7 +170,7 @@ def goal_action_plan_manifest(result: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "schema": result["schema"],
         "plans": {
-            actor_id: [dict(item, reasons=list(item["reasons"]), metadata=dict(item["metadata"]))
+            actor_id: [dict(item, reasons=list(item["reasons"]), metadata=deepcopy(item["metadata"]))
                        for item in items]
             for actor_id, items in result["plans"].items()
         },
