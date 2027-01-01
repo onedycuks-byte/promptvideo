@@ -5,7 +5,7 @@ on:
     branches:
       - integration/nassaurus-v24-glb-character
     paths:
-      - "nassaurus/core/**"
+      - "nassaurus/core/**"\n      - "nassaurus/renderer/multi_character_runtime.js"\n      - "tests/js/multi_character_runtime.test.js"
       - "tests/test_nassaurus_*.py"
       - ".github/workflows/nassaurus-studio-validation.yml"
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile Nassaurus core modules
+      - name: Validate multi-character runtime contract\n        run: node --test tests/js/multi_character_runtime.test.js\n      - name: Compile Nassaurus core modules
         run: python -m compileall -q nassaurus/core
       - name: Run Nassaurus planning tests
         run: python -m unittest tests.test_nassaurus_interaction_studio tests.test_nassaurus_prop_scene tests.test_nassaurus_emotion_director tests.test_nassaurus_dialogue_director tests.test_nassaurus_scene_director tests.test_nassaurus_camera_director tests.test_nassaurus_motion_orchestrator tests.test_nassaurus_character_animation_adapter tests.test_nassaurus_acting_director tests.test_nassaurus_keyframe_timeline -v
