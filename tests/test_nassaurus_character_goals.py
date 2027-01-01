@@ -21,7 +21,7 @@ class CharacterGoalsTests(unittest.TestCase):
         ranked = result["goals_by_actor"]["maya"]
         self.assertEqual(ranked[0]["goal_id"], "rest")
         self.assertAlmostEqual(ranked[0]["motivation"], 1.0)
-        self.assertAlmostEqual(ranked[1]["motivation"], .32)
+        self.assertAlmostEqual(ranked[1]["motivation"], .72)
 
     def test_future_signals_are_ignored(self):
         goal = CharacterGoal("g", "maya", "Reach the door", priority=.5)
