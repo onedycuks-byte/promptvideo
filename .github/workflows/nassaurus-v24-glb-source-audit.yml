@@ -20,18 +20,22 @@ jobs:
       - name: Extract original v24 engine bundle
         run: |
           mkdir -p audit
-          unzip -o nassaurus/renderer/nassaurus-v24-full-engine-port.zip -d extracted
-          test -s extracted/scripts/engine.js
-          test -s extracted/scripts/model_loader_bridge.js
-          cp extracted/scripts/engine.js audit/engine.js
-          cp extracted/scripts/model_loader_bridge.js audit/model_loader_bridge.js
-          cp extracted/scripts/gltf-loader-entry.js audit/gltf-loader-entry.js
-          cp extracted/assets/rian_full_engine.json audit/rian_full_engine.json
+          unzip -o nassaurus/renderer/nassaurus-v24-full-engine-port.zip -d .
+          test -s nassaurus/renderer/v24/engine.js
+          cp nassaurus/renderer/v24/engine.js audit/engine.js
+          cp nassaurus/renderer/v24/model_loader_bridge.js audit/model_loader_bridge.js
+          cp nassaurus/renderer/v24/gltf-loader-entry.js audit/gltf-loader-entry.js
+          find assets -maxdepth 2 -type f -name '*.json' -print
           python - <<'PY'
           import json, pathlib
-          p=pathlib.Path("audit/rian_full_engine.json")
+          candidates=list(pathlib.Path("assets").glob("*.json"))
+          candidates += list(pathlib.Path("assets").glob("**/rian_full_engine.json"))
+          if not candidates:
+              raise SystemExit("No JSON fixture found under assets/")
+          p=next((x for x in candidates if x.name=="rian_full_engine.json"), candidates[0])
           data=json.loads(p.read_text())
-          print(json.dumps(data, indent=2)[:30000])
+          pathlib.Path("audit/fixture.json").write_text(json.dumps(data,indent=2))
+          print(json.dumps(data,indent=2)[:30000])
           PY
       - name: Upload v24 source contract for adapter implementation
         uses: actions/upload-artifact@v4
