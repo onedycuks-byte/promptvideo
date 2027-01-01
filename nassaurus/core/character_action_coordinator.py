@@ -71,6 +71,8 @@ def create_action_execution_state(
                 "actor_id": actor_id,
                 "goal_id": item.get("goal_id"),
                 "action_type": item.get("action_type"),
+                "target_actor_id": item.get("target_actor_id"),
+                "metadata": deepcopy(item.get("metadata", {})),
                 "status": "queued" if bool(item.get("eligible")) else "blocked",
                 "eligible": bool(item.get("eligible")),
                 "statically_eligible": statically_eligible,
