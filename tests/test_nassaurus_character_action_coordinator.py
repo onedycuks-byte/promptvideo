@@ -58,16 +58,15 @@ class CharacterActionCoordinatorTests(unittest.TestCase):
         state = transition_action_state(self.state, "approach", "cancelled", at_time=2, reason="user_cancelled")
         self.assertEqual(state["actions"]["approach"]["status"], "cancelled")
 
-    def test_actor_action_ids_must_be_globally_unique(self):
+    def test_duplicate_action_ids_rejected_by_planner(self):
         goals = evaluate_character_goals([
             CharacterGoal("g1", "maya", "One"), CharacterGoal("g2", "rio", "Two")
         ])
-        plan = plan_goal_driven_actions(goals, [
-            GoalActionOption("same", "maya", "g1", "act"),
-            GoalActionOption("same", "rio", "g2", "act"),
-        ])
         with self.assertRaises(ValueError):
-            create_action_execution_state(plan)
+            plan_goal_driven_actions(goals, [
+                GoalActionOption("same", "maya", "g1", "act"),
+                GoalActionOption("same", "rio", "g2", "act"),
+            ])
 
     def test_monotonic_timestamps(self):
         with self.assertRaises(ValueError):
