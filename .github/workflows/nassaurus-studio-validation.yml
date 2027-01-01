@@ -1,0 +1,30 @@
+name: Nassaurus Studio — Planning Module Validation
+
+on:
+  push:
+    branches:
+      - integration/nassaurus-v24-glb-character
+    paths:
+      - "nassaurus/core/**"
+      - "tests/test_nassaurus_*.py"
+      - ".github/workflows/nassaurus-studio-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-planning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Nassaurus core modules
+        run: python -m compileall -q nassaurus/core
+      - name: Run Nassaurus planning tests
+        run: python -m unittest tests.test_nassaurus_interaction_studio tests.test_nassaurus_acting_director tests.test_nassaurus_keyframe_timeline -v
