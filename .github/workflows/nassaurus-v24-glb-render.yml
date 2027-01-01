@@ -50,7 +50,7 @@ jobs:
           mkdir -p artifacts
           python - <<'PY'
           import json, pathlib
-          asset = "characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb"
+          asset = pathlib.Path("characters/nassaurus_rigged_v1/e5476e70-073a-4933-95a0-65af4d50fdf3-rigged.glb").resolve().as_uri()
           data = {
             "tokoh": {
               "rian": {
