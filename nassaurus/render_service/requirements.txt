@@ -1,4 +1,4 @@
 # Dependencies for the isolated Render Workflows service.
--r ../requirements.txt
+-r ../../requirements.txt
 render>=1.14.0,<2.0.0
 playwright>=1.48.0,<2.0.0
