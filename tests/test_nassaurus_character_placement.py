@@ -37,7 +37,7 @@ class CharacterPlacementTests(unittest.TestCase):
 
     def test_rejects_unknown_actor_or_facing_target(self):
         for changes in [{"actor_id": "ghost"}, {"keyframes": [{"at": 0, "look_at_actor_id": "ghost"}]},
-                        {"keyframes": [{"at": 0, "look_at_actor_id": "hero"}]}]:
+                        {"keyframes": [{"at": 0, "look_at_actor_id": "friend"}]}]:
             bad_track = {**self.plan["tracks"][1], **changes}
             with self.assertRaises(CharacterPlacementError):
                 compile_character_placement_plan({**self.plan, "tracks": [bad_track]})
