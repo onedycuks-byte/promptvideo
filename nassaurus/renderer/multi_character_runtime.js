@@ -228,7 +228,12 @@ function createMultiCharacterRuntime(THREE, options = {}) {
       if (item.rotation) item.root.rotation.set(...item.rotation);
     }
     for (const item of prepared) {
-      if (item.target) item.root.lookAt(actors.get(item.target).root.position);
+      if (item.target) {
+        item.root.lookAt(actors.get(item.target).root.position);
+        item.root.__nassaurusLookAtActorId = item.target;
+      } else {
+        item.root.__nassaurusLookAtActorId = null;
+      }
     }
     return { applied_actor_count: prepared.length };
   }
@@ -243,7 +248,7 @@ function createMultiCharacterRuntime(THREE, options = {}) {
       actor_id: actorId,
       position: position ? [position.x, position.y, position.z] : null,
       rotation: rotation ? [rotation.x, rotation.y, rotation.z] : null,
-      look_at_actor_id: lookAt && lookAt.lookedAtActorId ? lookAt.lookedAtActorId : null,
+      look_at_actor_id: record.root.__nassaurusLookAtActorId || null,
       look_at_position: lookAt && lookAt.lookedAt
         ? [lookAt.lookedAt.x, lookAt.lookedAt.y, lookAt.lookedAt.z] : null
     };
