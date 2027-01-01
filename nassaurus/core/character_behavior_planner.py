@@ -46,6 +46,7 @@ class BehaviorPlanCandidate:
     required_nearby_object: bool = False
     target_actor_id: str | None = None
     metadata: Mapping[str, Any] = field(default_factory=dict)
+    goal_weights: Mapping[str, float] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         _text(self.candidate_id, "candidate_id")
@@ -72,6 +73,11 @@ class BehaviorPlanCandidate:
             raise ValueError("awareness requirements must be booleans")
         if self.target_actor_id is not None:
             _text(self.target_actor_id, "target_actor_id")
+        if not isinstance(self.goal_weights, Mapping):
+            raise ValueError("goal_weights must be a mapping")
+        clean_goal_weights = {_text(key, "goal_weights key"): _score(value, f"goal_weights.{key}")
+                              for key, value in self.goal_weights.items()}
+        object.__setattr__(self, "goal_weights", clean_goal_weights)
         if not isinstance(self.metadata, Mapping):
             raise ValueError("metadata must be a mapping")
         object.__setattr__(self, "metadata", dict(self.metadata))
@@ -85,6 +91,7 @@ def plan_character_behaviors(
     context_tags: Sequence[str] = (),
     *,
     limit_per_actor: int | None = None,
+    goal_motivations_by_actor: Mapping[str, Mapping[str, float]] | None = None,
 ) -> dict[str, Any]:
     """Rank eligible authored behavior intents using personality, emotion and awareness."""
     if isinstance(profiles, (str, bytes)):
@@ -99,6 +106,19 @@ def plan_character_behaviors(
         raise ValueError("candidates_by_actor must be a mapping")
     if emotion_states is None:
         emotion_states = {}
+    if goal_motivations_by_actor is None:
+        goal_motivations_by_actor = {}
+    if not isinstance(goal_motivations_by_actor, Mapping):
+        raise ValueError("goal_motivations_by_actor must be a mapping")
+    clean_goal_motivations = {}
+    for actor_key, values in goal_motivations_by_actor.items():
+        actor_key = _text(actor_key, "goal motivation actor_id")
+        if not isinstance(values, Mapping):
+            raise ValueError("goal motivations for each actor must be a mapping")
+        clean_goal_motivations[actor_key] = {
+            _text(goal_id, "goal motivation ID"): _unit(value, f"goal_motivation.{goal_id}")
+            for goal_id, value in values.items()
+        }
     if awareness is None:
         awareness = {}
     if not isinstance(emotion_states, Mapping) or not isinstance(awareness, Mapping):
@@ -161,6 +181,8 @@ def plan_character_behaviors(
                          for trait, weight in candidate.trait_weights.items())
             score += sum(emotions.get(emotion, 0.0) * weight
                          for emotion, weight in candidate.emotion_weights.items())
+            score += sum(clean_goal_motivations.get(actor_id, {}).get(goal_id, 0.0) * weight
+                         for goal_id, weight in candidate.goal_weights.items())
             ranked.append((eligible, score, index, candidate, reasons))
         ranked.sort(key=lambda item: (not item[0], -item[1], item[2]))
         if limit_per_actor is not None:
