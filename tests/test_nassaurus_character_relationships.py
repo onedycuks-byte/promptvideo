@@ -56,9 +56,10 @@ class CharacterRelationshipsTests(unittest.TestCase):
             SocialBehaviorCandidate("unknown", required_history_tags=("betrayal",)),
             SocialBehaviorCandidate("contextual", context_tags=("night",)),
         ), context_tags=("night",))
-        self.assertTrue(result[0]["eligible"])
-        self.assertFalse(result[1]["eligible"])
-        self.assertTrue(result[2]["eligible"])
+        eligibility = {item["candidate_id"]: item["eligible"] for item in result}
+        self.assertTrue(eligibility["remember"])
+        self.assertFalse(eligibility["unknown"])
+        self.assertTrue(eligibility["contextual"])
 
     def test_ineligible_candidates_rank_after_eligible(self):
         result = score_social_candidates(self.relation, (
